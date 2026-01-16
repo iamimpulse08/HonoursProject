@@ -1,0 +1,103 @@
+package S3112824.BenchmarkType;
+
+/**
+ * This class resolves three strings within its constructor to provide information about the type of benchmark that is being run.
+ * This class is effectively a one-time-use DTO, which keeps record of classes to benchmark.
+ */
+public class BenchmarkType {
+
+    private Software software;
+    private CollectionType collectionType;
+    private CollectionSubType collectionSubType;
+
+    public enum CollectionSubType {
+        IMMUTABLE("UNORDERED"),
+        IMMUTABLE_SORTED("ORDERED"),
+        ALL("ALL"),
+        NONE("NONE")
+        ;
+        // NO IDEA
+
+        public final String spelling;
+
+        CollectionSubType(String spelling) {
+            this.spelling = spelling;
+        }
+    }
+
+    public enum Software {
+        GUAVA("GUAVA"),
+        COMMONS("COMMONS"),
+        BASE("BASE"),
+        ALL("ALL");
+
+        public final String spelling;
+
+        Software(String spelling) {
+            this.spelling = spelling;
+        }
+    }
+
+    public enum CollectionType {
+        MAPS("MAPS"),
+        SETS("SETS"),
+        ALL("ALL");
+
+        public final String spelling;
+
+        CollectionType(String spelling) {
+            this.spelling = spelling;
+        }
+    }
+
+    private Software getBenchmarkSoftware(String softwareName) {
+        for (Software software : Software.values()) {
+            if (software.spelling.equals(softwareName)) {
+                return software;
+            }
+        }
+        // Assume the user wants to run all.
+        return Software.ALL;
+    }
+
+    private CollectionType getBenchmarkCollectionType(String desiredCollection) {
+
+        for (CollectionType collectionType : CollectionType.values()) {
+            if (collectionType.spelling.equals(desiredCollection)) {
+                return collectionType;
+            }
+        }
+        return CollectionType.ALL;
+    }
+
+    private CollectionSubType getBenchmarkCollectionSubType(String desiredSubType) {
+        for (CollectionSubType subType : CollectionSubType.values()) {
+            if (subType.spelling.equals(desiredSubType)) {
+                return subType;
+            }
+        }
+        return CollectionSubType.ALL;
+    }
+
+    public BenchmarkType(String softwareName, String desiredCollection, String collectionSubtype) {
+        parseBenchmarkRequirements(softwareName, desiredCollection, collectionSubtype);
+    }
+
+    public void parseBenchmarkRequirements(String softwareName, String desiredCollection, String collectionSubtype) {
+        this.software = getBenchmarkSoftware(softwareName);
+        this.collectionType = getBenchmarkCollectionType(desiredCollection);
+        this.collectionSubType = getBenchmarkCollectionSubType(collectionSubtype);
+    }
+
+    public Software getSoftware() {
+        return software;
+    }
+
+    public CollectionType getCollectionType() {
+        return collectionType;
+    }
+
+    public CollectionSubType getCollectionSubType() {
+        return collectionSubType;
+    }
+}
