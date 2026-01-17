@@ -17,17 +17,6 @@
     <setting name="period">10 ms</setting>
     <setting name="stackTrace">true</setting>
     </event>
-<event name = "jdk.JavaMonitorEnter">
-    <setting name="enabled">true</setting>
-    <setting name="period">50 ms</setting>
-    <setting name="stackTrace">false</setting>
-</event>
-<event name = "jdk.JavaMonitorWait">
-    <setting name="enabled">true</setting>
-    <setting name="period">50 ms</setting>
-    <setting name="stackTrace">false</setting>
-    </event>
-
     <!-- ================================ -->
     <!-- Memory profiling -->
     <!-- ================================ -->
@@ -60,28 +49,6 @@
     <setting name="enabled">true</setting>
     <setting name="threshold">0 ms</setting>
     </event>
-
-    <!-- ================================ -->
-    <!-- JIT Compilation profiling -->
-    <!-- ================================ -->
-
-<event name = "jdk.Compilation">
-    <setting name="enabled">false</setting>
-    <setting name="threshold">100 ms</setting>
-    </event>
-<event name = "jdk.CompilerPhase">
-    <setting name="enabled">false</setting>
-    <setting name="threshold">10 ms</setting>
-    </event>
-<event name = "jdk.Deoptimization">
-    <setting name="enabled">false</setting>
-    <setting name="stackTrace">true</setting>
-    </event>
-<event name = "jdk.CompilerStatistics">
-    <setting name="enabled">true</setting>
-    <setting name="period">1000 ms</setting>
-    </event>
-
 <!-- ================================ -->
 <!-- System Resource Events -->
 <!-- ================================ -->
@@ -92,10 +59,6 @@
     <setting name="jvmSystem">true</setting>
     <setting name="jvmUser">true</setting>
     <setting name="machineTotal">true</setting>
-    </event>
-<event name = "jdk.ThreadCPULoad">
-    <setting name="enabled">true</setting>
-    <setting name="period">10 ms</setting>
     </event>
 <event name = "jdk.PhysicalMemory">
     <setting name="enabled">true</setting>

@@ -3,7 +3,6 @@ package S3112824;
 import S3112824.model.AggregatedDatapoint;
 import S3112824.model.FlightRecorderDataPoint;
 import S3112824.model.MeasurementResultDatapoint;
-import S3112824.model.statisticalanalysis.DatapointStatistics;
 import S3112824.parser.JFRResultParser;
 import S3112824.parser.PowerMonitorResultParser;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -33,7 +32,7 @@ public class Aggregator {
     private static String outputDirectory = new File("results/aggregator").getAbsolutePath();// eccentric windows bug with Java, where "/" must be included at the start of the directory name....
 
     @Argument(alias = "rd", description = "The timestamp of the results directory to aggregate.")
-    private static String resultDirectoryTimestamp = "2026-01-05-08-02-41";
+    private static String resultDirectoryTimestamp = "2026-01-17-03-05-10";
 
     @Argument(alias = "f", description = "The filter to apply to the JFR results.")
     private static boolean filterByOnlyEnergy = true;
@@ -273,13 +272,58 @@ public class Aggregator {
 
         List<MeasurementResultDatapoint> datapoints = new ArrayList<>();
         Path toolDirectory = Paths.get("results", softwareName, resultDirectoryTimestamp);
-        File[] runDirectories = toolDirectory.toFile().listFiles();
+        File[] collectionTypes = toolDirectory.toFile().listFiles();
 
-        if (runDirectories == null) {
-            return datapoints;
+        if (collectionTypes == null) {
+            return datapoints; // empty list, return early.
         }
 
-        for (File runDirectory : runDirectories) {
+        for (File collectionTypeDirectory : collectionTypes) {
+            if (collectionTypeDirectory.isDirectory()) {
+                File[] subtypeDir = collectionTypeDirectory.listFiles();
+                if (subtypeDir == null) {
+                    continue;
+                }
+
+                for (File subtypeName : subtypeDir) {
+                    if (subtypeName == null) {
+                        continue;
+                    }
+
+                    if (subtypeName.isDirectory()) {
+                        File[] softwareNames = subtypeName.listFiles();
+
+                        if (softwareNames == null) {
+                            continue;
+                        }
+
+                        for (File openSourceSoftwareName : softwareNames) {
+                            File[] opensourceSoftwareName = openSourceSoftwareName.listFiles();
+                            if (opensourceSoftwareName == null) {
+                                continue;
+                            }
+                            for (File runDirectories : opensourceSoftwareName) {
+                                // now inside "Guava/COMMONS/*".
+                                datapoints.addAll(retrieveMeasurementsFromFiles(baseOutputDirectory, outputDirectory, softwareName, subtypeName.getName(), runDirectories));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+
+        // as datapoints is empty by default, return this if nothing exists.
+        datapoints.sort(Comparator.comparing(MeasurementResultDatapoint::getTimestampMillis));
+        return datapoints;
+    }
+
+    List<MeasurementResultDatapoint> retrieveMeasurementsFromFiles(Path baseOutputDirectory, String outputDirectory, String softwareName, String implementationSoftware, File runDirectories) throws IOException {
+
+        List<MeasurementResultDatapoint> measurements = new ArrayList<>();
+
+        for (File runDirectory : Objects.requireNonNull(runDirectories.listFiles())) {
+
             if (runDirectory.isDirectory()) { // checking to ensure the current file matches the directory "run".
                 File[] softwareOutputFiles = runDirectory.listFiles();
 
@@ -288,33 +332,31 @@ public class Aggregator {
                 }
 
                 // get the name of the current directory, e.g. run-0, run-1, etc.
-                String directoryName = runDirectory.getName();
-                List<MeasurementResultDatapoint> datapointsFromFile = new ArrayList<>();
+                String runIteration = runDirectory.getName();
+                List<MeasurementResultDatapoint> measurementResults = new ArrayList<>();
 
                 for (File jpmOrJfrFile : softwareOutputFiles) {
                     Path softwareResult = Paths.get(jpmOrJfrFile.toURI());
 
-                    datapointsFromFile.addAll(fetchDatapoints(outputDirectory, softwareResult));
+                    measurementResults.addAll(fetchDatapoints(outputDirectory, softwareResult));
                 }
 
-                datapoints.addAll(datapointsFromFile);
+                measurements.addAll(measurementResults);
 
                 // append "run-0", or "run-1" to the file path as a directory.
-                Path timestampedDirectory = baseOutputDirectory.resolve(directoryName);
+                Path timestampedDirectory = baseOutputDirectory.resolve(Paths.get(implementationSoftware, runIteration));
 
                 // create all parent directories as they may not exist.
                 Files.createDirectories(timestampedDirectory);
 
-                File fileToWrite = timestampedDirectory.resolve(softwareName + ".csv").toFile();
+                File fileToWrite = timestampedDirectory.resolve(implementationSoftware+"-"+softwareName + ".csv").toFile();
 
                 // sort file before writing.
-                datapointsFromFile.sort(Comparator.comparing(MeasurementResultDatapoint::getTimestampMillis));
-                writeResultsToFile(fileToWrite, datapointsFromFile);
+                measurementResults.sort(Comparator.comparing(MeasurementResultDatapoint::getTimestampMillis));
+                writeResultsToFile(fileToWrite, measurementResults);
             }
         }
-        // as datapoints is empty by default, return this if nothing exists.
-        datapoints.sort(Comparator.comparing(MeasurementResultDatapoint::getTimestampMillis));
-        return datapoints;
+        return measurements;
     }
 
     /**

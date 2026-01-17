@@ -23,7 +23,18 @@ public class JFRResultParser implements ResultParser {
                 RecordedEvent event = recording.readEvent();
 
                 // takes a lot of processing time at the beginning, continue over for debugging.
-                if (event.getEventType().getName().equals("jdk.ActiveSetting")) {
+                if (
+                        event.getEventType().getName().equals("jdk.ActiveSetting")
+                                || event.getEventType().getName().equals("jdk.NativeMethodSample")
+                                || event.getEventType().getName().equals("jdk.JavaMonitorWait")
+                                || event.getEventType().getName().equals("jdk.JavaMonitorEnter")
+                                || event.getEventType().getName().equals("jdk.ExecutionSample")
+                                || event.getEventType().getName().equals("jdk.Compilation")
+                                || event.getEventType().getName().equals("jdk.Deoptimization")
+                                || event.getEventType().getName().equals("jdk.CompilerPhase")
+                                || event.getEventType().getName().equals("jdk.CompilerStatistics")
+                )
+                {
                     continue;
                 }
 

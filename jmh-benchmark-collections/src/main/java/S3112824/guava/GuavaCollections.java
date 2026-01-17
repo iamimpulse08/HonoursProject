@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit;
 
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.All)
-@OutputTimeUnit(TimeUnit.NANOSECONDS)
+@OutputTimeUnit(TimeUnit.MILLISECONDS)
 public class GuavaCollections {
 
     private List<Person> personsList;
@@ -183,7 +183,7 @@ public class GuavaCollections {
      */
     //@Benchmark // RUNNABLE BENCHMARK AS OF 5/1/2026.
     public void ImmutableMapBuilderNewObjectEveryTime(Blackhole blackhole) {
-        // this builder is constructed, data is put into it, it is then re-built at every iteration point of the loop,
+        // this builder is constructed, data is put into it. It is then re-built at every iteration point of the loop,
         for (int i = 0; i < mapSize; i++) {
             ImmutableMap.Builder<Integer, Person> personImmutableMapBuilder = ImmutableMap.builder();
 

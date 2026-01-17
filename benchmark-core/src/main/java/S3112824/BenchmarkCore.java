@@ -41,8 +41,8 @@ public class BenchmarkCore {
     static String timestamp = TIME_FORMATTER.format(java.time.LocalDateTime.now()); // grab the current time-stamp before the recordings start to group results.
 
         // POWER MONITOR VARIABLES
-    static String powerMonitorLocation = "jars"+ File.separator + "jpowermonitor-1.2.11-all.jar"; // the last version of jPM that works.
-    static String newPowerMonitorLocation = "jars" + File.separator + "jpowermonitor-1.2.12-SNAPSHOT-all.jar";
+    static String powerMonitorLocation = "jars"+ File.separator + "jpowermonitor-1.2.12-all.jar"; // the last version of jPM that works.
+    static String newPowerMonitorLocation = "jars" + File.separator + "jpowermonitor-1.2.2-SNAPSHOT-all.jar";
     static final String powerMonitorOutputDir = "results" + File.separator + "jpowermonitor" + File.separator;
     static String powerOutputDir = powerMonitorOutputDir + timestamp; // create the directory for the power monitor results.
 
@@ -67,7 +67,7 @@ public class BenchmarkCore {
     private static String collectionSubType = "NONE";
 
     @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
-    private static int measurementIterations = 20;
+    private static int measurementIterations = 5;
 
     @Argument(alias = "pw", description = "Perform warmup?")
     private static boolean performWarmup = false;
@@ -76,15 +76,15 @@ public class BenchmarkCore {
     private static int warmupIterations = 1;
 
     @Argument(alias = "mt", description = "How long to measure per iteration (s)")
-    private static int measurementTime = 10;
+    private static int measurementTime = 5;
 
     @Argument(alias = "f", description = "The number of JVM forks to spawn per benchmark run (?)")
-    private static int forks = 1;
+    private static int forks = 4;
     /**
      * Should give the JVM time to warmup (?), default to 0
      */
     @Argument(alias = "wt", description = "How long to warmup per iteration (s). Untested, but I theorise it is better to warmup for longer on less iterations")
-    private static int warmupTime = 5;
+    private static int warmupTime = 2;
 
     @Argument(alias = "numOfThreads", description = "The number of threads for the software to use.")
     private static int numberOfThreads = 8;

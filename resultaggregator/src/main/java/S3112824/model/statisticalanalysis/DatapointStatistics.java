@@ -1,6 +1,6 @@
 package S3112824.model.statisticalanalysis;
 
-import com.s3112824.aggregator.model.AggregatedDatapoint;
+import S3112824.model.AggregatedDatapoint;
 
 import java.util.ArrayList;
 import java.util.List;
