@@ -1,0 +1,79 @@
+package S3112824.BenchmarkType.classregistry;
+
+import S3112824.BenchmarkType.BenchmarkType;
+import S3112824.guava.GuavaCollections;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+public class ClassRegistry {
+    private static final Map<Class<?>, ClassDescriptor> REGISTRY_OF_CLASSES = Map.of(
+
+            // COMMONS
+            // TODO : Implement Commons Benchmarks
+/*            CommonsMaps.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    BenchmarkType.CollectionType.MAPS,
+                    BenchmarkType.CollectionSubType.NONE,
+                    CommonsMaps.class
+            ),
+            CommonsSets.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    BenchmarkType.CollectionType.SETS,
+                    BenchmarkType.CollectionSubType.NONE,
+                    CommonsSets.class
+            ),*/
+            // GUAVA
+            GuavaCollections.class, new ClassDescriptor(
+                    BenchmarkType.Software.GUAVA,
+                    BenchmarkType.CollectionType.MAPS,
+                    BenchmarkType.CollectionSubType.NONE,
+                    GuavaCollections.class // TODO Replace with a more specific class.
+            )
+    );
+
+    private final List<Class<?>> listOfClassesToTest;
+
+    private List<Class<?>> retrieveClassBasedOnBenchmarkType(BenchmarkType benchmarkType) {
+        BenchmarkType.CollectionType collectionType = benchmarkType.getCollectionType();
+        BenchmarkType.Software softwareType = benchmarkType.getSoftware();
+        BenchmarkType.CollectionSubType subType = benchmarkType.getCollectionSubType();
+        return resolveBenchmark(softwareType, collectionType, subType);
+    }
+
+    /**
+     * Creates a ClassRegistry object from a BenchmarkType, which is an Entity class.
+     * Upon construction, this class creates a List of classes which are to be run by BenchmarkCore.
+     * @param benchmarkType The type of benchmark.
+     */
+    public ClassRegistry(BenchmarkType benchmarkType) {
+        this.listOfClassesToTest = retrieveClassBasedOnBenchmarkType(benchmarkType);
+    }
+
+    private List<Class<?>> resolveBenchmark(BenchmarkType.Software software, BenchmarkType.CollectionType collectionType, BenchmarkType.CollectionSubType subType) {
+
+        List<Class<?>> classes = new ArrayList<>();
+
+        for (ClassDescriptor classDescriptor : REGISTRY_OF_CLASSES.values()) {
+            if (
+                    // for every element, check the passed element against "ALL" for each phase, if it passes, then check next field,
+                    (collectionType == BenchmarkType.CollectionType.ALL || classDescriptor.collectionType() == collectionType)
+                    && (software == BenchmarkType.Software.ALL || classDescriptor.software() == software)
+                    && (subType == BenchmarkType.CollectionSubType.ALL || classDescriptor.subType() == subType)
+            )
+            {
+                classes.add(classDescriptor.implementationClass());
+            }
+        }
+        return classes;
+    }
+
+    public List<Class<?>> getBenchmarkClasses() {
+        return listOfClassesToTest;
+    }
+
+    public ClassDescriptor getDescriptorFromClass(Class<?> inputClass) {
+        return REGISTRY_OF_CLASSES.get(inputClass);
+    }
+}
