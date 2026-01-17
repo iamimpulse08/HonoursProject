@@ -1,5 +1,11 @@
 package S3112824;
 
+import S3112824.model.AggregatedDatapoint;
+import S3112824.model.FlightRecorderDataPoint;
+import S3112824.model.MeasurementResultDatapoint;
+import S3112824.model.statisticalanalysis.DatapointStatistics;
+import S3112824.parser.JFRResultParser;
+import S3112824.parser.PowerMonitorResultParser;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
@@ -8,12 +14,6 @@ import com.fasterxml.jackson.dataformat.csv.CsvSchema;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
-import com.s3112824.aggregator.model.AggregatedDatapoint;
-import com.s3112824.aggregator.model.FlightRecorderDataPoint;
-import com.s3112824.aggregator.model.MeasurementResultDatapoint;
-import com.s3112824.aggregator.model.statisticalanalysis.DatapointStatistics;
-import com.s3112824.aggregator.parser.JFRResultParser;
-import com.s3112824.aggregator.parser.PowerMonitorResultParser;
 import com.sampullara.cli.Args;
 import com.sampullara.cli.Argument;
 
@@ -96,7 +96,6 @@ public class Aggregator {
         timeModule.addSerializer(LocalDateTime.class, new LocalDateTimeSerializer(formatter));
 
         ObjectMapper mapper = new ObjectMapper().registerModule(timeModule);
-        ;
 
         List<Map<String, Object>> flattenedNodes = new ArrayList<>();
         Set<String> allColumnNames = new LinkedHashSet<>();
@@ -268,14 +267,6 @@ public class Aggregator {
         } catch (IOException e) {
             e.printStackTrace();
         }
-    }
-
-    private void calculateStatisticsForDatapoints(Map<Long, AggregatedDatapoint> datapointsMappedToTimestamps) {
-        System.out.println("Calculating statistics for datapoints:");
-        DatapointStatistics datapointStatistics = new DatapointStatistics(datapointsMappedToTimestamps);
-
-
-        // write statistics to file
     }
 
     private List<MeasurementResultDatapoint> fetchListOfDatapointsFromDirectories(Path baseOutputDirectory, String outputDirectory, String softwareName) throws IOException {

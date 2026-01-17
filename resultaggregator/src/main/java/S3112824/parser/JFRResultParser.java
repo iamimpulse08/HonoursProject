@@ -1,7 +1,7 @@
 package S3112824.parser;
 
-import com.s3112824.aggregator.model.FlightRecorderDataPoint;
-import com.s3112824.aggregator.model.MeasurementResultDatapoint;
+import S3112824.model.FlightRecorderDataPoint;
+import S3112824.model.MeasurementResultDatapoint;
 import jdk.jfr.consumer.RecordedEvent;
 import jdk.jfr.consumer.RecordingFile;
 

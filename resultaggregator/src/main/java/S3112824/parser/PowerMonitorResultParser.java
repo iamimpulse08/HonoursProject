@@ -1,12 +1,12 @@
 package S3112824.parser;
 
+import S3112824.model.MeasurementResultDatapoint;
+import S3112824.model.PowerMonitorDataPoint;
 import com.fasterxml.jackson.databind.MapperFeature;
 import com.fasterxml.jackson.databind.MappingIterator;
 import com.fasterxml.jackson.dataformat.csv.CsvMapper;
 import com.fasterxml.jackson.dataformat.csv.CsvSchema;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.s3112824.aggregator.model.MeasurementResultDatapoint;
-import com.s3112824.aggregator.model.PowerMonitorDataPoint;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -23,6 +23,7 @@ public class PowerMonitorResultParser implements ResultParser {
      * @return
      */
     private List<PowerMonitorDataPoint> parseSingleCSV(Path csvLocation) {
+
         CsvMapper csvMapper = CsvMapper.builder().enable(MapperFeature.ACCEPT_CASE_INSENSITIVE_PROPERTIES).build();
         csvMapper.registerModule(new JavaTimeModule());
 
