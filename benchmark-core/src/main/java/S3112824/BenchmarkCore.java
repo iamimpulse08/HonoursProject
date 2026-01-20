@@ -64,7 +64,7 @@ public class BenchmarkCore {
     private static String collectionType = "ALL";
 
     @Argument(alias = "cst", description = "The name of the collection sub-type you wish to test: ORDERED, UNORDERED, ALL, etc")
-    private static String collectionSubType = "NONE";
+    private static String collectionSubType = "ALL";
 
     @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
     private static int measurementIterations = 5;
@@ -205,9 +205,11 @@ public class BenchmarkCore {
         }
         // TODO : After running the specified test, aggregate all results.
         // immediately writes aggregated results to the output directory.
-/*        Aggregator aggregator = new Aggregator();
+
+
+        Aggregator aggregator = new Aggregator();
         String aggregatorDir = Paths.get(aggregator.getOutputDirectory()).toString();
-        aggregator.setAndWriteDatapointsForEachRun(aggregatorDir, timestamp);*/
+        aggregator.setAndWriteDatapointsForEachRun(aggregatorDir, timestamp);
 
     }
 

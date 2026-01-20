@@ -19,6 +19,7 @@ public class JFRResultParser implements ResultParser {
 
             // create local set to remove duplicates, seen 500k events after a major data generation change.
             Set<FlightRecorderDataPoint> datapointsSet = new TreeSet<>(Comparator.comparing(FlightRecorderDataPoint::getTimestampMillis));
+            List<FlightRecorderDataPoint> datapointsList = new ArrayList<>();
             while(recording.hasMoreEvents()) {
                 RecordedEvent event = recording.readEvent();
 
@@ -39,9 +40,12 @@ public class JFRResultParser implements ResultParser {
                 }
 
                 FlightRecorderDataPoint recordingDTO = new FlightRecorderDataPoint(event, timestamp);
-                datapointsSet.add(recordingDTO);
+                datapointsList.add(recordingDTO);
             }
 
+            // basically reducing the .equals checks between adding all operations, and in theory JIT might realise this can be optimised (?)
+            // because it's doing add operations all at once, and then doing add operations (which compares objects on their .equals, which is largely in-efficient)
+            datapointsSet.addAll(datapointsList);
             flightRecorderDatapoints.addAll(datapointsSet);
 
             if (flightRecorderDatapoints.isEmpty()) {

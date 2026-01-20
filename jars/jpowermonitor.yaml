@@ -9,7 +9,7 @@ calmDownIntervalInMs: 1000
 percentageOfSamplesAtBeginningToDiscard: 20
 # Sampling interval in milliseconds. This is the interval the data source for the sensor values is questioned for new values.
 # Too short intervals also affect the energy consumption!
-samplingIntervalInMs: 300
+samplingIntervalInMs: 240
 # Conversion factor to calculate approximated CO2 consumption in grams from energy consumption per kWh.
 # Depends on the energy mix of your location, for Germany compare e.g. https://www.umweltbundesamt.de/themen/klima-energie/energieversorgung/strom-waermeversorgung-in-zahlen#Strommix
 # Value for year 2022: 498
@@ -71,7 +71,7 @@ javaAgent:
   measurementIntervalInMs: 125
   # Gather statistics interval in milliseconds. This is the interval the stacktrace of each active thread is questioned for active methods.
   # Too short intervals also affect the energy consumption!
-  gatherStatisticsIntervalInMs: 2
+  gatherStatisticsIntervalInMs: 12
   # Write energy measurement results to CSV files interval in seconds.
   writeEnergyMeasurementsToCsvIntervalInS: 0
   # ------------------------------------------------

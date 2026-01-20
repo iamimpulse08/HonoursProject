@@ -11,7 +11,7 @@ public class BenchmarkType {
     private CollectionSubType collectionSubType;
 
     public enum CollectionSubType {
-        IMMUTABLE("UNORDERED"),
+        IMMUTABLE_MAP_COPY_OF("IMMUTABLE_MAP_COPY_OF"),
         IMMUTABLE_SORTED("ORDERED"),
         ALL("ALL"),
         NONE("NONE")

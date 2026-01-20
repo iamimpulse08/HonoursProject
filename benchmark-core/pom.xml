@@ -28,6 +28,11 @@
             <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
+            <groupId>S3112824</groupId>
+            <artifactId>resultaggregator</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
             <groupId>com.github.spullara.cli-parser</groupId>
             <artifactId>cli-parser</artifactId>
             <version>1.1.5</version>

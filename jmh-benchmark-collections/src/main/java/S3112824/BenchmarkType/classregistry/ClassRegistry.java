@@ -1,7 +1,7 @@
 package S3112824.BenchmarkType.classregistry;
 
 import S3112824.BenchmarkType.BenchmarkType;
-import S3112824.guava.GuavaCollections;
+import S3112824.guava.ImmutableMapCopyOf;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,11 +25,11 @@ public class ClassRegistry {
                     CommonsSets.class
             ),*/
             // GUAVA
-            GuavaCollections.class, new ClassDescriptor(
+            ImmutableMapCopyOf.class, new ClassDescriptor(
                     BenchmarkType.Software.GUAVA,
                     BenchmarkType.CollectionType.MAPS,
-                    BenchmarkType.CollectionSubType.NONE,
-                    GuavaCollections.class // TODO Replace with a more specific class.
+                    BenchmarkType.CollectionSubType.IMMUTABLE_MAP_COPY_OF,
+                    ImmutableMapCopyOf.class // TODO Replace with a more specific class.
             )
     );
 

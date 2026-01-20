@@ -7,16 +7,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 
 public class PowerMonitorDataPoint extends MeasurementResultDatapoint implements Comparable<PowerMonitorDataPoint>{
-
-    @JsonAlias({"SystemTimeMillisPrecise"})
-    @JsonProperty("SystemTimeMillisPrecise")
-    Double preciseSystemTime;
-
-    @JsonAlias({"Time"})
-    @JsonProperty("timestamp")
-    @JsonFormat(pattern = "yyyy/MM/dd'T'HH:mm:ss-SSS")
-    LocalDateTime timestamp;
-
     @JsonAlias({"ThreadName"})
     String threadName;
 
@@ -49,22 +39,12 @@ public class PowerMonitorDataPoint extends MeasurementResultDatapoint implements
                                  Double co2Value) {
         super();
         this.timestampMillis = timestampMillis;
-        this.preciseSystemTime = preciseSystemTime;
-        this.timestamp = timestamp;
         this.threadName = threadName;
         this.methodName = methodName;
         this.powerValue = powerValue;
         this.measurementUnit = measurementUnit;
         this.co2Unit = co2Unit;
         this.co2Value = co2Value;
-    }
-
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
-
-    public void setTimestamp(LocalDateTime timestamp) {
-        this.timestamp = timestamp;
     }
 
     public String getThreadName() {
@@ -118,7 +98,7 @@ public class PowerMonitorDataPoint extends MeasurementResultDatapoint implements
     @Override
     public boolean equals(Object obj) {
         if (obj instanceof PowerMonitorDataPoint other) {
-            return (this.preciseSystemTime.equals(other.powerValue)
+            return (this.timestampMillis.equals(other.timestampMillis)
                             && this.methodName.equals(other.methodName)
                             && this.threadName.equals(other.threadName)
                             && this.powerValue == other.powerValue);

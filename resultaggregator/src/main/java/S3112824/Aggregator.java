@@ -37,6 +37,15 @@ public class Aggregator {
     @Argument(alias = "f", description = "The filter to apply to the JFR results.")
     private static boolean filterByOnlyEnergy = true;
 
+    /**
+     * This variable is false due to the time investment this would end up requiring, and I need to move onto something else.
+     */
+    @Argument(alias = "jfrParse", description = "Parse JFR datapoints, and attempt to map them to JPM datapoints")
+    private static boolean parseAndAggregateJFR = false;
+
+
+
+
     public String getOutputDirectory() {
         return outputDirectory;
     }
@@ -242,15 +251,8 @@ public class Aggregator {
         // TODO : re-implement writing to file using collected datapoints.
         // TODO implement the power monitor DTO logic, and aggregating based on timestamps.
         // TODO : This method could do with a refactor, to extract the logic of gathering all datapoints, setting datapoints, etc.
-        List<MeasurementResultDatapoint> jfrDatapointsLIST = fetchListOfDatapointsFromDirectories(baseOutputDirectory, outputDirectory, "jfr");
-        List<MeasurementResultDatapoint> jpmDatapointsLIST = fetchListOfDatapointsFromDirectories(baseOutputDirectory, outputDirectory, "jPowerMonitor");
-
-        //Map<Long, AggregatedDatapoint> aggregatedDataMappedToTimestamps = aggregateDatapoints();
-        //writeAggregatedDatapoints(outputDirectory, resultDirectoryTimestamp, aggregatedDataMappedToTimestamps);
-        //aggregateGroupedJFRtoJPM(jfrDatapoints, jpmDatapoints);
-        //calculateStatisticsForDatapoints(aggregatedDataMappedToTimestamps);
-        Map<MeasurementResultDatapoint, List<MeasurementResultDatapoint>> jpmMappedToJfrEvents = aggregateGroupedJFRtoJPM(jfrDatapointsLIST, jpmDatapointsLIST);
-        summariseJFREvents(jpmMappedToJfrEvents);
+        List<MeasurementResultDatapoint> jfrDatapointsLIST = fetchListOfDatapointForSoftwareName(baseOutputDirectory, outputDirectory, "jfr");
+        List<MeasurementResultDatapoint> jpmDatapointsLIST = fetchListOfDatapointForSoftwareName(baseOutputDirectory, outputDirectory, "jPowerMonitor");
     }
 
     private void writeAggregatedDatapoints(String outputDirectory, String resultDirectoryTimestamp, Map<Long, AggregatedDatapoint> aggregatedDatapoints) {
@@ -268,7 +270,7 @@ public class Aggregator {
         }
     }
 
-    private List<MeasurementResultDatapoint> fetchListOfDatapointsFromDirectories(Path baseOutputDirectory, String outputDirectory, String softwareName) throws IOException {
+    private List<MeasurementResultDatapoint> fetchListOfDatapointForSoftwareName(Path baseOutputDirectory, String outputDirectory, String softwareName) throws IOException {
 
         List<MeasurementResultDatapoint> datapoints = new ArrayList<>();
         Path toolDirectory = Paths.get("results", softwareName, resultDirectoryTimestamp);
@@ -278,9 +280,13 @@ public class Aggregator {
             return datapoints; // empty list, return early.
         }
 
+        /*
+        The following code is jank bruteforce and could probably be optimised, however, I want all of my collections to be aggregated at once.
+         */
         for (File collectionTypeDirectory : collectionTypes) {
             if (collectionTypeDirectory.isDirectory()) {
                 File[] subtypeDir = collectionTypeDirectory.listFiles();
+                String collectionTypeName = collectionTypeDirectory.getName();
                 if (subtypeDir == null) {
                     continue;
                 }
@@ -297,14 +303,16 @@ public class Aggregator {
                             continue;
                         }
 
-                        for (File openSourceSoftwareName : softwareNames) {
-                            File[] opensourceSoftwareName = openSourceSoftwareName.listFiles();
-                            if (opensourceSoftwareName == null) {
+                        for (File openSourceSoftware : softwareNames) {
+                            File[] library = openSourceSoftware.listFiles();
+                            String collectionSubTypeName = openSourceSoftware.getName();
+                            if (library == null) {
                                 continue;
                             }
-                            for (File runDirectories : opensourceSoftwareName) {
+                            for (File runDirectories : library) {
                                 // now inside "Guava/COMMONS/*".
-                                datapoints.addAll(retrieveMeasurementsFromFiles(baseOutputDirectory, outputDirectory, softwareName, subtypeName.getName(), runDirectories));
+                                String libraryName = runDirectories.getName();
+                                datapoints.addAll(retrieveMeasurementsFromFiles(baseOutputDirectory, resultDirectoryTimestamp, outputDirectory, softwareName, collectionTypeName, collectionSubTypeName, libraryName, runDirectories));
                             }
                         }
                     }
@@ -318,7 +326,20 @@ public class Aggregator {
         return datapoints;
     }
 
-    List<MeasurementResultDatapoint> retrieveMeasurementsFromFiles(Path baseOutputDirectory, String outputDirectory, String softwareName, String implementationSoftware, File runDirectories) throws IOException {
+
+    // TODO : potentially reform the URI from using "subtype" hard coded.
+    /**
+     * This method retrieves all measurements from "results/{softwareName}/{timestamp}/"{collectionType}/subtype/{collectionSubType}/{libraryName}/"
+     * @param baseOutputDirectory The path to "results/aggregator/timestamp"
+     * @param resultDirectoryTimestamp The timestamp of the results directory to aggregate, keeps files sorted by date, so that when we're doing statistics we can see change / time (?)
+     * @param outputDirectory The path to "results/aggregator"
+     * @param softwareName The software which took the measurement e.g. "jPowerMonitor" or "JFR".
+     * @param collectionType The type of collection e.g. "MAPS" or "SETS"
+     * @param collectionSubType The subtype of a collection, e.g. "ImmutableMap", "ImmutableMap_Copy_Of", "ImmutableMap_Builder_Build", "ImmutableMap_get", "ImmutableMap_Builder_put"
+     * @param libraryName The name of the library which took the measurement e.g. "Guava" or "COMMONS"
+     * @param runDirectories The directories where "run-0", "run-1", etc. exist.
+    **/
+    List<MeasurementResultDatapoint> retrieveMeasurementsFromFiles(Path baseOutputDirectory, String resultDirectoryTimestamp, String outputDirectory, String softwareName, String collectionType, String collectionSubType, String libraryName, File runDirectories) throws IOException {
 
         List<MeasurementResultDatapoint> measurements = new ArrayList<>();
 
@@ -338,18 +359,25 @@ public class Aggregator {
                 for (File jpmOrJfrFile : softwareOutputFiles) {
                     Path softwareResult = Paths.get(jpmOrJfrFile.toURI());
 
-                    measurementResults.addAll(fetchDatapoints(outputDirectory, softwareResult));
+                    measurementResults.addAll(fetchDatapointListFromFile(outputDirectory, softwareResult));
                 }
 
+                // why am I adding all files to this list?.
                 measurements.addAll(measurementResults);
 
                 // append "run-0", or "run-1" to the file path as a directory.
-                Path timestampedDirectory = baseOutputDirectory.resolve(Paths.get(implementationSoftware, runIteration));
+                Path timestampedDirectory = baseOutputDirectory.resolve(Paths.get(collectionSubType));
 
                 // create all parent directories as they may not exist.
                 Files.createDirectories(timestampedDirectory);
 
-                File fileToWrite = timestampedDirectory.resolve(implementationSoftware+"-"+softwareName + ".csv").toFile();
+                File fileToWrite = timestampedDirectory.resolve(runIteration + "-"
+                        +  softwareName + "-"
+                        + collectionType + "-"
+                        + collectionSubType + "-"
+                        + libraryName + "-"
+                        + resultDirectoryTimestamp
+                        + ".csv").toFile();
 
                 // sort file before writing.
                 measurementResults.sort(Comparator.comparing(MeasurementResultDatapoint::getTimestampMillis));
@@ -369,9 +397,16 @@ public class Aggregator {
     private List<MeasurementResultDatapoint> retrieveDataPointsForSingleFile(String resultDirectoryTimestamp, Path filePath, String fileName) {
         List<MeasurementResultDatapoint> datapoints = List.of();
 
-        if (fileName.contains("output.jfr")) {
+        if (!parseAndAggregateJFR && fileName.contains("output.jfr")) {
+            System.out.println("Skipping JFR data points as they are not being aggregated (check args if this was not intentional).");
+            return datapoints;
+        }
+
+        if (parseAndAggregateJFR && fileName.contains("output.jfr")) {
+            // TODO : Flatten JFR datapoints.
             datapoints = jfrResultParser.parseOutputFileToListOfRespectiveObjects(resultDirectoryTimestamp, filePath, filterByOnlyEnergy);
-        } else if (fileName.contains("jPowerMonitor")) {
+        }
+        else if (fileName.contains("jPowerMonitor")) {
             datapoints = powerMonitorResultParser.parseOutputFileToListOfRespectiveObjects(resultDirectoryTimestamp, filePath, filterByOnlyEnergy);
         }
         return datapoints;
@@ -384,7 +419,7 @@ public class Aggregator {
      * @param filePath                 The path of the file to draw data from.
      * @return Returns the datapoints that were written to the file.
      */
-    private List<MeasurementResultDatapoint> fetchDatapoints(String resultDirectoryTimestamp, Path filePath) {
+    private List<MeasurementResultDatapoint> fetchDatapointListFromFile(String resultDirectoryTimestamp, Path filePath) {
 
         // creates a string of, "../results/aggregator/<timestamp>/<outputFileName>.csv"
         String fileName = filePath.getFileName().toString();
@@ -393,40 +428,7 @@ public class Aggregator {
         return retrieveDataPointsForSingleFile(resultDirectoryTimestamp, filePath, fileName);
     }
 
-/*
-    public Map<Long, AggregatedDatapoint> aggregateDatapoints() {
 
-        Map<Long, AggregatedDatapoint> aggregatedDatapoints = new HashMap<>();
-
-        // add all datapoints to a map of <timestamp, object>
-        Map<Long, MeasurementResultDatapoint> jpmMap = getMappedVersionOfDatapoints(jpmDatapoints);
-        Map<Long, MeasurementResultDatapoint> jfrMap = getMappedVersionOfDatapoints(jfrDatapoints);
-
-        // by this point all we should have is a map of <timestamp, object> for each datatype, and can confirm duplicates were removed.
-        for (Map.Entry<Long, MeasurementResultDatapoint> entry : jpmMap.entrySet()) {
-
-            Long key = entry.getKey();
-            PowerMonitorDataPoint jpmDatapoint = (PowerMonitorDataPoint) entry.getValue();
-
-            // if there's a point of data for each event (CORRELATING DUPLICATES), create a new wrapper object.
-            if (jfrMap.containsKey(key)) {
-
-                FlightRecorderDataPoint jfrDatapoint = (FlightRecorderDataPoint) jfrMap.get(key);
-
-                // timestamps should be identical, so we can use either datapoint.
-                AggregatedDatapoint aggregatedDatapoint = new AggregatedDatapoint(jfrDatapoint, jpmDatapoint, key);
-                aggregatedDatapoints.put(key, aggregatedDatapoint);
-            }
-            // if there's no point of data for JFR, we can keep the datapoint, however, we set the flight recorder datapoint to null.
-            // TODO implement handling of null datapoints in the class which is to use this data.
-            else {
-
-                AggregatedDatapoint aggregatedDatapoint = new AggregatedDatapoint(null, jpmDatapoint, key);
-                aggregatedDatapoints.put(key, aggregatedDatapoint);
-            }
-        }
-        return aggregatedDatapoints;
-    }*/
 
     private Map<Long, MeasurementResultDatapoint> getMappedVersionOfDatapoints(List<List<MeasurementResultDatapoint>> datapoints) {
         Map<Long, MeasurementResultDatapoint> jpmMap = new HashMap<>();
@@ -491,6 +493,13 @@ public class Aggregator {
         return mappedDatapoints;
     }
 
+    /**
+     * This method summarises USEFUL information such as
+     * - memory allocation statistics
+     * - heap summary
+     * - CPU load: jvmUser, jvmSystem, machineTotal
+     * @param jpmMappedToJFREvents A mapping of a JPM datapoint to a list of JFR data points which lie between the current timestamp and the next timestamp.
+     */
     private void summariseJFREvents(Map<MeasurementResultDatapoint, List<MeasurementResultDatapoint>> jpmMappedToJFREvents) {
 
         // for every entry in the map.
