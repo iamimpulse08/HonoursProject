@@ -20,8 +20,7 @@ public class JMHBenchmark {
     protected Map<Integer, Person> personsMap;
     RandomModelDataGenerator generator;
 
-    private final String repositoryRoot = "C:\\Users\\kiera\\Documents\\CSCU9Z7 Honours Project\\BenchmarkingSuite";
-    private final String jsonSelfGeneratedPersonsData = repositoryRoot + "\\shared-data\\json\\output.json";
+    private final String jsonSelfGeneratedPersonsData = "shared-data\\json\\output.json";
     protected int[] pregeneratedLookupIndexes;
     Random random = new Random(40);
 

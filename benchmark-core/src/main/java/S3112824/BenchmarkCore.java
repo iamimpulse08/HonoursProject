@@ -67,33 +67,33 @@ public class BenchmarkCore {
     private static String collectionSubType = "ALL";
 
     @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
-    private static int measurementIterations = 5;
+    private static Integer measurementIterations = 5;
 
     @Argument(alias = "pw", description = "Perform warmup?")
-    private static boolean performWarmup = false;
+    private static Boolean performWarmup = false;
 
     @Argument(alias = "wi", description = "How many iterations to warmup per run?")
-    private static int warmupIterations = 1;
+    private static Integer warmupIterations = 1;
 
     @Argument(alias = "mt", description = "How long to measure per iteration (s)")
-    private static int measurementTime = 5;
+    private static Integer measurementTime = 5;
 
     @Argument(alias = "f", description = "The number of JVM forks to spawn per benchmark run (?)")
-    private static int forks = 4;
+    private static Integer forks = 4;
     /**
      * Should give the JVM time to warmup (?), default to 0
      */
     @Argument(alias = "wt", description = "How long to warmup per iteration (s). Untested, but I theorise it is better to warmup for longer on less iterations")
-    private static int warmupTime = 2;
+    private static Integer warmupTime = 2;
 
     @Argument(alias = "numOfThreads", description = "The number of threads for the software to use.")
-    private static int numberOfThreads = 8;
+    private static Integer numberOfThreads = 8;
 
     @Argument(alias = "oJMH", description = "Whether JMH's output should be put into a JSON file at the end of completing a run.")
-    private static boolean outputJmhResults = true;
+    private static Boolean outputJmhResults = true;
 
     @Argument(alias = "pJFR", description = "Whether JFR should record during these benchmarks")
-    private static boolean profileJFR = true;
+    private static Boolean profileJFR = true;
 
     private final ClassRegistry classRegistry;
 
