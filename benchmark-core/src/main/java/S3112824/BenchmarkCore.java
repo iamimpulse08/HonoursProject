@@ -213,6 +213,19 @@ public class BenchmarkCore {
 
     }
 
+    /**
+     * This method takes the required parameters and adds additional information to the JVM args passed into the JMH Runner.
+     * It first replaces the settings location string "#PROFILESETTINGSLOCATION#" with the appropriate Path to the .jfc settings configuration,
+     * or sets the default profiling configuration to that of "profile".
+     *
+     * Java Flight Recording is not guarenteed as it depends upon the "profileJFR" field being "true", otherwise it constructs
+     * a default JVM list of strings containing only the Java Agent Jar location for jPowerMonitor, and then appends the output directory for those results,
+     * finally converting the list of strings to a String array to be used by the Options object.
+     * @param flightRecorderOutputDir
+     * @param powerMonitorOutputDir
+     * @param timestamp
+     * @return
+     */
     private static String[] configureJmhRecordingOptions(String flightRecorderOutputDir, String powerMonitorOutputDir, int timestamp) {
         Path settingsPath = Paths.get("JFR-settings.jfc");
 
