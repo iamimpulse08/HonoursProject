@@ -8,10 +8,7 @@ import org.openjdk.jmh.annotations.*;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @State(Scope.Benchmark)
@@ -35,6 +32,10 @@ public class JMHBenchmark {
         this.personsList = getPersonsList();
         this.personsMap = getPersonsMap();
         this.pregeneratedLookupIndexes = getPregeneratedLookupIndexes();
+    }
+
+    public Set<Person> getPersonsSet() {
+        return new HashSet<>(personsList);
     }
 
     public List<Person> getPersonsList() throws IOException {

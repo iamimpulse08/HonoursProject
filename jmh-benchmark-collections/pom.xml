@@ -67,5 +67,14 @@
             <!-- Guava Commons toArray implementation overwrite.
             <systemPath>${jarsDirectory}/iterables-toArray-1.0.0.jar</systemPath> -->
         </dependency>
+
+        <!-- Commons Collections Jar -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-collections4</artifactId>
+            <version>4.6.0-SNAPSHOT.jar</version>
+            <scope>system</scope>
+            <systemPath>${jarsDirectory}/commons/commons-collections4-4.6.0-SNAPSHOT.jar</systemPath>
+        </dependency>
     </dependencies>
 </project>

@@ -1,6 +1,7 @@
 package S3112824.BenchmarkType.classregistry;
 
 import S3112824.BenchmarkType.BenchmarkType;
+import S3112824.commons.UnmodifiableMapOperations;
 import S3112824.guava.ImmutableMapCopyOf;
 
 import java.util.ArrayList;
@@ -30,6 +31,12 @@ public class ClassRegistry {
                     BenchmarkType.CollectionType.MAPS,
                     BenchmarkType.CollectionSubType.IMMUTABLE_MAP_COPY_OF,
                     ImmutableMapCopyOf.class // TODO Replace with a more specific class.
+            ),
+            UnmodifiableMapOperations.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    BenchmarkType.CollectionType.MAPS,
+                    BenchmarkType.CollectionSubType.UNMODIFIABLE_MAP,
+                    UnmodifiableMapOperations.class
             )
     );
 

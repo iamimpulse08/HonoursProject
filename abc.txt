@@ -1,0 +1,9 @@
+
+
+Removing Decorator to Improve Energy Efficiency:
+https://www.researchgate.net/profile/Mel-O-Cinneide/publication/362169262_Removing_Decorator_to_Improve_Energy_Efficiency/links/66276251f7d3fc28747712e0/Removing-Decorator-to-Improve-Energy-Efficiency.pdf
+
+Energy Proﬁles of Java Collections Classes
+https://dl.acm.org/doi/epdf/10.1145/2884781.2884869
+
+

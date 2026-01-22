@@ -13,6 +13,7 @@ public class BenchmarkType {
     public enum CollectionSubType {
         IMMUTABLE_MAP_COPY_OF("IMMUTABLE_MAP_COPY_OF"),
         IMMUTABLE_SORTED("ORDERED"),
+        UNMODIFIABLE_MAP("UNMODIFIABLE_MAP"),
         ALL("ALL"),
         NONE("NONE")
         ;

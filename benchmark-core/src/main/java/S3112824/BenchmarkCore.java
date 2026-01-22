@@ -58,7 +58,7 @@ public class BenchmarkCore {
     private static Integer numberOfRuns = 1;
 
     @Argument(alias = "sn", description = "The name of the open source software: GUAVA, COMMONS, BASE, etc")
-    private static String softwareName = "ALL"; // TODO : Refactor aggregator to comply with this.
+    private static String softwareName = "COMMONS"; // TODO : Refactor aggregator to comply with this.
 
     @Argument(alias = "ct", description = "The name of the collection type to test: SETS, MAPS, ALL, etc")
     private static String collectionType = "ALL";
