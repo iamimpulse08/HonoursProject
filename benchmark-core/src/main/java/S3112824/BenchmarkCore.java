@@ -11,6 +11,8 @@ import S3112824.BenchmarkType.classregistry.ClassDescriptor;
 import S3112824.BenchmarkType.classregistry.ClassRegistry;
 import com.sampullara.cli.Args;
 import com.sampullara.cli.Argument;
+import org.apache.commons.collections4.Unmodifiable;
+import org.apache.commons.collections4.map.UnmodifiableMap;
 import org.openjdk.jmh.results.RunResult;
 import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
@@ -23,9 +25,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+import java.util.*;
 
 /**
  * This class should definitely be used by an outsider to run benchmarks X number of times and aggregate the results inbetween.
@@ -213,6 +213,19 @@ public class BenchmarkCore {
 
     }
 
+    /**
+     * This method takes the required parameters and adds additional information to the JVM args passed into the JMH Runner.
+     * It first replaces the settings location string "#PROFILESETTINGSLOCATION#" with the appropriate Path to the .jfc settings configuration,
+     * or sets the default profiling configuration to that of "profile".
+     *
+     * Java Flight Recording is not guarenteed as it depends upon the "profileJFR" field being "true", otherwise it constructs
+     * a default JVM list of strings containing only the Java Agent Jar location for jPowerMonitor, and then appends the output directory for those results,
+     * finally converting the list of strings to a String array to be used by the Options object.
+     * @param flightRecorderOutputDir
+     * @param powerMonitorOutputDir
+     * @param timestamp
+     * @return
+     */
     private static String[] configureJmhRecordingOptions(String flightRecorderOutputDir, String powerMonitorOutputDir, int timestamp) {
         Path settingsPath = Paths.get("JFR-settings.jfc");
 
