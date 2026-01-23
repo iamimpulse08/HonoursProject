@@ -26,16 +26,16 @@ public class ClassRegistry {
                     CommonsSets.class
             ),*/
             // GUAVA
-            ImmutableMapCopyOf.class, new ClassDescriptor(
+/*            ImmutableMapCopyOf.class, new ClassDescriptor(
                     BenchmarkType.Software.GUAVA,
                     BenchmarkType.CollectionType.MAPS,
                     BenchmarkType.CollectionSubType.IMMUTABLE_MAP_COPY_OF,
                     ImmutableMapCopyOf.class // TODO Replace with a more specific class.
-            ),
+            ),*/
             UnmodifiableMapOperations.class, new ClassDescriptor(
                     BenchmarkType.Software.COMMONS,
                     BenchmarkType.CollectionType.MAPS,
-                    BenchmarkType.CollectionSubType.UNMODIFIABLE_MAP,
+                    BenchmarkType.CollectionSubType.UNMODIFIABLE_MAP_OPERATIONS,
                     UnmodifiableMapOperations.class
             )
     );

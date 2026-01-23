@@ -41,7 +41,7 @@ public class BenchmarkCore {
     static String timestamp = TIME_FORMATTER.format(java.time.LocalDateTime.now()); // grab the current time-stamp before the recordings start to group results.
 
         // POWER MONITOR VARIABLES
-    static String powerMonitorLocation = "jars"+ File.separator + "jpowermonitor-1.2.12-all.jar"; // the last version of jPM that works.
+    static String powerMonitorLocation = "jars"+ File.separator + "jpowermonitor-1.2.2-all.jar"; // the last version of jPM that works.
     static String newPowerMonitorLocation = "jars" + File.separator + "jpowermonitor-1.2.2-SNAPSHOT-all.jar";
     static final String powerMonitorOutputDir = "results" + File.separator + "jpowermonitor" + File.separator;
     static String powerOutputDir = powerMonitorOutputDir + timestamp; // create the directory for the power monitor results.

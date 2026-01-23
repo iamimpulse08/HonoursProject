@@ -1,5 +1,6 @@
 package S3112824.guava;
 
+import S3112824.parents.BaseMapClass;
 import S3112824.parents.JMHBenchmark;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableListMultimap;
@@ -11,9 +12,9 @@ import org.openjdk.jmh.infra.Blackhole;
 
 import S3112824.jsonGeneration.model.Person;
 
-public class ImmutableMapCopyOf extends JMHBenchmark {
+public class ImmutableMapCopyOf extends BaseMapClass {
 
-    //@Benchmark
+    /*//@Benchmark
     public ImmutableSet<Person> ImmutableSetBuilder() {
         ImmutableSet.Builder<Person> builder = ImmutableSet.builder();
         
@@ -50,7 +51,7 @@ public class ImmutableMapCopyOf extends JMHBenchmark {
 
             //personImmutableMultiMapBuilder.put(person.getId().toString(), a);
         }
-        /* TODO Ignore the fact this code doesn't work, how does the idea of modifying ImmutableMap . build() to keep the same Immutable map (effectively making it fit for repurpose).
+        *//* TODO Ignore the fact this code doesn't work, how does the idea of modifying ImmutableMap . build() to keep the same Immutable map (effectively making it fit for repurpose).
             Instead of building a new ImmutableMap Builder every single time, we just reuse the same one, check the energy consumption different
 
             Full Method Below:
@@ -89,7 +90,7 @@ public class ImmutableMapCopyOf extends JMHBenchmark {
                     return RegularImmutableMap.fromEntryArray(localSize, localEntries, throwIfDuplicateKeys);
             }
         }
-        * */
+        * *//*
 
 
 
@@ -100,9 +101,9 @@ public class ImmutableMapCopyOf extends JMHBenchmark {
         blackhole.consume(personImmutableMultiMapBuilder);
     }
 
-    /**
+    *//**
      * This benchmark tests the energy efficiency of recreating the Builder object every time.
-     */
+     *//*
     //@Benchmark // RUNNABLE BENCHMARK AS OF 5/1/2026.
     public void ImmutableMapBuilderNewObjectEveryTime(Blackhole blackhole) {
         // this builder is constructed, data is put into it. It is then re-built at every iteration point of the loop,
@@ -118,7 +119,7 @@ public class ImmutableMapCopyOf extends JMHBenchmark {
             ImmutableMap<Integer, Person> map = personImmutableMapBuilder.build();
             blackhole.consume(map);
         }
-    }
+    }*/
 
     /**
      * This benchmark tests the efficiency of using the static copyOf method.
@@ -133,7 +134,7 @@ public class ImmutableMapCopyOf extends JMHBenchmark {
         blackhole.consume(toCopy);
     }
 
-    public void doNothing() throws InterruptedException {
+   /* public void doNothing() throws InterruptedException {
         Thread.sleep(10000);
     }
 
@@ -142,10 +143,10 @@ public class ImmutableMapCopyOf extends JMHBenchmark {
 
 
 
-    /**
+    *//**
      * This benchmark tests the energy efficiency of reusing the same Builder object every time.
      * @param blackhole A blackhole to remove dead code elimination of the finalised ImmutableList.Builder()
-     */
+     *//*
     //@Benchmark
     public void ImmutableMapBuilderSameObject(Blackhole blackhole) {
         // this builder is constructed, data is put into it, it is then re-built at every iteration point of the loop,
@@ -168,7 +169,7 @@ public class ImmutableMapCopyOf extends JMHBenchmark {
 
         }
         // each "cycle" of this test runs for ~350 - 1k ms at 1 million mapSize.
-    }
+    }*/
 
     // TODO Full error stack trace (only affects bottom because it doesn't re-use itself every time.:
     /*

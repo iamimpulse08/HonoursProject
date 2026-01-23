@@ -11,6 +11,7 @@ public class UnmodifiableMapBenchmark extends BaseMapClass {
 
     org.apache.commons.collections4.map.UnmodifiableMap<Integer, Person> unmodifiableMap;
     @Setup
+    @Override
     public void setup() throws IOException {
         super.setup();
         unmodifiableMap = (org.apache.commons.collections4.map.UnmodifiableMap<Integer, Person>) org.apache.commons.collections4.map.UnmodifiableMap.unmodifiableMap(personsMap);

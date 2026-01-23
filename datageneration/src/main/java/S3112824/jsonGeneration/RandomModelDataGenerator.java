@@ -41,7 +41,7 @@ public class RandomModelDataGenerator {
 
     public static void main(String[] args) {
         RandomModelDataGenerator generator = new RandomModelDataGenerator();
-        List<Person> personList = generator.generatePersons(10000);
+        List<Person> personList = generator.generatePersons(TEN_THOUSAND.value);
 
         try {
             generator.writeJSONDataToFile(personList);
@@ -59,7 +59,7 @@ public class RandomModelDataGenerator {
     private void writeJSONDataToFile(List<Person> personList) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
 
-        Path path = Paths.get("json-data/", "output.json");
+        Path path = Paths.get("shared-data","json", "output.json");
 
         if (!Files.exists(path)) {
             Files.createFile(path);

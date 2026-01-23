@@ -15,7 +15,8 @@ public class BenchmarkType {
         IMMUTABLE_SORTED("ORDERED"),
         UNMODIFIABLE_MAP("UNMODIFIABLE_MAP"),
         ALL("ALL"),
-        NONE("NONE")
+        NONE("NONE"),
+        UNMODIFIABLE_MAP_OPERATIONS("UNMODIFIABLE_MAP_OPERATIONS")
         ;
         // NO IDEA
 

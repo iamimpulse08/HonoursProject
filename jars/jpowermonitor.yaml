@@ -39,8 +39,8 @@ measurement:
     # The more paths defined (no more than about 10), the greater the impact on power consumption, since the values must be extracted from the json data.
     paths:
     # if energyInIdleMode is specified, it does not need to be measured before each test.
-#      - { path: [ 'DESKTOP-9JLUTIS', 'AMD Ryzen 7 5700X', 'Powers', 'Package' ], energyInIdleMode: }
-      - { path: [ 'DESKTOP-ICM447T', 'AMD Ryzen 5 5625U with Radeon Graphics', 'Powers', 'Package'], energyInIdleMode: }
+      - { path: [ 'DESKTOP-9JLUTIS', 'AMD Ryzen 7 5700X', 'Powers', 'Package' ], energyInIdleMode: }
+      #- { path: [ 'DESKTOP-ICM447T', 'AMD Ryzen 5 5625U with Radeon Graphics', 'Powers', 'Package'], energyInIdleMode: }
       #- { path: [ 'MSGN13205', 'Intel Core i7-9850H', 'Powers', 'CPU Cores' ], energyInIdleMode: 9.5 }
       #- { path: [ 'MSGN13205', 'Intel Core i7-9850H', 'Temperatures', 'CPU Core #1' ] } # no energyInIdleMode for temperatures...
       #- { path: [ 'MSGN16749', '11th Gen Intel Core i7-11850H', 'Powers', 'CPU Package' ], energyInIdleMode: }

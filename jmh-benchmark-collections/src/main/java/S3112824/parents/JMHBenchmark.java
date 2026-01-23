@@ -19,19 +19,20 @@ public class JMHBenchmark {
     protected Person[] personsArray;
 
     private final String jsonSelfGeneratedPersonsData = "shared-data\\json\\output.json";
-    protected int[] pregeneratedLookupIndexes;
+    protected Integer[] pregeneratedLookupIndexes;
 
-    RandomModelDataGenerator generator;
-    Random random = new Random(40);
+    Random random = new Random(45);
 
     @Setup
     public void setup() throws IOException {
-        generator = new RandomModelDataGenerator();
-
+        this.personsArray = generatePersonsArray();
         this.pregeneratedLookupIndexes = getPregeneratedLookupIndexes();
     }
 
 
+    public Person[] generatePersonsArray() throws IOException {
+        return getPersonsList().toArray(new Person[0]);
+    }
 
     public List<Person> getPersonsList() throws IOException {
         ObjectMapper mapper = new ObjectMapper();
@@ -42,37 +43,17 @@ public class JMHBenchmark {
                 mapper.getTypeFactory().constructCollectionType(List.class, Person.class));
     }
 
-    public Map<Integer, Person> getPersonsMap() throws IOException {
-        return generateMapCollection();
-    }
-
-    public int[] getPregeneratedLookupIndexes() {
-        int[] pregeneratedLookupIndexes;
+    public Integer[] getPregeneratedLookupIndexes() {
+        Integer[] pregeneratedLookupIndexes;
 
         // create an array of X number of indexes filled with data of testData.size()-2.
-        pregeneratedLookupIndexes = new int[mapSize];
+        pregeneratedLookupIndexes = new Integer[mapSize];
 
         for (int i = 0; i < pregeneratedLookupIndexes.length-1; i++) {
             pregeneratedLookupIndexes[i] = random.nextInt(personsArray.length);
         }
         return pregeneratedLookupIndexes;
     }
-
-    /**
-     * Generates a List to use for the test to use from RandomModelDataGenerator.s
-     * @return A list of random Person objects.
-     */
-    private List<Person> generateCollection() {
-        return generator.generatePersons(mapSize);
-    }
-
-    private Map<Integer, Person> generateMapCollection() {
-        return generateMapOfPersonsData(generateCollection());
-    }
-
-
-
-
 
     // 1 mil produces heap space OOM bucket overflow immediately obvious.
     // 100k appears to draw 70% overall utilisation, but closer to 100% on the first 4 cores <- this test is extremely long EST: 5:45, but has been well over.
