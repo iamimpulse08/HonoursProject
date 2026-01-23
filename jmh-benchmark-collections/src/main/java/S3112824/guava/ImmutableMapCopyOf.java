@@ -1,6 +1,6 @@
 package S3112824.guava;
 
-import S3112824.BenchmarkType.JMHBenchmark;
+import S3112824.parents.JMHBenchmark;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableListMultimap;
 import com.google.common.collect.ImmutableMap;

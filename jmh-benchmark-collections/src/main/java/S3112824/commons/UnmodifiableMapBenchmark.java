@@ -1,12 +1,13 @@
 package S3112824.commons;
 
-import S3112824.BenchmarkType.JMHBenchmark;
+import S3112824.parents.BaseMapClass;
+import S3112824.parents.JMHBenchmark;
 import S3112824.jsonGeneration.model.Person;
 import org.openjdk.jmh.annotations.Setup;
 
 import java.io.IOException;
 
-public class UnmodifiableMapBenchmark extends JMHBenchmark {
+public class UnmodifiableMapBenchmark extends BaseMapClass {
 
     org.apache.commons.collections4.map.UnmodifiableMap<Integer, Person> unmodifiableMap;
     @Setup

@@ -1,4 +1,4 @@
-package S3112824.BenchmarkType;
+package S3112824.parents;
 
 
 import S3112824.jsonGeneration.RandomModelDataGenerator;
@@ -16,26 +16,22 @@ import java.util.concurrent.TimeUnit;
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
 public class JMHBenchmark {
 
-    protected List<Person> personsList;
-    protected Map<Integer, Person> personsMap;
-    RandomModelDataGenerator generator;
+    protected Person[] personsArray;
 
     private final String jsonSelfGeneratedPersonsData = "shared-data\\json\\output.json";
     protected int[] pregeneratedLookupIndexes;
+
+    RandomModelDataGenerator generator;
     Random random = new Random(40);
 
     @Setup
     public void setup() throws IOException {
         generator = new RandomModelDataGenerator();
 
-        this.personsList = getPersonsList();
-        this.personsMap = getPersonsMap();
         this.pregeneratedLookupIndexes = getPregeneratedLookupIndexes();
     }
 
-    public Set<Person> getPersonsSet() {
-        return new HashSet<>(personsList);
-    }
+
 
     public List<Person> getPersonsList() throws IOException {
         ObjectMapper mapper = new ObjectMapper();
@@ -57,7 +53,7 @@ public class JMHBenchmark {
         pregeneratedLookupIndexes = new int[mapSize];
 
         for (int i = 0; i < pregeneratedLookupIndexes.length-1; i++) {
-            pregeneratedLookupIndexes[i] = random.nextInt(personsList.size());
+            pregeneratedLookupIndexes[i] = random.nextInt(personsArray.length);
         }
         return pregeneratedLookupIndexes;
     }
@@ -74,20 +70,7 @@ public class JMHBenchmark {
         return generateMapOfPersonsData(generateCollection());
     }
 
-    /**
-     * Setup option
-     * @param list
-     * @return
-     */
-    public Map<Integer, Person> generateMapOfPersonsData(List<Person> list) {
 
-        Map<Integer, Person> map = new HashMap<>(list.size());
-
-        for (int i = 0; i < list.size(); i++) {
-            map.put(i, list.get(i));
-        }
-        return map;
-    }
 
 
 
