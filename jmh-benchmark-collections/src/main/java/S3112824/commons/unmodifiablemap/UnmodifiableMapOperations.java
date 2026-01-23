@@ -1,4 +1,4 @@
-package S3112824.commons;
+package S3112824.commons.unmodifiablemap;
 
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.OperationsPerInvocation;

@@ -18,7 +18,7 @@ public class JMHBenchmark {
 
     protected Person[] personsArray;
 
-    private final String jsonSelfGeneratedPersonsData = "shared-data\\json\\output.json";
+    private final String jsonSelfGeneratedPersonsData = "shared-data" + File.separator + "json" + File.separator + "output.json";
     protected Integer[] pregeneratedLookupIndexes;
 
     Random random = new Random(45);

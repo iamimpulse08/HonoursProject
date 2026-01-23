@@ -46,6 +46,12 @@ public class BenchmarkCore {
     static final String powerMonitorOutputDir = "results" + File.separator + "jpowermonitor" + File.separator;
     static String powerOutputDir = powerMonitorOutputDir + timestamp; // create the directory for the power monitor results.
 
+    // JOULARJX VARIABLES
+    static String joularJXLocation = "jars" + File.separator + "joularjx" + File.separator + "joularjx-3.1.0.jar";
+    static String joularJXConfigLocation = "jars" + File.separator + "joularjx" + File.separator + "config.properties";
+    static final String joularJXOutputDir = "results" + File.separator + "joularJX" + File.separator;
+    static String joularJXTimestampedDir = joularJXOutputDir + timestamp;
+
     // JHM VARIABLES
     static final String baseJmhOutputDir = "results" + File.separator + "jmh" + File.separator + timestamp;
     static String jmhOutputDir = baseJmhOutputDir;
@@ -67,7 +73,7 @@ public class BenchmarkCore {
     private static String collectionSubType = "ALL";
 
     @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
-    private static Integer measurementIterations = 5;
+    private static Integer measurementIterations = 1;
 
     @Argument(alias = "pw", description = "Perform warmup?")
     private static Boolean performWarmup = false;
@@ -76,10 +82,10 @@ public class BenchmarkCore {
     private static Integer warmupIterations = 1;
 
     @Argument(alias = "mt", description = "How long to measure per iteration (s)")
-    private static Integer measurementTime = 5;
+    private static Integer measurementTime = 25;
 
     @Argument(alias = "f", description = "The number of JVM forks to spawn per benchmark run (?)")
-    private static Integer forks = 4;
+    private static Integer forks = 1;
     /**
      * Should give the JVM time to warmup (?), default to 0
      */
@@ -87,13 +93,16 @@ public class BenchmarkCore {
     private static Integer warmupTime = 2;
 
     @Argument(alias = "numOfThreads", description = "The number of threads for the software to use.")
-    private static Integer numberOfThreads = 8;
+    private static Integer numberOfThreads = 14; // leave one core open (?)
 
     @Argument(alias = "oJMH", description = "Whether JMH's output should be put into a JSON file at the end of completing a run.")
     private static Boolean outputJmhResults = true;
 
     @Argument(alias = "pJFR", description = "Whether JFR should record during these benchmarks")
     private static Boolean profileJFR = true;
+
+    @Argument(alias = "windows", description = "Whether using windows (default), or Linux")
+    private static Boolean usingWindows = false;
 
     private final ClassRegistry classRegistry;
 
@@ -157,13 +166,16 @@ public class BenchmarkCore {
         String localFlightRecorderOutputDir;
         String localPowerMonitorOutputDir;
         String localJmhDir;
+        String localJoularJXOutputDir;
 
 
         for (int i = 0; i < numberOfRuns; i++) {
             List<String> localDirectories = List.of(
+
                     localPowerMonitorOutputDir = getNewFilePath(benchmarkClass, powerOutputDir, i),
                     localFlightRecorderOutputDir = getNewFilePath(benchmarkClass, flightRecorderOutputDir ,i),
-                    localJmhDir = getNewFilePath(benchmarkClass, baseJmhOutputDir,i) // update the value of localJmhDir
+                    localJmhDir = getNewFilePath(benchmarkClass, baseJmhOutputDir,i), // update the value of localJmhDir
+                    localJoularJXOutputDir = getNewFilePath(benchmarkClass, joularJXTimestampedDir, i)
             );
             // create a local directory for each run, e.g. root/results/jfr/<timestamp>/<run-{i}>.
             createDirectoriesFromArray(
@@ -171,6 +183,12 @@ public class BenchmarkCore {
             );
 
             String localTimestamp = TIME_FORMATTER.format(java.time.LocalDateTime.now()); // update the timestamp for the current run.
+
+
+            // determine whether to use Windows Power Monitor, or JoularJX. (windows vs linux)
+            if (!usingWindows) {
+                localPowerMonitorOutputDir = localJoularJXOutputDir;
+            }
             String[] jvmArgsArray = configureJmhRecordingOptions(localFlightRecorderOutputDir, localPowerMonitorOutputDir, i); // sets flight recorders output to root/results/jfr/<timestamp>/<run-{i}/output.jfr
 
 
@@ -244,12 +262,20 @@ public class BenchmarkCore {
         // check whether jfr is to be enabled.
         // default strings to be added, then conditionally add based on the context
         // transform list into array
-        List<String> argsList = new ArrayList<>(
-                List.of(new String[] {
-                        "-javaagent:" + newPowerMonitorLocation,
-                        "-Djpowermonitor.csv.results.directory=" + Paths.get(powerMonitorOutputDir)
-                        })
-        );
+        List<String> argsList = new ArrayList<>();
+
+        if (!usingWindows) {
+            argsList.addAll(List.of(new String[] {
+                    "-javaagent:" + joularJXLocation,
+                    "-Djoularjx.config=" + joularJXConfigLocation
+            }));
+        }
+        else {
+            argsList.addAll(List.of(new String[] {
+                    "-javaagent:" + newPowerMonitorLocation,
+                    "-Djpowermonitor.csv.results.directory=" + Paths.get(powerMonitorOutputDir)
+            }));
+        }
 
         if (profileJFR) {
             // append jfr args
