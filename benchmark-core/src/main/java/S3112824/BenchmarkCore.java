@@ -48,6 +48,7 @@ public class BenchmarkCore {
 
     // JOULARJX VARIABLES
     static String joularJXLocation = "jars" + File.separator + "joularjx" + File.separator + "joularjx-3.1.0.jar";
+    static String newJoularJXLocation = "jars" + File.separator + "joularjx" + File.separator + "joularjx-3.1.1.jar";
     static String joularJXConfigLocation = "jars" + File.separator + "joularjx" + File.separator + "config.properties";
     static final String joularJXOutputDir = "results" + File.separator + "joularJX" + File.separator;
     static String joularJXTimestampedDir = joularJXOutputDir + timestamp;
@@ -264,16 +265,19 @@ public class BenchmarkCore {
         // transform list into array
         List<String> argsList = new ArrayList<>();
 
+        Path powerResultsOutputDirectory = Paths.get(powerMonitorOutputDir);
+
         if (!usingWindows) {
             argsList.addAll(List.of(new String[] {
-                    "-javaagent:" + joularJXLocation,
-                    "-Djoularjx.config=" + joularJXConfigLocation
+                    "-javaagent:" + newJoularJXLocation,
+                    "-Djoularjx.config=" + joularJXConfigLocation,
+                    "-Djoularjx.csv.results.directory=" + powerResultsOutputDirectory
             }));
         }
         else {
             argsList.addAll(List.of(new String[] {
                     "-javaagent:" + newPowerMonitorLocation,
-                    "-Djpowermonitor.csv.results.directory=" + Paths.get(powerMonitorOutputDir)
+                    "-Djpowermonitor.csv.results.directory=" + powerResultsOutputDirectory
             }));
         }
 
