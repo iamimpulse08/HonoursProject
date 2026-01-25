@@ -36,38 +36,6 @@ public class UnmodifiableMapOperations extends UnmodifiableMapBenchmark {
 
     @Benchmark
     @OperationsPerInvocation(1)
-    public void mapRandomAccess(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
-            blackhole.consume(unmodifiableMap.get(pregeneratedLookupIndexes[i]));
-        }
-    }
-
-    @Benchmark
-    @OperationsPerInvocation(1)
-    public void mapSequentialAccess(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
-            blackhole.consume(unmodifiableMap.get(i));
-        }
-    }
-
-    @Benchmark
-    @OperationsPerInvocation(1)
-    public void mapContainsKeyRandomAccess(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
-            blackhole.consume(unmodifiableMap.containsKey(pregeneratedLookupIndexes[i]));
-        }
-    }
-
-    @Benchmark
-    @OperationsPerInvocation(1)
-    public void mapContainsKeySequentialAccess(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
-            blackhole.consume(unmodifiableMap.containsKey(i));
-        }
-    }
-
-    @Benchmark
-    @OperationsPerInvocation(1)
     public void mapContainsValueRandomAccess(Blackhole blackhole) {
         for (int i = 0; i < mapSize; i++) {
             blackhole.consume(unmodifiableMap.containsValue(personsArray[pregeneratedLookupIndexes[i]]));
