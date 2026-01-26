@@ -74,7 +74,8 @@
             <artifactId>commons-collections4</artifactId>
             <version>4.6.0-SNAPSHOT.jar</version>
             <scope>system</scope>
-            <systemPath>${jarsDirectory}/commons/commons-collections4-4.6.0-SNAPSHOT.jar</systemPath>
+            <!-- <systemPath>${jarsDirectory}/commons/commons-collections4-4.6.0-SNAPSHOT.jar</systemPath> - the default path -->
+            <systemPath>${jarsDirectory}/commons/commons-unmodifiable-ordered-map-nodecorator.jar</systemPath>
         </dependency>
     </dependencies>
     <build>

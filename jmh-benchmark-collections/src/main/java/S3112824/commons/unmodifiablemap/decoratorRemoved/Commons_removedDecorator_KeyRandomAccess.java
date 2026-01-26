@@ -1,4 +1,4 @@
-package S3112824.commons.unmodifiablemap;
+package S3112824.commons.unmodifiablemap.decoratorRemoved;
 
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.OperationsPerInvocation;
@@ -6,7 +6,7 @@ import org.openjdk.jmh.infra.Blackhole;
 
 import java.io.IOException;
 
-public class mapContainsKeyRandomAccess extends UnmodifiableMapBenchmark {
+public class Commons_removedDecorator_KeyRandomAccess extends UnmodifiableOrderedMapBenchmark {
 
     @Override
     public void setup() throws IOException {
