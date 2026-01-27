@@ -294,6 +294,9 @@ public class BenchmarkCore {
             argsList.add(flightRecorderArgs);
         }
 
+        String disableJIT = "-Xint";
+        argsList.add(disableJIT);
+
         return argsList.toArray(String[]::new);
     }
 

@@ -12,7 +12,7 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.Throughput)
+@BenchmarkMode(Mode.SingleShotTime)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
 public class JMHBenchmark {
 
@@ -58,6 +58,7 @@ public class JMHBenchmark {
     // 1 mil produces heap space OOM bucket overflow immediately obvious.
     // 100k appears to draw 70% overall utilisation, but closer to 100% on the first 4 cores <- this test is extremely long EST: 5:45, but has been well over.
     // 10k appears manageable but still takes a large amount of time
-    @Param({"1000000"})
+    @Param({"100000"})
     protected int mapSize;
+    protected final int Operations = 100000;
 }

@@ -42,7 +42,7 @@ public class RandomModelDataGenerator {
 
     public static void main(String[] args) {
         RandomModelDataGenerator generator = new RandomModelDataGenerator();
-        List<Person> personList = generator.generatePersons(intNumbers.ONE_MILLION.value);
+        List<Person> personList = generator.generatePersons(intNumbers.ONE_HUNDRED_THOUSAND.value);
 
         try {
             generator.writeJSONDataToFile(personList);
