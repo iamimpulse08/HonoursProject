@@ -1,6 +1,6 @@
 package S3112824.commons.unmodifiablemap;
 
-import S3112824.commons.unmodifiablemap.decoratorDefault.BaseUnmodifiableOrderedMapBenchmark;
+import S3112824.commons.unmodifiablemap.decoratorDefault.DecoratedUnmodifiableOrderedMapBenchmark;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.OperationsPerInvocation;
 import org.openjdk.jmh.annotations.Setup;
@@ -9,7 +9,7 @@ import org.openjdk.jmh.infra.Blackhole;
 import java.io.IOException;
 import java.util.Set;
 
-public class UnmodifiableMapOperations extends BaseUnmodifiableOrderedMapBenchmark {
+public class UnmodifiableMapOperations extends DecoratedUnmodifiableOrderedMapBenchmark {
 
     @Setup
     public void setup() throws IOException {

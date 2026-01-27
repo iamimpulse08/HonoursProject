@@ -1,8 +1,8 @@
 package S3112824.BenchmarkType.classregistry;
 
 import S3112824.BenchmarkType.BenchmarkType;
-import S3112824.commons.unmodifiablemap.decoratorDefault.Commons_mapRandomAccess;
-import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_removedDecorator_KeyRandomAccess;
+import S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated;
+import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,7 +32,8 @@ public class ClassRegistry {
                     BenchmarkType.CollectionSubType.IMMUTABLE_MAP_COPY_OF,
                     ImmutableMapCopyOf.class // TODO Replace with a more specific class.
             ),*/
-            Commons_mapRandomAccess.class, new ClassDescriptor(
+            // THE BELOW OPERATIONS ARE VERY SIMPLISTIC.
+/*            Commons_mapRandomAccess.class, new ClassDescriptor(
                     BenchmarkType.Software.COMMONS,
                     BenchmarkType.CollectionType.MAPS,
                     BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_RANDOM_ACCESS,
@@ -43,6 +44,18 @@ public class ClassRegistry {
                     BenchmarkType.CollectionType.MAPS,
                     BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_RANDOM_ACCESS_AND_REMOVED_DECORATOR,
                     Commons_removedDecorator_KeyRandomAccess.class
+            )*/
+            Commons_Decorated.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    BenchmarkType.CollectionType.MAPS,
+                    BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    Commons_Decorated.class
+            ),
+            Commons_Removed_Decorator.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    BenchmarkType.CollectionType.MAPS,
+                    BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR,
+                    Commons_Removed_Decorator.class
             )
 
     );

@@ -30,7 +30,8 @@ public class RandomModelDataGenerator {
         ONE_MILLION(1000000),
         TWO_HUNDRED_THOUSAND(200000),
         FIFTY_THOUSAND(50000),
-        TEN_THOUSAND(10000);
+        TEN_THOUSAND(10000),
+        ONE_HUNDRED_THOUSAND(100000);
 
         public final int value;
 
@@ -41,7 +42,7 @@ public class RandomModelDataGenerator {
 
     public static void main(String[] args) {
         RandomModelDataGenerator generator = new RandomModelDataGenerator();
-        List<Person> personList = generator.generatePersons(TEN_THOUSAND.value);
+        List<Person> personList = generator.generatePersons(intNumbers.ONE_MILLION.value);
 
         try {
             generator.writeJSONDataToFile(personList);

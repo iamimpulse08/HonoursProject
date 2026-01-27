@@ -83,7 +83,7 @@ public class BenchmarkCore {
     private static Integer warmupIterations = 1;
 
     @Argument(alias = "mt", description = "How long to measure per iteration (s)")
-    private static Integer measurementTime = 25;
+    private static Integer measurementTime = 10;
 
     @Argument(alias = "f", description = "The number of JVM forks to spawn per benchmark run (?)")
     private static Integer forks = 1;
@@ -126,6 +126,7 @@ public class BenchmarkCore {
     }
 
     public void run() throws RunnerException, IOException {
+        System.out.println("Benchmark-Core: Found " + classRegistry.getBenchmarkClasses().size() + " benchmarks to run.");
         for (Class<?> benchmark : classRegistry.getBenchmarkClasses()) {
             multipleIterationJMHBenchmark(benchmark, numberOfRuns);
         }

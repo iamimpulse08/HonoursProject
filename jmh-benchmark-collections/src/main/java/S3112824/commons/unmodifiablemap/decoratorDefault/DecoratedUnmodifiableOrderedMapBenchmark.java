@@ -9,9 +9,9 @@ import org.openjdk.jmh.annotations.Setup;
 
 import java.io.IOException;
 
-public class BaseUnmodifiableOrderedMapBenchmark extends BaseMapClass {
+public class DecoratedUnmodifiableOrderedMapBenchmark extends BaseMapClass {
 
-    protected org.apache.commons.collections4.map.UnmodifiableOrderedMap<Integer, Person> unmodifiableMap;
+    protected UnmodifiableOrderedMap<Integer, Person> unmodifiableMap;
     @Setup
     @Override
     public void setup() throws IOException {
