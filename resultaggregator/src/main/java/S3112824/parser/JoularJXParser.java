@@ -3,6 +3,8 @@ package S3112824.parser;
 import S3112824.model.joularJX.measurement.BenchmarkIteration;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -60,14 +62,11 @@ public class JoularJXParser {
 
         for (File benchmarkIterationDirectory : benchmarkIterations) {
 
+            // benchmark iteration directory is "commons/run-0/<benchmarkIterationName>"
             String benchmarkIterationName = benchmarkIterationDirectory.getName();
             String[] benchmarkIterationNameParts = benchmarkIterationName.split("-");
 
-
-
-
-
-            BenchmarkIteration benchmarkIteration = new BenchmarkIteration(Long.parseLong(benchmarkIterationNameParts[0]), Long.parseLong(benchmarkIterationNameParts[1]));
+            BenchmarkIteration benchmarkIteration = new BenchmarkIteration(Long.parseLong(benchmarkIterationNameParts[0]), Long.parseLong(benchmarkIterationNameParts[1]), benchmarkIterationDirectory);
             benchmarkIteration.parseAndWriteAggregates();
             benchmarkIterationList.add(benchmarkIteration);
         }

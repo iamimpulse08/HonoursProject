@@ -1,11 +1,14 @@
 package S3112824.model.joularJX.measurement;
 
 import S3112824.model.joularJX.JoularCSVParser;
+import S3112824.parser.JoularJXParser;
 
 import java.io.File;
+import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 public class BenchmarkIteration {
 
@@ -31,14 +34,40 @@ public class BenchmarkIteration {
     List<CallTreeDatapoint> allTotalCallTreesDatapoints;
     List<GenericDatapoint> allTotalMethodsDatapoints;
 
+    File workingDirectory;
 
-    public BenchmarkIteration(long processID, long parentProcessTimestampMillis) {
+    public BenchmarkIteration(long processID, long parentProcessTimestampMillis, File workingDirectory) {
         this.processID = processID;
         this.parentProcessTimestampMillis = parentProcessTimestampMillis;
+        this.workingDirectory = workingDirectory;
     }
 
     public void parseAndWriteAggregates() {
 
+        Path pathOfWorkingDirectory = workingDirectory.toPath();
+
+        List<List<? extends JoularJXDatapoint>> allDatapoints = new ArrayList<>();
+
+        try {
+            JoularCSVParser joularCSVParser = new JoularCSVParser();
+
+
+            try (Stream<Path> files = Files.walk(pathOfWorkingDirectory)) {
+                List<Path> onlyCSVs = files.filter(Files::isRegularFile).filter(p -> p.toString().endsWith("csv")).toList();
+
+                int filesParsed = 0;
+                for (Path csvPath : onlyCSVs) {
+                    File fileToParse = csvPath.toFile();
+
+                    allDatapoints.add(joularCSVParser.parseCSV(fileToParse));
+                    filesParsed++;
+                }
+                System.out.println("Parsed " + filesParsed + " files.");
+            }
+        }
+        catch (Exception e) {
+
+        }
     }
 
     /**

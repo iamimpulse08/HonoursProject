@@ -1,6 +1,7 @@
 package S3112824.model.joularJX.measurement;
 
 import java.math.BigDecimal;
+import java.nio.file.Path;
 
 public abstract class GenericDatapoint extends JoularJXDatapoint {
 
@@ -11,11 +12,25 @@ public abstract class GenericDatapoint extends JoularJXDatapoint {
     protected String methodName;
     protected long timestampMillis;
 
-    public GenericDatapoint(long processID, long parentProcessTimestampMillis, String methodName, long timestampMillis) {
-        super(processID, parentProcessTimestampMillis);
+    public GenericDatapoint(long parentProcessID, long parentProcessTimestampMillis, Path pathToOriginalFile) {
+        super(parentProcessID, parentProcessTimestampMillis, pathToOriginalFile);
+        this.methodName = pathToOriginalFile.getFileName().toString().split("-")[2];
+        this.timestampMillis = Long.parseLong(pathToOriginalFile.getFileName().toString().split("-")[1]);
     }
 
     public String getMethodName() {
         return methodName;
+    }
+
+    public long getTimestampMillis() {
+        return timestampMillis;
+    }
+
+    public void setTimestampMillis(long timestampMillis) {
+        this.timestampMillis = timestampMillis;
+    }
+
+    public void setMethodName(String methodName) {
+        this.methodName = methodName;
     }
 }
