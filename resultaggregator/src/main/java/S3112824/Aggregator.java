@@ -4,6 +4,7 @@ import S3112824.model.AggregatedDatapoint;
 import S3112824.model.FlightRecorderDataPoint;
 import S3112824.model.MeasurementResultDatapoint;
 import S3112824.parser.JFRResultParser;
+import S3112824.parser.JoularJXParser;
 import S3112824.parser.PowerMonitorResultParser;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -67,6 +68,7 @@ public class Aggregator {
 
         Aggregator aggregator = new Aggregator();
         aggregator.setAndWriteDatapointsForEachRun(outputDirectory, resultDirectoryTimestamp);
+
     }
 
     private final JFRResultParser jfrResultParser = new JFRResultParser();
@@ -253,6 +255,10 @@ public class Aggregator {
         // TODO : This method could do with a refactor, to extract the logic of gathering all datapoints, setting datapoints, etc.
         List<MeasurementResultDatapoint> jfrDatapointsLIST = fetchListOfDatapointForSoftwareName(baseOutputDirectory, outputDirectory, "jfr");
         List<MeasurementResultDatapoint> jpmDatapointsLIST = fetchListOfDatapointForSoftwareName(baseOutputDirectory, outputDirectory, "jPowerMonitor");
+
+        JoularJXParser joularJXParser = new JoularJXParser();
+        joularJXParser.parseJoularJXResults(resultDirectoryTimestamp);
+
     }
 
     private void writeAggregatedDatapoints(String outputDirectory, String resultDirectoryTimestamp, Map<Long, AggregatedDatapoint> aggregatedDatapoints) {

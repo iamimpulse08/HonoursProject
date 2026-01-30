@@ -10,11 +10,6 @@ import java.util.Map;
 
 public class Commons_Removed_Decorator extends UnmodifiableOrderedMapBenchmark {
 
-    @Override
-    public void setup() throws IOException {
-        super.setup();
-    }
-
     @Benchmark
     @OperationsPerInvocation(Operations)
     public void getRandomAccess(Blackhole blackhole) {

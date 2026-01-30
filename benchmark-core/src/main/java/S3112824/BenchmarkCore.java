@@ -24,6 +24,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
@@ -38,7 +39,7 @@ import java.util.*;
 public class BenchmarkCore {
 
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd-HH-mm-ss");
-    static String timestamp = TIME_FORMATTER.format(java.time.LocalDateTime.now()); // grab the current time-stamp before the recordings start to group results.
+    static String timestamp = TIME_FORMATTER.format(LocalDateTime.now()); // grab the current time-stamp before the recordings start to group results.
 
         // POWER MONITOR VARIABLES
     static String powerMonitorLocation = "jars"+ File.separator + "jpowermonitor-1.2.2-all.jar"; // the last version of jPM that works.
@@ -127,9 +128,12 @@ public class BenchmarkCore {
 
     public void run() throws RunnerException, IOException {
         System.out.println("Benchmark-Core: Found " + classRegistry.getBenchmarkClasses().size() + " benchmarks to run.");
-        for (Class<?> benchmark : classRegistry.getBenchmarkClasses()) {
+/*        for (Class<?> benchmark : classRegistry.getBenchmarkClasses()) {
             multipleIterationJMHBenchmark(benchmark, numberOfRuns);
-        }
+        }*/
+
+        ProcessBuilder pb = new ProcessBuilder("python3", "./python/aggregate.py");
+        Process p = pb.start();
     }
 
     private void createDirectoriesFromArray(String[] directories) throws IOException {
@@ -184,7 +188,7 @@ public class BenchmarkCore {
                     localDirectories.toArray(String[]::new)
             );
 
-            String localTimestamp = TIME_FORMATTER.format(java.time.LocalDateTime.now()); // update the timestamp for the current run.
+            String localTimestamp = TIME_FORMATTER.format(LocalDateTime.now()); // update the timestamp for the current run.
 
 
             // determine whether to use Windows Power Monitor, or JoularJX. (windows vs linux)
