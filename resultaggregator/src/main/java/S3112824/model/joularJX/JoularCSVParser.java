@@ -79,8 +79,13 @@ public class JoularCSVParser {
 
             while ((line = bufferedReader.readLine()) != null) {
                 rowData.addAll(List.of(line.split(",")));
-
-                RuntimeDatapoint runtimeDatapoint = new RuntimeDatapoint(Long.parseLong(parentProcessID), Long.parseLong(parentTimestampMillis), fileToRead.toPath());
+                RuntimeDatapoint runtimeDatapoint;
+                try {
+                    runtimeDatapoint = new RuntimeDatapoint(Long.parseLong(parentProcessID), Long.parseLong(parentTimestampMillis), fileToRead.toPath());
+                }
+                catch (Exception e) {
+                    throw new RuntimeException("Could not parse CSV file: " + fileToRead.getName(), e);
+                }
 
                 String fileName = fileToRead.getName();
                 String[] fileNameParts = fileName.split("-");
@@ -103,6 +108,8 @@ public class JoularCSVParser {
                 if (fileName.contains("filtered")) {
                     runtimeDatapoint.setFiltered(true);
                 }
+
+                datapoints.add(runtimeDatapoint);
             }
         }
         catch (IOException e) {
@@ -122,24 +129,37 @@ public class JoularCSVParser {
 
             while ((line = bufferedReader.readLine()) != null) {
                 rowData.addAll(List.of(line.split(",")));
+                CallTreeDatapoint callTreeDatapoint;
 
-                CallTreeDatapoint callTreeDatapoint = new CallTreeDatapoint(Long.parseLong(parentProcessID), Long.parseLong(parentTimestampMillis),fileToRead.toPath());
+                try {
+                    callTreeDatapoint = new CallTreeDatapoint(Long.parseLong(parentProcessID), Long.parseLong(parentTimestampMillis),fileToRead.toPath());
+                }
+                catch (Exception e) {
+                    throw new RuntimeException("Could not parse CSV file: " + fileToRead.getName(), e);
+                }
+
 
                 String fileName = fileToRead.getName();
                 String[] fileNameParts = fileName.split("-");
 
-                // process id stored in the file name at pos 2
-                callTreeDatapoint.setProcessID(Long.parseLong(fileNameParts[1]));
+                try {
+                    // process id stored in the file name at pos 2
+                    callTreeDatapoint.setProcessID(Long.parseLong(fileNameParts[1]));
 
-                callTreeDatapoint.setPowerValue(
-                        BigDecimal.valueOf(
-                                Double.parseDouble(rowData.getLast())
-                        )
-                );
+                    callTreeDatapoint.setPowerValue(
+                            BigDecimal.valueOf(
+                                    Double.parseDouble(rowData.pollLast())
+                            )
+                    );
 
-                for (int i = 0; i < rowData.size()-1; i++) {
-                    callTreeDatapoint.addToCallTree(rowData.poll());
+                    for (int i = 0; i < rowData.size(); i++) {
+                        callTreeDatapoint.addToCallTree(rowData.poll());
+                    }
                 }
+                catch (Exception e) {
+                    throw new RuntimeException("Could not parse CSV file: " + fileToRead.getName(), e);
+                }
+
 
                 if (fileName.contains("filtered")) {
                     callTreeDatapoint.setFiltered(true);
@@ -165,28 +185,40 @@ public class JoularCSVParser {
 
             while ((line = bufferedReader.readLine()) != null) {
                 rowData.addAll(List.of(line.split(",")));
+                EvolutionDatapoint evolutionDatapoint;
+                try {
+                    evolutionDatapoint = new EvolutionDatapoint(Long.parseLong(parentProcessID), Long.parseLong(parentTimestampMillis), fileToRead.toPath());
 
-                EvolutionDatapoint evolutionDatapoint = new EvolutionDatapoint(Long.parseLong(parentProcessID), Long.parseLong(parentTimestampMillis), fileToRead.toPath());
+                }
+                catch (Exception e) {
+                    throw new RuntimeException("Could not parse CSV file: " + fileToRead.getName(), e);
+                }
+
 
                 String fileName = fileToRead.getName();
                 String[] fileNameParts = fileName.split("-");
 
-                // process ID stored in the file name at pos 2
-                evolutionDatapoint.setProcessID(Long.parseLong(fileNameParts[1]));
+                try {
+                    // process ID stored in the file name at pos 2
+                    evolutionDatapoint.setProcessID(Long.parseLong(fileNameParts[1]));
 
-                // method name stored in the file name at pos 3
-                evolutionDatapoint.setMethodName(fileNameParts[2]);
+                    // method name stored in the file name at pos 3
+                    evolutionDatapoint.setMethodName(fileNameParts[2]);
 
-                // timestamp stored in column 1
-                evolutionDatapoint.setTimestampMillis(
-                        Long.parseLong(Objects.requireNonNull(rowData.poll()))
-                );
+                    // timestamp stored in column 1
+                    evolutionDatapoint.setTimestampMillis(
+                            Long.parseLong(Objects.requireNonNull(rowData.poll()))
+                    );
 
-                // power value stored in column 2
-                evolutionDatapoint.setPowerValue(Objects.requireNonNull(
-                        BigDecimal.valueOf(
-                                Double.parseDouble(Objects.requireNonNull(rowData.poll())))
-                ));
+                    // power value stored in column 2
+                    evolutionDatapoint.setPowerValue(Objects.requireNonNull(
+                            BigDecimal.valueOf(
+                                    Double.parseDouble(Objects.requireNonNull(rowData.poll())))
+                    ));
+                }
+                catch (Exception e) {
+                    throw new RuntimeException("Could not parse CSV file: " + fileToRead.getName(), e);
+                }
 
                 if (fileName.contains("filtered")) {
                     evolutionDatapoint.setFiltered(true);

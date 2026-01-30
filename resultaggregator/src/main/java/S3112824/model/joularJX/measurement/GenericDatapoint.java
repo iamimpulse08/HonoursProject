@@ -14,8 +14,16 @@ public abstract class GenericDatapoint extends JoularJXDatapoint {
 
     public GenericDatapoint(long parentProcessID, long parentProcessTimestampMillis, Path pathToOriginalFile) {
         super(parentProcessID, parentProcessTimestampMillis, pathToOriginalFile);
-        this.methodName = pathToOriginalFile.getFileName().toString().split("-")[2];
-        this.timestampMillis = Long.parseLong(pathToOriginalFile.getFileName().toString().split("-")[1]);
+
+        try {
+            this.methodName = pathToOriginalFile.getFileName().toString().split("-")[2];
+            this.timestampMillis = Long.parseLong(pathToOriginalFile.getFileName().toString().split("-")[1]);
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+
+
     }
 
     public String getMethodName() {

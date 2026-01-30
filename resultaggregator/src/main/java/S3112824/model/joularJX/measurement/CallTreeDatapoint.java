@@ -2,6 +2,7 @@ package S3112824.model.joularJX.measurement;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class CallTreeDatapoint extends JoularJXDatapoint{
@@ -18,6 +19,9 @@ public class CallTreeDatapoint extends JoularJXDatapoint{
     }
 
     public void addToCallTree(String callTree) {
-        this.callTree.add(callTree);
+
+        String[] split = callTree.split(";");
+
+        this.callTree.addAll(Arrays.asList(split));
     }
 }

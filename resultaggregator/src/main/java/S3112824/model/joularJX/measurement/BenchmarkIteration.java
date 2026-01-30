@@ -53,7 +53,13 @@ public class BenchmarkIteration {
 
 
             try (Stream<Path> files = Files.walk(pathOfWorkingDirectory)) {
-                List<Path> onlyCSVs = files.filter(Files::isRegularFile).filter(p -> p.toString().endsWith("csv")).toList();
+
+                // pre-emptively stop aggregation of method datapoints, because I'd like to group them.
+                //List<Path> onlyCSVs = files.filter(Files::isRegularFile).filter(p -> p.toString().endsWith("csv") && !p.toString().contains("methods")).toList();
+
+                Stream<Path> paths = files.filter(Files::isRegularFile).filter(p -> p.toString().endsWith("csv"));
+                paths = paths.filter(p -> !p.toString().contains("methods"));
+                List<Path> onlyCSVs = paths.toList();
 
                 int filesParsed = 0;
                 for (Path csvPath : onlyCSVs) {
@@ -66,8 +72,23 @@ public class BenchmarkIteration {
             }
         }
         catch (Exception e) {
-
+            throw new RuntimeException(e);
         }
+        sortDatapointsIntoFieldValues(allDatapoints);
+    }
+
+    private void sortDatapointsIntoFieldValues(List<List<? extends JoularJXDatapoint>> datapoints) {
+
+        /*
+        The logic for diving respective methods up, e.g. allRuntimeMethods have attributes regarding power,
+         */
+        System.out.println(datapoints.size());
+
+    }
+
+    private void sortTotalsIntoFieldValues(List<List<? extends JoularJXDatapoint>> datapoints) {
+
+
     }
 
     /**
