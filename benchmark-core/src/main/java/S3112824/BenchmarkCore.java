@@ -81,10 +81,10 @@ public class BenchmarkCore {
     private static Boolean performWarmup = false;
 
     @Argument(alias = "wi", description = "How many iterations to warmup per run?")
-    private static Integer warmupIterations = 1;
+    private static Integer warmupIterations = 0;
 
     @Argument(alias = "mt", description = "How long to measure per iteration (s)")
-    private static Integer measurementTime = 10;
+    private static Integer measurementTime = 20;
 
     @Argument(alias = "f", description = "The number of JVM forks to spawn per benchmark run (?)")
     private static Integer forks = 1;
@@ -101,7 +101,7 @@ public class BenchmarkCore {
     private static Boolean outputJmhResults = true;
 
     @Argument(alias = "pJFR", description = "Whether JFR should record during these benchmarks")
-    private static Boolean profileJFR = true;
+    private static Boolean profileJFR = false;
 
     @Argument(alias = "windows", description = "Whether using windows (default), or Linux")
     private static Boolean usingWindows = false;
@@ -128,12 +128,18 @@ public class BenchmarkCore {
 
     public void run() throws RunnerException, IOException {
         System.out.println("Benchmark-Core: Found " + classRegistry.getBenchmarkClasses().size() + " benchmarks to run.");
-/*        for (Class<?> benchmark : classRegistry.getBenchmarkClasses()) {
+        for (Class<?> benchmark : classRegistry.getBenchmarkClasses()) {
             multipleIterationJMHBenchmark(benchmark, numberOfRuns);
-        }*/
+        }
+        // insert a ProcessBuilder command to run python directly from here (?)
 
-        ProcessBuilder pb = new ProcessBuilder("python3", "./python/aggregate.py");
-        Process p = pb.start();
+        // group and write aggregates
+        // TODO : collapse the multiple files (current) for "all" and "app" into totals where the duplicates are not recalculated. (?)
+        // Alternatively, just use totals from each benchmark iteration (?)
+
+        Aggregator aggregator = new Aggregator();
+        String aggregatorDir = Paths.get(aggregator.getOutputDirectory()).toString();
+        aggregator.setAndWriteDatapointsForEachRun(aggregatorDir, timestamp);
     }
 
     private void createDirectoriesFromArray(String[] directories) throws IOException {
@@ -229,19 +235,13 @@ public class BenchmarkCore {
         }
         // TODO : After running the specified test, aggregate all results.
         // immediately writes aggregated results to the output directory.
-
-
-        Aggregator aggregator = new Aggregator();
-        String aggregatorDir = Paths.get(aggregator.getOutputDirectory()).toString();
-        aggregator.setAndWriteDatapointsForEachRun(aggregatorDir, timestamp);
-
     }
 
     /**
      * This method takes the required parameters and adds additional information to the JVM args passed into the JMH Runner.
      * It first replaces the settings location string "#PROFILESETTINGSLOCATION#" with the appropriate Path to the .jfc settings configuration,
      * or sets the default profiling configuration to that of "profile".
-     *
+     * <p>
      * Java Flight Recording is not guarenteed as it depends upon the "profileJFR" field being "true", otherwise it constructs
      * a default JVM list of strings containing only the Java Agent Jar location for jPowerMonitor, and then appends the output directory for those results,
      * finally converting the list of strings to a String array to be used by the Options object.

@@ -1,6 +1,12 @@
 package S3112824.parser;
 
+import S3112824.UtilityMethods;
 import S3112824.model.joularJX.measurement.BenchmarkIteration;
+import S3112824.model.joularJX.measurement.JoularJXDatapoint;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectWriter;
+import com.fasterxml.jackson.dataformat.csv.CsvMapper;
+import com.fasterxml.jackson.dataformat.csv.CsvSchema;
 
 import java.io.File;
 import java.io.IOException;
@@ -50,6 +56,94 @@ public class JoularJXParser {
         for (File runDirectory : runDirectories) {
             benchmarkIterations.addAll(parseRunDirectory(runDirectory));
         }
+
+        try {
+            writeResultsToFile(benchmarkIterations);
+        }
+        catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void writeResultsToFile(List<BenchmarkIteration> benchmarkIterations) throws IOException {
+        for (BenchmarkIteration benchmarkIteration : benchmarkIterations) {
+
+            String aggregatorDir = "results/aggregator";
+            String[] parentDirParts = benchmarkIteration.getWorkingDirectory().getParentFile().getPath().split("joularJX/");
+
+            Path outputDir = Path.of(aggregatorDir, parentDirParts[1]);
+
+
+            List<JoularJXDatapoint> allRuntimeMethodsDatapoints = benchmarkIteration.getAllRuntimeMethodsDatapoints();
+            List<JoularJXDatapoint> filteredRuntimeMethodDatapoints = benchmarkIteration.getAppRuntimeMethodsDatapoints();
+            List<JoularJXDatapoint> allTotalMethodsDatapoints = benchmarkIteration.getAllTotalMethodsDatapoints();
+            List<JoularJXDatapoint> filteredTotalMethodDatapoints = benchmarkIteration.getAppTotalMethodsDatapoints();
+
+            String baseFileName = benchmarkIteration.getProcessID() + "-" + benchmarkIteration.getParentProcessTimestampMillis() + "-";
+
+            if (allRuntimeMethodsDatapoints != null) {
+                String outputFileName = baseFileName + "all-runtime-methods" + ".csv";
+
+                Path filePath = outputDir.resolve(outputFileName);
+                File outputFile = filePath.toFile();
+                Files.createDirectories(outputDir);
+                writeDatapointsToSingleFile(allRuntimeMethodsDatapoints, outputFile);
+            }
+
+            if (filteredRuntimeMethodDatapoints != null) {
+                String outputFileName = baseFileName + "filtered-runtime-methods" + ".csv";
+
+                Path filePath = outputDir.resolve(outputFileName);
+                File outputFile = filePath.toFile();
+                Files.createDirectories(outputDir);
+                writeDatapointsToSingleFile(filteredRuntimeMethodDatapoints, outputFile);
+            }
+
+            if (allTotalMethodsDatapoints != null) {
+                String outputFileName = baseFileName + "all-total-methods" + ".csv";
+
+                Path filePath = outputDir.resolve(outputFileName);
+                File outputFile = filePath.toFile();
+                Files.createDirectories(outputDir);
+                writeDatapointsToSingleFile(allTotalMethodsDatapoints, outputFile);
+            }
+
+            if (filteredTotalMethodDatapoints != null) {
+                String outputFileName = baseFileName + "filtered-total-methods" + ".csv";
+
+                Path filePath = outputDir.resolve(outputFileName);
+                File outputFile = filePath.toFile();
+                Files.createDirectories(outputDir);
+                writeDatapointsToSingleFile(filteredTotalMethodDatapoints, outputFile);
+            }
+        }
+    }
+
+    public void writeDatapointsToSingleFile(List<JoularJXDatapoint> listOfJoularJXDatapoints, File outputFile) {
+
+        CsvMapper csvMapper = new CsvMapper();
+        CsvSchema.Builder builder = CsvSchema.builder();
+
+        // create a JSONNode to get the column names from
+        JoularJXDatapoint firstDatapoint = listOfJoularJXDatapoints.getFirst();
+        JsonNode joularJXColumNames = csvMapper.valueToTree(firstDatapoint);
+        joularJXColumNames.fieldNames().forEachRemaining(builder::addColumn);
+
+        CsvSchema schema = builder.build().withHeader();
+        ObjectWriter writer = csvMapper.writer(schema);
+
+
+
+
+
+        try {
+            writer.writeValue(outputFile, listOfJoularJXDatapoints);
+        }
+        catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        System.out.println(outputFile);
     }
 
     // TODO : Return a list of JoularJXDatapoints
@@ -67,7 +161,7 @@ public class JoularJXParser {
             String[] benchmarkIterationNameParts = benchmarkIterationName.split("-");
 
             BenchmarkIteration benchmarkIteration = new BenchmarkIteration(Long.parseLong(benchmarkIterationNameParts[0]), Long.parseLong(benchmarkIterationNameParts[1]), benchmarkIterationDirectory);
-            benchmarkIteration.parseAndWriteAggregates();
+            benchmarkIteration.parseDirectory();
             benchmarkIterationList.add(benchmarkIteration);
         }
         return benchmarkIterationList;

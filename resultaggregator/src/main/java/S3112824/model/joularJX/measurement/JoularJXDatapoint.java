@@ -1,5 +1,7 @@
 package S3112824.model.joularJX.measurement;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.math.BigDecimal;
 import java.nio.file.Path;
 
@@ -10,8 +12,14 @@ public abstract class JoularJXDatapoint {
     protected long parentProcessTimestampMillis;
     protected BigDecimal powerValue;
     protected boolean isMeasurementJoules;
+
+    @JsonIgnore
     protected Path pathToOriginalFile;
+
+    @JsonIgnore
     protected boolean filtered;
+
+    @JsonIgnore
     protected boolean isFromTotalFile;
 
     public JoularJXDatapoint(long parentProcessID, long parentProcessTimestampMillis, Path pathToOriginalFile) {
@@ -22,14 +30,9 @@ public abstract class JoularJXDatapoint {
 
         Path parentPath = pathToOriginalFile.getParent();
 
-        while (parentPath != null && !parentPath.toString().equalsIgnoreCase("total")) {
-            parentPath = parentPath.getParent();
+        if (parentPath.toString().contains("total")) {
+            this.isFromTotalFile = true;
         }
-
-        if (parentPath != null) {
-            isFromTotalFile = true;
-        }
-
     }
 
     public long getProcessID() {
