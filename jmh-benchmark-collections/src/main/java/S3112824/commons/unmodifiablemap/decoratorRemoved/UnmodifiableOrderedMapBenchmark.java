@@ -18,7 +18,7 @@ public class UnmodifiableOrderedMapBenchmark extends BaseMapClass {
     @Override
     public void setup() throws IOException {
         super.setup();
-        OrderedMap<Integer, Person> orderedMap = new LinkedMap<>(personsMap);
-        unmodifiableMap = (UnmodifiableOrderedMapNoDecorator<Integer, Person>) UnmodifiableOrderedMapNoDecorator.unmodifiableOrderedMapNoDecorator(orderedMap);
+        //OrderedMap<Integer, Person> orderedMap = new LinkedMap<>(personsMap);
+        unmodifiableMap = (UnmodifiableOrderedMapNoDecorator<Integer, Person>) UnmodifiableOrderedMapNoDecorator.unmodifiableOrderedMapNoDecorator((new LinkedMap<>(personsMap)));
     }
 }

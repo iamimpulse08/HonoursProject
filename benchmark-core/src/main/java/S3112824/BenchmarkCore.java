@@ -75,24 +75,24 @@ public class BenchmarkCore {
     private static String collectionSubType = "ALL";
 
     @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
-    private static Integer measurementIterations = 1;
+    private static Integer measurementIterations = 80;
 
     @Argument(alias = "pw", description = "Perform warmup?")
     private static Boolean performWarmup = false;
 
     @Argument(alias = "wi", description = "How many iterations to warmup per run?")
-    private static Integer warmupIterations = 0;
+    private static Integer warmupIterations = 1;
 
     @Argument(alias = "mt", description = "How long to measure per iteration (s)")
-    private static Integer measurementTime = 20;
+    private static Integer measurementTime = 10;
 
     @Argument(alias = "f", description = "The number of JVM forks to spawn per benchmark run (?)")
-    private static Integer forks = 1;
+    private static Integer forks = 2;
     /**
      * Should give the JVM time to warmup (?), default to 0
      */
     @Argument(alias = "wt", description = "How long to warmup per iteration (s). Untested, but I theorise it is better to warmup for longer on less iterations")
-    private static Integer warmupTime = 2;
+    private static Integer warmupTime = 5;
 
     @Argument(alias = "numOfThreads", description = "The number of threads for the software to use.")
     private static Integer numberOfThreads = 14; // leave one core open (?)
@@ -105,6 +105,9 @@ public class BenchmarkCore {
 
     @Argument(alias = "windows", description = "Whether using windows (default), or Linux")
     private static Boolean usingWindows = false;
+
+    @Argument(alias = "jit", description = "Whether to disable JIT compilation")
+    private static Boolean disableJit = false;
 
     private final ClassRegistry classRegistry;
 
@@ -298,8 +301,10 @@ public class BenchmarkCore {
             argsList.add(flightRecorderArgs);
         }
 
-        String disableJIT = "-Xint";
-        argsList.add(disableJIT);
+        if (disableJit) {
+            String disableJIT = "-Xint";
+            argsList.add(disableJIT);
+        }
 
         return argsList.toArray(String[]::new);
     }

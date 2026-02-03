@@ -38,7 +38,7 @@ public class UnmodifiableMapOperations extends DecoratedUnmodifiableOrderedMapBe
     @Benchmark
     @OperationsPerInvocation(1)
     public void mapContainsValueRandomAccess(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
+        for (int i = 0; i < datasetSize; i++) {
             blackhole.consume(unmodifiableMap.containsValue(personsArray[pregeneratedLookupIndexes[i]]));
         }
     }
@@ -46,7 +46,7 @@ public class UnmodifiableMapOperations extends DecoratedUnmodifiableOrderedMapBe
     @Benchmark
     @OperationsPerInvocation(1)
     public void mapContainsValueSequentialAccess(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
+        for (int i = 0; i < datasetSize; i++) {
             blackhole.consume(unmodifiableMap.containsValue(personsArray[i]));
         }
     }

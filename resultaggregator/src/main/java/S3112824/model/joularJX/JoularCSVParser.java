@@ -93,7 +93,7 @@ public class JoularCSVParser {
                 runtimeDatapoint.setProcessID(Long.parseLong(fileNameParts[1]));
 
                 if (fileNameParts.length == 6) {
-                    runtimeDatapoint.setTimestampMillis(Long.parseLong(fileNameParts[2]));
+                    runtimeDatapoint.setTimestampMillis(Long.parseLong(fileNameParts[2])); // bug present on this line, parsing the file input wrongly as a number, for input string "all".
                 }
 
 

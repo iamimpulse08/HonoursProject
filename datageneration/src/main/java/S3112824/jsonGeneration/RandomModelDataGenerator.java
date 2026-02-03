@@ -16,8 +16,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 
-import static S3112824.jsonGeneration.RandomModelDataGenerator.intNumbers.TEN_MILLION;
-import static S3112824.jsonGeneration.RandomModelDataGenerator.intNumbers.TEN_THOUSAND;
+import static S3112824.jsonGeneration.RandomModelDataGenerator.intNumbers.*;
 
 public class RandomModelDataGenerator {
 
@@ -40,9 +39,11 @@ public class RandomModelDataGenerator {
         }
     }
 
+    intNumbers toUse = FIFTY_THOUSAND;
+
     public static void main(String[] args) {
         RandomModelDataGenerator generator = new RandomModelDataGenerator();
-        List<Person> personList = generator.generatePersons(intNumbers.ONE_HUNDRED_THOUSAND.value);
+        List<Person> personList = generator.generatePersons();
 
         try {
             generator.writeJSONDataToFile(personList);
@@ -60,7 +61,7 @@ public class RandomModelDataGenerator {
     private void writeJSONDataToFile(List<Person> personList) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
 
-        Path path = Paths.get("shared-data","json", "output.json");
+        Path path = Paths.get("shared-data","json", toUse.value + "-output.json");
 
         if (!Files.exists(path)) {
             Files.createFile(path);
@@ -77,11 +78,11 @@ public class RandomModelDataGenerator {
     }
 
 
-    public List<Person> generatePersons(int numberOfPersons) {
+    public List<Person> generatePersons() {
         System.out.println("Generating persons...");
         List<Person> persons = new ArrayList<>();
 
-        for (int i = 0; i < numberOfPersons; i++) {
+        for (int i = 0; i < this.toUse.value; i++) {
             persons.add(generatePerson());
         }
 

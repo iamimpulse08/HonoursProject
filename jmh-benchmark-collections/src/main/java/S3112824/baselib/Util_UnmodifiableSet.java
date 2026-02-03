@@ -21,7 +21,7 @@ public class Util_UnmodifiableSet extends BaseSetClass implements HashSubType {
      * @param blackhole
      */
     public void containsRandomAccess(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
+        for (int i = 0; i < datasetSize; i++) {
             blackhole.consume(unmodifiableSet.contains(personsArray[pregeneratedLookupIndexes[i]]));
         }
     }
@@ -31,7 +31,7 @@ public class Util_UnmodifiableSet extends BaseSetClass implements HashSubType {
      * @param blackhole
      */
     public void containsFor0toN(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
+        for (int i = 0; i < datasetSize; i++) {
             blackhole.consume(unmodifiableSet.contains(personsArray[i]));
         }
     }

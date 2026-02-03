@@ -5,57 +5,54 @@ import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.OperationsPerInvocation;
 import org.openjdk.jmh.infra.Blackhole;
 
-import java.io.IOException;
 import java.util.Map;
 
 public class Commons_Removed_Decorator extends UnmodifiableOrderedMapBenchmark {
 
     @Benchmark
-    @OperationsPerInvocation(Operations)
+    @OperationsPerInvocation(operationsPerInvocation)
     public void getRandomAccess(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.get(pregeneratedLookupIndexes[i]));
         }
     }
 
     @Benchmark
-    @OperationsPerInvocation(Operations)
+    @OperationsPerInvocation(operationsPerInvocation)
     public void getSequentialAccess(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.get(i));
         }
     }
 
     @Benchmark
-    @OperationsPerInvocation(100)
-    public void entrySetIterator(Blackhole blackhole) {
-        for (int i = 0; i < 100; i++) { // fixed 100 for testing, iterates over 100k elements 100 times..
-            for (Map.Entry<Integer, Person> integerPersonEntry : unmodifiableMap.entrySet()) {
-                blackhole.consume(integerPersonEntry);
-            }
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void entrySet(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.entrySet());
         }
     }
 
     @Benchmark
-    @OperationsPerInvocation(Operations)
-    public void keySetIterator(Blackhole blackhole) {
-        for (Integer integer : unmodifiableMap.keySet()) {
-            blackhole.consume(integer);
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void keySet(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.keySet());
         }
     }
 
     @Benchmark
-    @OperationsPerInvocation(Operations)
-    public void valuesIterator(Blackhole blackhole) {
-        for (Person person : unmodifiableMap.values()) {
-            blackhole.consume(person);
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void values(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.values());
         }
     }
 
     @Benchmark
-    @OperationsPerInvocation(Operations)
+    @OperationsPerInvocation(operationsPerInvocation)
     public void nextKeyRandomAccess(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.nextKey(pregeneratedLookupIndexes[i]));
         }
     }
@@ -70,17 +67,17 @@ public class Commons_Removed_Decorator extends UnmodifiableOrderedMapBenchmark {
 
 
     @Benchmark
-    @OperationsPerInvocation(Operations)
+    @OperationsPerInvocation(operationsPerInvocation)
     public void containsKeySequentialAccess(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
-            blackhole.consume(unmodifiableMap.containsKey(i));
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.containsKey(i % datasetSize));
         }
     }
 
     @Benchmark
-    @OperationsPerInvocation(Operations)
+    @OperationsPerInvocation(operationsPerInvocation)
     public void containsKeyRandomAccess(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.containsKey(pregeneratedLookupIndexes[i]));
         }
     }

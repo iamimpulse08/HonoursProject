@@ -1,7 +1,6 @@
 package S3112824.parents;
 
 
-import S3112824.jsonGeneration.RandomModelDataGenerator;
 import S3112824.jsonGeneration.model.Person;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.openjdk.jmh.annotations.*;
@@ -12,13 +11,11 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.Throughput)
+@BenchmarkMode(Mode.SingleShotTime)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
 public class JMHBenchmark {
 
     protected Person[] personsArray;
-
-    private final String jsonSelfGeneratedPersonsData = "shared-data" + File.separator + "json" + File.separator + "output.json";
     protected Integer[] pregeneratedLookupIndexes;
 
     Random random = new Random(45);
@@ -36,7 +33,15 @@ public class JMHBenchmark {
 
     public List<Person> getPersonsList() throws IOException {
         ObjectMapper mapper = new ObjectMapper();
-        File jsonDataset = new File(jsonSelfGeneratedPersonsData);
+
+
+
+        StringBuilder jsonSelfGeneratedPersonsData = new StringBuilder("shared-data/json/");
+
+        jsonSelfGeneratedPersonsData.append(this.datasetSize);
+        jsonSelfGeneratedPersonsData.append("-output.json")  ;
+
+        File jsonDataset = new File(jsonSelfGeneratedPersonsData.toString());
 
 
         return mapper.readValue(jsonDataset,
@@ -47,9 +52,9 @@ public class JMHBenchmark {
         Integer[] pregeneratedLookupIndexes;
 
         // create an array of X number of indexes filled with data of testData.size()-2.
-        pregeneratedLookupIndexes = new Integer[mapSize];
+        pregeneratedLookupIndexes = new Integer[operationsPerInvocation];
 
-        for (int i = 0; i < pregeneratedLookupIndexes.length-1; i++) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
             pregeneratedLookupIndexes[i] = random.nextInt(personsArray.length);
         }
         return pregeneratedLookupIndexes;
@@ -58,7 +63,7 @@ public class JMHBenchmark {
     // 1 mil produces heap space OOM bucket overflow immediately obvious.
     // 100k appears to draw 70% overall utilisation, but closer to 100% on the first 4 cores <- this test is extremely long EST: 5:45, but has been well over.
     // 10k appears manageable but still takes a large amount of time
-    @Param({"100000"})
-    protected int mapSize;
-    protected final int Operations = 100000;
+    @Param({"50000"})
+    protected int datasetSize;
+    protected final int operationsPerInvocation = 20_000_000;
 }
