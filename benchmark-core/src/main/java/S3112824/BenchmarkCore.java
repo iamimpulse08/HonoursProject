@@ -1,0 +1,319 @@
+package S3112824;
+
+import static S3112824.UtilityMethods.createDirectoryFromPath;
+import static S3112824.UtilityMethods.checkFileExists;
+import static S3112824.UtilityMethods.appendPrefixToString;
+import static S3112824.UtilityMethods.createDirectoryFromString;
+
+import S3112824.BenchmarkType.BenchmarkType;
+
+import S3112824.BenchmarkType.classregistry.ClassDescriptor;
+import S3112824.BenchmarkType.classregistry.ClassRegistry;
+import com.sampullara.cli.Args;
+import com.sampullara.cli.Argument;
+import org.apache.commons.collections4.Unmodifiable;
+import org.apache.commons.collections4.map.UnmodifiableMap;
+import org.openjdk.jmh.results.RunResult;
+import org.openjdk.jmh.runner.Runner;
+import org.openjdk.jmh.runner.RunnerException;
+import org.openjdk.jmh.runner.options.Options;
+import org.openjdk.jmh.runner.options.OptionsBuilder;
+import org.openjdk.jmh.runner.options.TimeValue;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+
+/**
+ * This class should definitely be used by an outsider to run benchmarks X number of times and aggregate the results inbetween.
+ *
+ *
+ * ^ Make use of CLI parser to take args, parse in main,
+ * break up operations into methods for each benchmark run,
+ * would give the opportunity to de-duplicate JFR runs if I use timestamp for each iteration.
+ */
+public class BenchmarkCore {
+
+    private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd-HH-mm-ss");
+    static String timestamp = TIME_FORMATTER.format(LocalDateTime.now()); // grab the current time-stamp before the recordings start to group results.
+
+        // POWER MONITOR VARIABLES
+    static String powerMonitorLocation = "jars"+ File.separator + "jpowermonitor-1.2.2-all.jar"; // the last version of jPM that works.
+    static String newPowerMonitorLocation = "jars" + File.separator + "jpowermonitor-1.2.2-SNAPSHOT-all.jar";
+    static final String powerMonitorOutputDir = "results" + File.separator + "jpowermonitor" + File.separator;
+    static String powerOutputDir = powerMonitorOutputDir + timestamp; // create the directory for the power monitor results.
+
+    // JOULARJX VARIABLES
+    static String joularJXLocation = "jars" + File.separator + "joularjx" + File.separator + "joularjx-3.1.0.jar";
+    static String newJoularJXLocation = "jars" + File.separator + "joularjx" + File.separator + "joularjx-3.1.1.jar";
+    static String joularJXConfigLocation = "jars" + File.separator + "joularjx" + File.separator + "config.properties";
+    static final String joularJXOutputDir = "results" + File.separator + "joularJX" + File.separator;
+    static String joularJXTimestampedDir = joularJXOutputDir + timestamp;
+
+    // JHM VARIABLES
+    static final String baseJmhOutputDir = "results" + File.separator + "jmh" + File.separator + timestamp;
+    static String jmhOutputDir = baseJmhOutputDir;
+
+    // FLIGHT RECORDER VARIABLES
+    static final String FlightRecorderOutputPath = "results" + File.separator +"jfr" + File.separator;
+    static String flightRecorderOutputDir = FlightRecorderOutputPath + timestamp;;
+
+    @Argument(alias = "r", description = "Number of times to run the benchmark.")
+    private static Integer numberOfRuns = 1;
+
+    @Argument(alias = "sn", description = "The name of the open source software: GUAVA, COMMONS, BASE, etc")
+    private static String softwareName = "COMMONS"; // TODO : Refactor aggregator to comply with this.
+
+    @Argument(alias = "ct", description = "The name of the collection type to test: SETS, MAPS, ALL, etc")
+    private static String collectionType = "ALL";
+
+    @Argument(alias = "cst", description = "The name of the collection sub-type you wish to test: ORDERED, UNORDERED, ALL, etc")
+    private static String collectionSubType = "ALL";
+
+    @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
+    private static Integer measurementIterations = 40;
+
+    @Argument(alias = "pw", description = "Perform warmup?")
+    private static Boolean performWarmup = false;
+    /**
+     * Warmup iterations allow the JVM to get to a stable state before measuring throughput, which is important for accurate measurements from JMH; little can be done about the JoularJX impact.
+     */
+    @Argument(alias = "wi", description = "How many iterations to warmup per run?")
+    private static Integer warmupIterations = 1;
+
+    @Argument(alias = "mt", description = "How long to measure per iteration (s)")
+    private static Integer measurementTime = 10;
+
+    /**
+     *  The number of variations of the same benchmark are to be run in sequence, for example, a single benchmark will fork X times, which runs Y warmup iterations then Z benchmark iterations.
+     */
+    @Argument(alias = "f", description = "The number of JVM forks to spawn per benchmark run (?)")
+    private static Integer forks = 15;
+    /**
+     * Should give the JVM time to warmup (?), default to 0
+     */
+    @Argument(alias = "wt", description = "How long to warmup per iteration (s). Untested, but I theorise it is better to warmup for longer on less iterations")
+    private static Integer warmupTime = 5;
+
+    @Argument(alias = "numOfThreads", description = "The number of threads for the software to use.")
+    private static Integer numberOfThreads = 14; // leave one core open (?)
+
+    @Argument(alias = "oJMH", description = "Whether JMH's output should be put into a JSON file at the end of completing a run.")
+    private static Boolean outputJmhResults = true;
+
+    @Argument(alias = "pJFR", description = "Whether JFR should record during these benchmarks")
+    private static Boolean profileJFR = false;
+
+    // TODO : Windows no longer supported.
+    @Argument(alias = "windows", description = "Whether using windows, or Linux (default)")
+    private static Boolean usingWindows = false;
+
+    @Argument(alias = "jit", description = "Whether to disable JIT compilation")
+    private static Boolean disableJit = false;
+
+    private final ClassRegistry classRegistry;
+
+    BenchmarkCore(ClassRegistry classRegistry) {
+        this.classRegistry = classRegistry;
+    }
+
+    public static void main(String[] args ) {
+        List<String> unparsed = Args.parseOrExit(BenchmarkCore.class, args);
+
+        BenchmarkType benchmarkType = new BenchmarkType(softwareName, collectionType, collectionSubType);
+        ClassRegistry classRegistry = new ClassRegistry(benchmarkType);
+        BenchmarkCore benchmarkCore = new BenchmarkCore(classRegistry);
+        try {
+            benchmarkCore.run();
+        }
+        catch (RunnerException | IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void run() throws RunnerException, IOException {
+        System.out.println("Benchmark-Core: Found " + classRegistry.getBenchmarkClasses().size() + " benchmarks to run.");
+        for (Class<?> benchmark : classRegistry.getBenchmarkClasses()) {
+            multipleIterationJMHBenchmark(benchmark, numberOfRuns);
+        }
+        // insert a ProcessBuilder command to run python directly from here (?)
+
+        // group and write aggregates
+        // TODO : collapse the multiple files (current) for "all" and "app" into totals where the duplicates are not recalculated. (?)
+        // Alternatively, just use totals from each benchmark iteration (?)
+
+        Aggregator aggregator = new Aggregator();
+        String aggregatorDir = Paths.get(aggregator.getOutputDirectory()).toString();
+        aggregator.setAndWriteDatapointsForEachRun(aggregatorDir, timestamp);
+    }
+
+    private void createDirectoriesFromArray(String[] directories) throws IOException {
+        for (String directory : directories) {
+            createDirectoryFromString(directory);
+        }
+    }
+
+    /**
+     * This method outputs a path of something similar to "results/jfr/<timestamp>/Map/ImmutableMap/Guava/run-0".
+     * This is done by retrieving a path/string of inputDir, benchmarkInfo, runIteration
+     * @param benchmarkClass
+     * @param inputDir
+     * @param runIteration
+     * @return
+     */
+    private String getNewFilePath(Class<?> benchmarkClass, String inputDir, int runIteration) {
+        ClassDescriptor classDescriptor = classRegistry.getDescriptorFromClass(benchmarkClass);
+
+        // should output a path of roughly "results/jfr/<timestamp>/Map/ImmutableMap/Guava/run-0"
+        Path path = Paths.get(
+                inputDir,
+                classDescriptor.collectionType().spelling,
+                "subtype",
+                classDescriptor.subType().spelling,
+                classDescriptor.software().spelling,
+                "run-"+runIteration
+        );
+
+        return path.toString();
+    }
+
+    void multipleIterationJMHBenchmark(Class<?> benchmarkClass, int numberOfRuns) throws RunnerException, IOException {
+        // create the initial directory structure, root/results/
+        createDirectoryFromPath(Paths.get("results"));
+        String localFlightRecorderOutputDir;
+        String localPowerMonitorOutputDir;
+        String localJmhDir;
+        String localJoularJXOutputDir;
+
+
+        for (int i = 0; i < numberOfRuns; i++) {
+            List<String> localDirectories = List.of(
+
+                    localPowerMonitorOutputDir = getNewFilePath(benchmarkClass, powerOutputDir, i),
+                    localFlightRecorderOutputDir = getNewFilePath(benchmarkClass, flightRecorderOutputDir ,i),
+                    localJmhDir = getNewFilePath(benchmarkClass, baseJmhOutputDir,i), // update the value of localJmhDir
+                    localJoularJXOutputDir = getNewFilePath(benchmarkClass, joularJXTimestampedDir, i)
+            );
+            // create a local directory for each run, e.g. root/results/jfr/<timestamp>/<run-{i}>.
+            createDirectoriesFromArray(
+                    localDirectories.toArray(String[]::new)
+            );
+
+            String localTimestamp = TIME_FORMATTER.format(LocalDateTime.now()); // update the timestamp for the current run.
+
+
+            // determine whether to use Windows Power Monitor, or JoularJX. (windows vs linux)
+            if (!usingWindows) {
+                localPowerMonitorOutputDir = localJoularJXOutputDir;
+            }
+            String[] jvmArgsArray = configureJmhRecordingOptions(localFlightRecorderOutputDir, localPowerMonitorOutputDir, i); // sets flight recorders output to root/results/jfr/<timestamp>/<run-{i}/output.jfr
+
+
+            // TODO add "-Djpowermonitor.csv.results.directory=" + powerOutputDir,"
+            Options guavaOptions = new OptionsBuilder()
+                    .jvmArgs(jvmArgsArray)
+                    .include(benchmarkClass.getSimpleName())
+                    // NUMBER OF FORKS, MINIMUM SHOULD BE 1, DOUBLES THE RUN-TIME, NOT SURE WHAT ELSE IT DOES YET.
+                    .forks(forks)
+                    // HOW MANY TIMES TO WARM UP BEFORE MEASURING. (Always 0 for me)
+                    .warmupIterations(warmupIterations)
+                    .warmupTime(TimeValue.seconds(warmupTime))
+                    // HOW MANY TIMES TO MEASURE - A GOOD BASIS IS PROBABLY 4 MINUTES, SO 8 ITERATIONS, PROBABLY NEED TO SEE IF THIS IS TOO HIGH.
+                    .measurementIterations(measurementIterations)
+                    .measurementTime(TimeValue.seconds(measurementTime))
+                    // HOW MANY THREADS TO MEASURE - IMPACTS THE ENERGY MEASUREMENT, AS THE TOTAL ENERGY COLLECTION RESULT / NUM OF THREADS.
+                    .threads(numberOfThreads)
+                    .result(Paths.get(localJmhDir, appendPrefixToString("result.json", localTimestamp)).toString())
+                    /* adding threads seems to "normalise" energy consumption,
+                       e.g. I believe that jPowerMonitor uses a per-thread energy reading,
+                       e.g. energy consumed / threads (?) - as does JFR,
+                       it seems to really like when I use all the threads, as 90.75% of all samples collected are from writeValuesAsBytes.*/
+                    .build();
+            // Guava Collections: https://github.com/google/guava/tree/master/guava/src/com/google/common/collect
+
+            Collection<RunResult> guavaCollections = new Runner(guavaOptions).run();
+            System.out.println("Benchmark run: " + i + " complete.");
+            //Commons Collections: https://github.com/apache/commons-collections
+            // ECLIPSE COLLECTIONS: https://github.com/eclipse-collections/eclipse-collections
+
+
+        }
+        // TODO : After running the specified test, aggregate all results.
+        // immediately writes aggregated results to the output directory.
+    }
+
+    /**
+     * This method takes the required parameters and adds additional information to the JVM args passed into the JMH Runner.
+     * It first replaces the settings location string "#PROFILESETTINGSLOCATION#" with the appropriate Path to the .jfc settings configuration,
+     * or sets the default profiling configuration to that of "profile".
+     * <p>
+     * Java Flight Recording is not guarenteed as it depends upon the "profileJFR" field being "true", otherwise it constructs
+     * a default JVM list of strings containing only the Java Agent Jar location for jPowerMonitor, and then appends the output directory for those results,
+     * finally converting the list of strings to a String array to be used by the Options object.
+     * @param flightRecorderOutputDir
+     * @param powerMonitorOutputDir
+     * @param timestamp
+     * @return
+     */
+    private static String[] configureJmhRecordingOptions(String flightRecorderOutputDir, String powerMonitorOutputDir, int timestamp) {
+        Path settingsPath = Paths.get("JFR-settings.jfc");
+
+        String settingArg = "settings=#PROFILESETTINGSLOCATION#"; // thank you to Gin/sb for teaching this.
+        String settingString;
+
+        if (checkFileExists(settingsPath)) {
+            System.out.println("Using custom JFR settings:");
+            settingString = settingsPath.toString();
+
+            settingArg = settingArg.replace("#PROFILESETTINGSLOCATION#", settingString);
+        }
+        else {
+            settingArg = settingArg.replace("#PROFILESETTINGSLOCATION#", "profile");
+        }
+        // check whether jfr is to be enabled.
+        // default strings to be added, then conditionally add based on the context
+        // transform list into array
+        List<String> argsList = new ArrayList<>();
+
+        Path powerResultsOutputDirectory = Paths.get(powerMonitorOutputDir);
+
+        if (!usingWindows) {
+            argsList.addAll(List.of(new String[] {
+                    "-javaagent:" + newJoularJXLocation,
+                    "-Djoularjx.config=" + joularJXConfigLocation,
+                    "-Djoularjx.csv.results.directory=" + powerResultsOutputDirectory
+            }));
+        }
+        else {
+            argsList.addAll(List.of(new String[] {
+                    "-javaagent:" + newPowerMonitorLocation,
+                    "-Djpowermonitor.csv.results.directory=" + powerResultsOutputDirectory
+            }));
+        }
+
+        if (profileJFR) {
+            // append jfr args
+            String flightRecorderArgs =
+                    "-XX:StartFlightRecording=filename="
+                            // "<timestamp>-output.jfr"
+                            + flightRecorderOutputDir + File.separator
+                            + timestamp +"-%p-output.jfr" + ","
+                            + settingArg + ","
+                            + "maxsize=500MB";
+            argsList.add(flightRecorderArgs);
+        }
+
+        if (disableJit) {
+            String disableJIT = "-Xint";
+            argsList.add(disableJIT);
+        }
+
+        return argsList.toArray(String[]::new);
+    }
+
+
+}

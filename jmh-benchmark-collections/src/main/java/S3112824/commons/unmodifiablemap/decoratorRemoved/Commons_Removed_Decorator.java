@@ -1,0 +1,84 @@
+package S3112824.commons.unmodifiablemap.decoratorRemoved;
+
+import S3112824.jsonGeneration.model.Person;
+import org.openjdk.jmh.annotations.Benchmark;
+import org.openjdk.jmh.annotations.OperationsPerInvocation;
+import org.openjdk.jmh.infra.Blackhole;
+
+import java.util.Map;
+
+public class Commons_Removed_Decorator extends UnmodifiableOrderedMapBenchmark {
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void getRandomAccess(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.get(pregeneratedLookupIndexes[i]));
+        }
+    }
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void getSequentialAccess(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.get(i % datasetSize));
+        }
+    }
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void entrySet(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.entrySet());
+        }
+    }
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void keySet(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.keySet());
+        }
+    }
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void values(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.values());
+        }
+    }
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void nextKeyRandomAccess(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.nextKey(pregeneratedLookupIndexes[i]));
+        }
+    }
+
+    // TODO IMPLEMENT THE BELOW OPERATION WITHIN COMMONS
+/*    @Benchmark
+    public void decoratedPreviousKeyRandomAccess(Blackhole blackhole) {
+        for (int i = 0; i < mapSize; i++) {
+            blackhole.consume(unmodifiableMap.previousKey(pregeneratedLookupIndexes[i]));
+        }
+    }*/
+
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void containsKeySequentialAccess(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.containsKey(i % datasetSize));
+        }
+    }
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void containsKeyRandomAccess(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.containsKey(pregeneratedLookupIndexes[i]));
+        }
+    }
+}

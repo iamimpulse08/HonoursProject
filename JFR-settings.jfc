@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration version="2.0" label="Energy Analysis Profile" description="JFR custom profiler for CSCU9Z7">
+<!-- https://bestsolution-at.github.io/jfr-doc/openjdk-14.html#jdk.CPULoad is where I found the event names-->
+
+<!-- Potentially useful: -->
+<!--jdk.CodeCacheFull Event -->
+    <!-- ================================ -->
+    <!-- CPU profiling -->
+    <!-- ================================ -->
+<event name="jdk.ExecutionSample" enabled="true">
+    <setting name="enabled">true</setting>
+    <setting name="period">10 ms</setting>
+    <setting name="stackTrace">true</setting>
+    </event>
+<event name="jdk.NativeMethodSample">
+    <setting name="enabled">true</setting>
+    <setting name="period">10 ms</setting>
+    <setting name="stackTrace">true</setting>
+    </event>
+    <!-- ================================ -->
+    <!-- Memory profiling -->
+    <!-- ================================ -->
+
+<event name = "jdk.ObjectAllocationInNewTLAB">
+    <setting name="enabled">true</setting>
+    <setting name="stackTrace">true</setting>
+    </event>
+<event name = "jdk.ObjectAllocationOutsideTLAB">
+    <setting name="enabled">true</setting>
+    <setting name="stackTrace">true</setting>
+    </event>
+<event name = "jdk.AllocationRequiringGC">
+    <setting name="enabled">true</setting>
+    <setting name="stackTrace">true</setting>
+    </event>
+<event name = "jdk.GarbageCollection">
+    <setting name="enabled">true</setting>
+    <setting name="threshold">0 ms</setting>
+    </event>
+<event name = "jdk.G1GarbageCollection">
+    <setting name="enabled">true</setting>
+    <setting name="threshold">0 ms</setting>
+    </event>
+<event name = "jdk.ParallelOldGarbageCollection">
+    <setting name="enabled">true</setting>
+    <setting name="threshold">0 ms</setting>
+    </event>
+<event name = "jdk.YoungGarbageCollection">
+    <setting name="enabled">true</setting>
+    <setting name="threshold">0 ms</setting>
+    </event>
+<!-- ================================ -->
+<!-- System Resource Events -->
+<!-- ================================ -->
+
+<event name = "jdk.CPULoad">
+    <setting name="enabled">true</setting>
+    <setting name="period">10 ms</setting>
+    <setting name="jvmSystem">true</setting>
+    <setting name="jvmUser">true</setting>
+    <setting name="machineTotal">true</setting>
+    </event>
+<event name = "jdk.PhysicalMemory">
+    <setting name="enabled">true</setting>
+    <setting name="period">10 ms</setting>
+    </event>
+<event name = "jdk.GCHeapSummary">
+    <setting name="enabled">true</setting>
+    </event>
+<event name = "jdk.MetaspaceSummary">
+    <setting name="enabled">true</setting>
+    </event>
+
+<!-- ================================ -->
+    <!-- Thread / Concurrency Events (speculative impact) -->
+<!-- ================================ -->
+
+<!-- ================================ -->
+    <!-- Class Loading (definite impact, worth quantifying (?)) -->
+<!-- ================================ -->
+
+<!-- ================================ -->
+    <!-- Safe point Events (unsure whether worth profiling.) -->
+<!-- ================================ -->
+</configuration>
