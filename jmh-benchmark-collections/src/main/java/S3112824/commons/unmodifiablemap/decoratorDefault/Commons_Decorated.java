@@ -60,12 +60,13 @@ public class Commons_Decorated extends DecoratedUnmodifiableOrderedMapBenchmark 
     }
 
     // TODO IMPLEMENT THE BELOW OPERATION WITHIN COMMONS
-/*    @Benchmark
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
     public void decoratedPreviousKeyRandomAccess(Blackhole blackhole) {
-        for (int i = 0; i < mapSize; i++) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.previousKey(pregeneratedLookupIndexes[i]));
         }
-    }*/
+    }
 
 
     @Benchmark

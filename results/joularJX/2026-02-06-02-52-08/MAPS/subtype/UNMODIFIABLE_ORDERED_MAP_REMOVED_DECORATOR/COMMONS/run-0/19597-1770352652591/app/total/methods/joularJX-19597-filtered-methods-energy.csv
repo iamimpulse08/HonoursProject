@@ -1,0 +1,7 @@
+S3112824.parents.JMHBenchmark.getPregeneratedLookupIndexes,23.1998
+S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.entrySet,193.4643
+S3112824.commons.unmodifiablemap.decoratorRemoved.UnmodifiableOrderedMapBenchmark.setup,2.6293
+S3112824.parents.BaseMapClass.generatePersonsHashMap,0.3867
+S3112824.parents.JMHBenchmark.getPersonsList,26.7570
+S3112824.commons.unmodifiablemap.decoratorRemoved.jmh_generated.Commons_Removed_Decorator_entrySet_jmhTest._jmh_tryInit_f_commons_removed_decorator0_G,0.2320
+S3112824.commons.unmodifiablemap.decoratorRemoved.jmh_generated.Commons_Removed_Decorator_entrySet_jmhTest.entrySet_SingleShotTime,1.4066

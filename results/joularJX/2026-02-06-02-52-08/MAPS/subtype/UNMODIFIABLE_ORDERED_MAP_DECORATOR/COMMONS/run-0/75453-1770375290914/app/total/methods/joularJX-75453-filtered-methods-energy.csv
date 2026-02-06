@@ -1,0 +1,10 @@
+S3112824.jsonGeneration.model.Person.setSalary,0.1361
+S3112824.commons.unmodifiablemap.decoratorDefault.jmh_generated.Commons_Decorated_decoratedPreviousKeyRandomAccess_jmhTest.decoratedPreviousKeyRandomAccess_SingleShotTime,2.1372
+S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated.decoratedPreviousKeyRandomAccess,4224.2849
+S3112824.parents.JMHBenchmark.getPregeneratedLookupIndexes,20.3458
+S3112824.commons.unmodifiablemap.decoratorDefault.DecoratedUnmodifiableOrderedMapBenchmark.setup,0.8166
+S3112824.parents.BaseMapClass.generatePersonsHashMap,0.2722
+S3112824.jsonGeneration.model.Role.<init>,0.0680
+S3112824.parents.JMHBenchmark.getPersonsList,23.4078
+S3112824.parents.JMHBenchmark.generatePersonsArray,0.0680
+S3112824.commons.unmodifiablemap.decoratorDefault.jmh_generated.Commons_Decorated_decoratedPreviousKeyRandomAccess_jmhTest._jmh_tryInit_f_commons_decorated0_G,0.2722
