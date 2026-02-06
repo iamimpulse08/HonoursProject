@@ -14,5 +14,8 @@ public class RuntimeDatapoint extends GenericDatapoint {
      */
     public RuntimeDatapoint(long processID, long parentProcessTimestampMillis, Path originalFileName) {
         super(processID, parentProcessTimestampMillis, originalFileName);
+        if (isFromTotalFile) {
+            this.timestampMillis = parentProcessTimestampMillis;
+        }
     }
 }

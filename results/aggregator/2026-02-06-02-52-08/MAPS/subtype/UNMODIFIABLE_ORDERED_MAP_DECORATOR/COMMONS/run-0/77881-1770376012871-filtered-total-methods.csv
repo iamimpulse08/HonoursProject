@@ -1,0 +1,10 @@
+methodName,parentProcessID,"parentProcessTimestampMillis",powerValue,processID,timestampMillis
+"S3112824.jsonGeneration.model.Person.setFavouriteFood",77881,1770376012871,0.0675,77881,1770376012871
+"S3112824.commons.unmodifiablemap.decoratorDefault.jmh_generated.Commons_Decorated_decoratedPreviousKeyRandomAccess_jmhTest.decoratedPreviousKeyRandomAccess_SingleShotTime",77881,1770376012871,2.0797,77881,1770376012871
+"S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated.decoratedPreviousKeyRandomAccess",77881,1770376012871,4598.658,77881,1770376012871
+"S3112824.parents.JMHBenchmark.getPregeneratedLookupIndexes",77881,1770376012871,20.1038,77881,1770376012871
+"S3112824.commons.unmodifiablemap.decoratorDefault.DecoratedUnmodifiableOrderedMapBenchmark.setup",77881,1770376012871,0.7421,77881,1770376012871
+"S3112824.parents.BaseMapClass.generatePersonsHashMap",77881,1770376012871,0.3373,77881,1770376012871
+"S3112824.parents.JMHBenchmark.getPersonsList",77881,1770376012871,22.8023,77881,1770376012871
+"S3112824.parents.JMHBenchmark.generatePersonsArray",77881,1770376012871,0.0675,77881,1770376012871
+"S3112824.commons.unmodifiablemap.decoratorDefault.jmh_generated.Commons_Decorated_decoratedPreviousKeyRandomAccess_jmhTest._jmh_tryInit_f_commons_decorated0_G",77881,1770376012871,0.2024,77881,1770376012871

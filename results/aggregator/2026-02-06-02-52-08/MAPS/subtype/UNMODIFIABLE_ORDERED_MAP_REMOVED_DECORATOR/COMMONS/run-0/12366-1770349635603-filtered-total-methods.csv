@@ -1,0 +1,10 @@
+methodName,parentProcessID,"parentProcessTimestampMillis",powerValue,processID,timestampMillis
+"S3112824.parents.JMHBenchmark.getPregeneratedLookupIndexes",12366,1770349635603,23.2628,12366,1770349635603
+"S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.containsKeySequentialAccess",12366,1770349635603,2507.3543,12366,1770349635603
+"S3112824.commons.unmodifiablemap.decoratorRemoved.UnmodifiableOrderedMapBenchmark.setup",12366,1770349635603,2.6349,12366,1770349635603
+"S3112824.parents.BaseMapClass.generatePersonsHashMap",12366,1770349635603,0.3764,12366,1770349635603
+"S3112824.commons.unmodifiablemap.decoratorRemoved.jmh_generated.Commons_Removed_Decorator_containsKeySequentialAccess_jmhTest.containsKeySequentialAccess_ss_jmhStub",12366,1770349635603,0.0153,12366,1770349635603
+"S3112824.parents.JMHBenchmark.getPersonsList",12366,1770349635603,25.973,12366,1770349635603
+"S3112824.commons.unmodifiablemap.decoratorRemoved.jmh_generated.Commons_Removed_Decorator_containsKeySequentialAccess_jmhTest.containsKeySequentialAccess_SingleShotTime",12366,1770349635603,1.4578,12366,1770349635603
+"S3112824.jsonGeneration.model.Person.setId",12366,1770349635603,0.0753,12366,1770349635603
+"S3112824.commons.unmodifiablemap.decoratorRemoved.jmh_generated.Commons_Removed_Decorator_containsKeySequentialAccess_jmhTest._jmh_tryInit_f_commons_removed_decorator0_G",12366,1770349635603,0.2259,12366,1770349635603

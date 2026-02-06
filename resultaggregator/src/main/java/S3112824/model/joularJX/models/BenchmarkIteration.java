@@ -45,6 +45,13 @@ public class BenchmarkIteration {
         sortDatapointsIntoFieldValues(parse());
     }
 
+    /**
+     * This method fetches all datapoints from JoularJX / timestamp / * which are raw CSV results created by JoularJX.
+     * <p></p>
+     *
+     *
+     * @return
+     */
     private List<List<? extends JoularJXDatapoint>> parse() {
 
         Path pathOfWorkingDirectory = workingDirectory.toPath();
@@ -61,7 +68,7 @@ public class BenchmarkIteration {
                 //List<Path> onlyCSVs = files.filter(Files::isRegularFile).filter(p -> p.toString().endsWith("csv") && !p.toString().contains("methods")).toList();
 
                 Stream<Path> paths = files.filter(Files::isRegularFile).filter(p -> p.toString().endsWith("csv"));
-                paths = paths.filter(p -> p.toString().contains("methods"));
+                paths = paths.filter(p -> p.toString().contains("methods")); // search for only methods datapoints as the others are not fully implemented yet, but the logic exists.
                 List<Path> onlyCSVs = paths.toList();
 
                 int filesParsed = 0;
