@@ -75,7 +75,7 @@ public class BenchmarkCore {
     private static String collectionSubType = "ALL";
 
     @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
-    private static Integer measurementIterations = 100;
+    private static Integer measurementIterations = 100; // 100, 50, 25, 15, 10
 
     @Argument(alias = "pw", description = "Perform warmup?")
     private static Boolean performWarmup = false;
@@ -92,7 +92,7 @@ public class BenchmarkCore {
      *  The number of variations of the same benchmark are to be run in sequence, for example, a single benchmark will fork X times, which runs Y warmup iterations then Z benchmark iterations.
      */
     @Argument(alias = "f", description = "The number of JVM forks to spawn per benchmark run (?)")
-    private static Integer forks = 50;
+    private static Integer forks = 50; // 50, 75, 100, 125, 150
     /**
      * Should give the JVM time to warmup (?), default to 0
      */

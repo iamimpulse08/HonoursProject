@@ -175,8 +175,9 @@ public class JoularJXParser {
             stringBuilder.append(part);
         }
         String subType = stringBuilder.toString().split("/")[1];
+        subType = subType.replaceAll("_", "-");
 
-        return Path.of(timestamp + "-" +subType+"-"+ collapsedDatapoint.getDatapointType().getSpelling()+".csv");
+        return Path.of(timestamp + "_" +subType+"_"+ collapsedDatapoint.getDatapointType().getSpelling()+".csv");
     }
 
     private List<JoularJXList> getCollapsedJoularJXDatapoints(List<JoularJXList> joularJXDatapointsFromIterations) {
