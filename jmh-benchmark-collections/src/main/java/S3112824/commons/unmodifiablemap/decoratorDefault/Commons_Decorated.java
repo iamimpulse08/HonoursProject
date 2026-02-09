@@ -10,6 +10,11 @@ public class Commons_Decorated extends DecoratedUnmodifiableOrderedMapBenchmark 
     Load JSON data separately (?)
 
     TODO : State explicitly that warmup iterations are required.
+
+
+    I % datasetSize returns the remainder, e.g. 0 / 50k = 0, 1 / 50k = 1, 200k / 50k = 0, etc.
+    This is optimised by JIT by default despite the blackhole, because the blackhole explicitly only uses the return value.
+    If I wanted this to be computed, a state method would be required, e.g. defining A and B separately rather than defining fun(a+b), known as constant folding.
      */
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
@@ -50,8 +55,10 @@ public class Commons_Decorated extends DecoratedUnmodifiableOrderedMapBenchmark 
             blackhole.consume(unmodifiableMap.values());
         }
     }
+// TODO : The below operations were implemented incorrectly when measuring over 10 hours....
 
-    @Benchmark
+
+/*    @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
     public void decoratedNextKeyRandomAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
@@ -66,7 +73,7 @@ public class Commons_Decorated extends DecoratedUnmodifiableOrderedMapBenchmark 
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.previousKey(pregeneratedLookupIndexes[i]));
         }
-    }
+    }*/
 
 
     @Benchmark
@@ -82,6 +89,40 @@ public class Commons_Decorated extends DecoratedUnmodifiableOrderedMapBenchmark 
     public void decoratedContainsKeyRandomAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.containsKey(pregeneratedLookupIndexes[i]));
+        }
+    }
+
+    // Below is the lastKey, nextKey, firstKey, previousKey operations
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void decoratedLastKeySequentialAccess(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.lastKey());
+        }
+    }
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void decoratedFirstKeySequentialAccess(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.firstKey());
+        }
+    }
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void decoratedNextKeySequentialAccess(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.nextKey(i % datasetSize));
+        }
+    }
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    public void decoratedPreviousKeySequentialAccess(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.previousKey(i % datasetSize));
         }
     }
 }

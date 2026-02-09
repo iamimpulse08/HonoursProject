@@ -49,7 +49,7 @@ public class Commons_Removed_Decorator extends UnmodifiableOrderedMapBenchmark {
         }
     }
 
-    @Benchmark
+/*    @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
     public void nextKeyRandomAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
@@ -64,7 +64,7 @@ public class Commons_Removed_Decorator extends UnmodifiableOrderedMapBenchmark {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.previousKey(pregeneratedLookupIndexes[i]));
         }
-    }
+    }*/
 
 
     @Benchmark
