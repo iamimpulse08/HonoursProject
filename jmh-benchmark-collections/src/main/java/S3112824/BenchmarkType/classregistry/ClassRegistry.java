@@ -2,11 +2,17 @@ package S3112824.BenchmarkType.classregistry;
 
 import S3112824.BenchmarkType.BenchmarkType;
 import S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated;
+import S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated_nextprevlastfirst;
+import S3112824.commons.unmodifiablemap.decoratorDefault.jmh_generated.Commons_Decorated_decoratedFirstKeySequentialAccess_jmhTest;
 import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator;
+import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator_Additional_Operations;
+import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator_nextprevlastfirst;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import static S3112824.BenchmarkType.BenchmarkType.CollectionType.MAPS;
 
 public class ClassRegistry {
     private static final Map<Class<?>, ClassDescriptor> REGISTRY_OF_CLASSES = Map.of(
@@ -45,17 +51,38 @@ public class ClassRegistry {
                     BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_RANDOM_ACCESS_AND_REMOVED_DECORATOR,
                     Commons_removedDecorator_KeyRandomAccess.class
             )*/
-            Commons_Decorated.class, new ClassDescriptor(
+            // TODO : Below are the default decorator benchmarks.
+/*            Commons_Decorated.class, new ClassDescriptor(
                     BenchmarkType.Software.COMMONS,
-                    BenchmarkType.CollectionType.MAPS,
+                    MAPS,
                     BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_DECORATOR,
                     Commons_Decorated.class
             ),
             Commons_Removed_Decorator.class, new ClassDescriptor(
                     BenchmarkType.Software.COMMONS,
-                    BenchmarkType.CollectionType.MAPS,
+                    MAPS,
                     BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR,
                     Commons_Removed_Decorator.class
+            ),
+            Commons_Removed_Decorator_Additional_Operations.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR_DOUBLYLINKED_IMPLEMENTATION,
+                    Commons_Removed_Decorator_Additional_Operations.class
+            ),*/
+
+            // TODO : Exclusive operations only: nextKey, previousKey, firstKey, lastKey
+            Commons_Decorated_nextprevlastfirst.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    BenchmarkType.CollectionSubType.DECORATED_FIRSTPREVLASTNEXT,
+                    Commons_Decorated_nextprevlastfirst.class
+            ),
+            Commons_Removed_Decorator_nextprevlastfirst.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    BenchmarkType.CollectionSubType.UNDECORATED_FIRSTPREVLASTNEXT,
+                    Commons_Removed_Decorator_nextprevlastfirst.class
             )
 
     );

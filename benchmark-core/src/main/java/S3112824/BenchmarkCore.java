@@ -75,7 +75,7 @@ public class BenchmarkCore {
     private static String collectionSubType = "ALL";
 
     @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
-    private static Integer measurementIterations = 15; // 100, 50, 25, 15, 10
+    private static Integer measurementIterations = 25; // 100, 50, 25, 15, 10
 
     @Argument(alias = "pw", description = "Perform warmup?")
     private static Boolean performWarmup = false;
