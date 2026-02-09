@@ -127,4 +127,38 @@ public class Person {
     public void setRole(Role role) {
         this.role = role;
     }
+
+    public String getHairColour() {
+        return hairColour;
+    }
+
+    public void setHairColour(String hairColour) {
+        this.hairColour = hairColour;
+    }
+
+    public String getEyeColour() {
+        return eyeColour;
+    }
+
+    public void setEyeColour(String eyeColour) {
+        this.eyeColour = eyeColour;
+    }
+
+    public String getNationality() {
+        return nationality;
+    }
+
+    public void setNationality(String nationality) {
+        this.nationality = nationality;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof Person other) {
+            // expensive computation converting UUID to String, then checking for equality,
+            // with a simple operation which aims to reduce the chance of a false positive equality match.
+            return this.id.equals(other.id) && this.age == other.age;
+        }
+        return false;
+    }
 }
