@@ -72,12 +72,21 @@ public class ClassRegistry {
                     BenchmarkType.Software.COMMONS,
                     MAPS,
                     BenchmarkType.CollectionSubType.DECORATED_FIRSTPREVLASTNEXT,
+                    "This class benchmarks the performance of the nextKey, previousKey," +
+                            " firstKey, lastKey operations. This class is the default implementation, which is decorated." +
+                            " This class has an expected behaviour of O(1) for previousKey, nextKey." +
+                            " However, this class is expected to have high energy consumption due to the decorator pattern, which adds multiple hops" +
+                            " between the decorated class and the underlying map.",
                     Commons_Decorated_next_prev_last_first.class
             ),
             Commons_Removed_Decorator_next_prev_last_first.class, new ClassDescriptor(
                     BenchmarkType.Software.COMMONS,
                     MAPS,
                     BenchmarkType.CollectionSubType.UNDECORATED_FIRSTPREVLASTNEXT,
+                    "This class benchmarks the performance of nextKey, previousKey," +
+                            " firstKEy, lastKey operations. This class is the alternative implementation, which removes the decorator pattern. " +
+                            " This class has an expected behaviour of O(1) for previousKey, nextKey operations, while jumping through only 1 hoop to get access to local objects. " +
+                            " An alternative design to this implementation (commit: #efb5f1a) is to keep a local store of objects within the Map class itself rather than an additional class object.",
                     Commons_Removed_Decorator_next_prev_last_first.class
             )
 

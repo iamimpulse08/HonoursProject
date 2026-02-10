@@ -9,10 +9,16 @@ import S3112824.BenchmarkType.BenchmarkType;
 
 import S3112824.BenchmarkType.classregistry.ClassDescriptor;
 import S3112824.BenchmarkType.classregistry.ClassRegistry;
+import S3112824.model.joularJX.models.BenchmarkParameters;
+import S3112824.model.joularJX.models.JMHResult;
+import S3112824.parents.JMHBenchmark;
+import com.fasterxml.jackson.databind.ObjectWriter;
+import com.fasterxml.jackson.dataformat.csv.CsvMapper;
+import com.fasterxml.jackson.dataformat.csv.CsvSchema;
 import com.sampullara.cli.Args;
 import com.sampullara.cli.Argument;
-import org.apache.commons.collections4.Unmodifiable;
-import org.apache.commons.collections4.map.UnmodifiableMap;
+import org.openjdk.jmh.results.BenchmarkResult;
+import org.openjdk.jmh.results.IterationResult;
 import org.openjdk.jmh.results.RunResult;
 import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
@@ -75,7 +81,7 @@ public class BenchmarkCore {
     private static String collectionSubType = "ALL";
 
     @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
-    private static Integer measurementIterations = 25; // 100, 50, 25, 15, 10
+    private static Integer measurementIterations = 10; // 100, 50, 25, 15, 10
 
     @Argument(alias = "pw", description = "Disable warmup?")
     private static Boolean disableWarmup = false;
@@ -92,7 +98,7 @@ public class BenchmarkCore {
      *  The number of variations of the same benchmark are to be run in sequence, for example, a single benchmark will fork X times, which runs Y warmup iterations then Z benchmark iterations.
      */
     @Argument(alias = "f", description = "The number of JVM forks to spawn per benchmark run (?)")
-    private static Integer forks = 10; // 50, 75, 100, 125, 150
+    private static Integer forks = 1; // 50, 75, 100, 125, 150
     /**
      * Should give the JVM time to warmup (?), default to 0
      */
@@ -114,6 +120,9 @@ public class BenchmarkCore {
 
     @Argument(alias = "jit", description = "Whether to disable JIT compilation")
     private static Boolean disableJit = false;
+
+    @Argument(alias = "name", required = true)
+    private static String benchmarkName = "default-benchmark-name";
 
     private final ClassRegistry classRegistry;
 
@@ -214,7 +223,7 @@ public class BenchmarkCore {
 
 
             // TODO add "-Djpowermonitor.csv.results.directory=" + powerOutputDir,"
-            Options guavaOptions = new OptionsBuilder()
+            Options runnerOptions = new OptionsBuilder()
                     .jvmArgs(jvmArgsArray)
                     .include(benchmarkClass.getSimpleName())
                     // NUMBER OF FORKS, MINIMUM SHOULD BE 1, DOUBLES THE RUN-TIME, NOT SURE WHAT ELSE IT DOES YET.
@@ -235,11 +244,24 @@ public class BenchmarkCore {
                     .build();
             // Guava Collections: https://github.com/google/guava/tree/master/guava/src/com/google/common/collect
 
-            Collection<RunResult> guavaCollections = new Runner(guavaOptions).run();
 
-            for (RunResult runResult : guavaCollections) {
-                runResult.getSecondaryResults();
+            BenchmarkParameters benchmarkParameters = setupBenchmarkParameters(benchmarkClass, jvmArgsArray, i, localTimestamp);
+
+            Collection<RunResult> benchmarkResults = new Runner(runnerOptions).run();
+
+            // initialise JMH Benchmark results for the class that was benchmarked.
+            benchmarkParameters.setAllJMHResults(benchmarkResults);
+
+            try {
+                // construct JMH results from the collection provided by JMH runner, and write them to file.
+                List<JMHResult> jmhResults = constructJMHResults(benchmarkResults);
+                writeJMHResultsToFile(jmhResults);
+                writeBenchmarkParametersToFile(benchmarkParameters, timestamp);
             }
+            catch (Exception e) {
+                e.printStackTrace();
+            }
+
 
             System.out.println("Benchmark run: " + i + " complete.");
             //Commons Collections: https://github.com/apache/commons-collections
@@ -247,6 +269,94 @@ public class BenchmarkCore {
         }
         // TODO : After running the specified test, aggregate all results.
         // immediately writes aggregated results to the output directory.
+    }
+
+    private static BenchmarkParameters setupBenchmarkParameters(Class<?> benchmarkClass, String[] jvmArgsArray, int i, String localTimestamp) {
+        // set all relevant parameters before benchmark.
+        BenchmarkParameters benchmarkParameters = new BenchmarkParameters();
+        benchmarkParameters.setBenchmarkName(benchmarkName);
+        benchmarkParameters.setDatasetName("Self-generated data of persons");
+        benchmarkParameters.setTimestamp(timestamp);
+        benchmarkParameters.setBenchmarkClass(benchmarkClass);
+        benchmarkParameters.setJvmArgs(Arrays.toString(jvmArgsArray));
+        benchmarkParameters.setRunCount(i);
+        benchmarkParameters.setJmhResultSubTimestamp(localTimestamp);
+        benchmarkParameters.setOperationsPerInvocation(JMHBenchmark.operationsPerInvocation);
+        benchmarkParameters.setDatasetSize(JMHBenchmark.datasetSize > 0 ? JMHBenchmark.datasetSize : 50000);
+        benchmarkParameters.setForks(forks);
+        benchmarkParameters.setWarmupIterations(warmupIterations);
+        benchmarkParameters.setWarmupTime(warmupTime);
+        benchmarkParameters.setMeasurementIterations(measurementIterations);
+        benchmarkParameters.setMeasurementTime(measurementTime);
+        benchmarkParameters.setThreads(numberOfThreads);
+        benchmarkParameters.setMode("Single-shot");
+        benchmarkParameters.setTimeUnit("Milliseconds");
+        benchmarkParameters.setWarmupPerformed(!disableWarmup);
+        benchmarkParameters.setJitEnabled(!disableJit);
+        return benchmarkParameters;
+    }
+
+    void writeJMHResultsToFile(List<JMHResult> jmhResults) throws IOException {
+    }
+
+    List<JMHResult> constructJMHResults(Collection<RunResult> allJMHResults) {
+        List<JMHResult> jmhResultList = new ArrayList<>();
+
+        for (RunResult runResult : allJMHResults) {
+            // each benchmark is a method.
+            for (BenchmarkResult benchmarkResult : runResult.getBenchmarkResults()) {
+
+                // TODO: Should refactor this SO that the map is a separate object which JMHResult has reference to (?)
+                String label = benchmarkResult.getPrimaryResult().getLabel();
+                long startTime = benchmarkResult.getMetadata().getStartTime();
+                long stopTime = benchmarkResult.getMetadata().getStopTime();
+
+                long methodIterationDurationMillis = stopTime - startTime;
+                String measurementUnit = benchmarkResult.getPrimaryResult().getScoreUnit();
+                Map<String, List<Double>> methodToOperationScore = gatherNameOperationScores(benchmarkResult, label);
+
+                JMHResult jmhResult = new JMHResult();
+                jmhResult.setStartTime(startTime);
+                jmhResult.setLabel(label);
+                jmhResult.setMethodToOperationScore(methodToOperationScore);
+                jmhResult.setMethodIterationDurationMillis(methodIterationDurationMillis);
+                jmhResult.setScoreUnit(measurementUnit);
+
+                // add the created result to a list to be written to file.
+                jmhResultList.add(jmhResult);
+            }
+        }
+        return jmhResultList;
+    }
+
+    private static Map<String, List<Double>> gatherNameOperationScores(BenchmarkResult benchmarkResult, String label) {
+        Map<String, List<Double>> methodToOperationScore = new HashMap<>();
+
+
+        List<Double> operationsPerMs = new ArrayList<>();
+        // each iteration result is a measurement iteration, which has many operations (based on opsPerInvocation).
+        for (IterationResult result : benchmarkResult.getIterationResults()) {
+            // take the operations per MS scores for each benchmark iteration and map it to the method name
+            double primaryScoreDouble = result.getPrimaryResult().getScore();
+
+            // add to the list, then put that into the map
+            operationsPerMs.add(primaryScoreDouble);
+        }
+        methodToOperationScore.put(label, operationsPerMs);
+        return methodToOperationScore;
+    }
+
+    void writeBenchmarkParametersToFile(BenchmarkParameters benchmarkParameters, String timestamp) throws IOException {
+
+        // at this point I really should just have a writer for these within utility.
+        CsvMapper csvMapper = new CsvMapper();
+        CsvSchema csvSchema = csvMapper.schemaFor(BenchmarkParameters.class).withHeader();
+        ObjectWriter writer = csvMapper.writer(csvSchema);
+
+
+        File outputFile = Path.of("results", "joularJX", timestamp, benchmarkParameters.getBenchmarkName() + "-" + benchmarkParameters.getJmhResultSubTimestamp() + ".csv").toFile();
+        writer.writeValue(outputFile, benchmarkParameters);
+        System.out.println("Wrote benchmark parameters to file: " + outputFile.getAbsolutePath());
     }
 
     /**

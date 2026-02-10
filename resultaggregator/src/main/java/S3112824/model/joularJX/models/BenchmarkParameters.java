@@ -1,18 +1,34 @@
 package S3112824.model.joularJX.models;
 
-import org.openjdk.jmh.results.Result;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import org.openjdk.jmh.results.IterationResult;
 import org.openjdk.jmh.results.RunResult;
 
+import java.util.Arrays;
 import java.util.Collection;
 
-public class BenchmarkParameter {
+public class BenchmarkParameters {
 
     /**
      * Internal name of the benchmark to output alongside local files for the benchmark
      */
     String benchmarkName;
+    /**
+     * What is it we're actually benchmarking? What is the expected behaviour of the benchmark? Does it perform operations in O(N), O(1)?
+     */
+    String benchmarkDescription;
     String datasetName;
     String timestamp;
+    Class<?> benchmarkClass;
+
+    String jvmArgs;
+    /**
+     * Run 0, Run 1, Run 2, etc.
+     */
+    @JsonIgnore
+    int runCount;
+
+
     /**
      * The timestamp of the JMH result file, which is used to identify the benchmark run.
      * There is a primary timestamp, which matches the timestamp of the directory containing the JMH result files.
@@ -20,8 +36,10 @@ public class BenchmarkParameter {
      */
     String jmhResultSubTimestamp;
 
+    @JsonIgnore
     Collection<RunResult> allJMHResults;
     double score;
+
 
     /**
      * The time in milliseconds taken to complete the overall benchmark run.
@@ -39,12 +57,13 @@ public class BenchmarkParameter {
     long measurementIterations;
     long measurementTime;
     long threads;
-    long mode;
-    long timeUnit;
-    long warmupPerformed;
+    String mode;
+    String timeUnit;
+    boolean warmupPerformed;
+    boolean jitEnabled;
 
 
-    BenchmarkParameter() {}
+    public BenchmarkParameters() {}
 
     public String getBenchmarkName() {
         return benchmarkName;
@@ -134,19 +153,107 @@ public class BenchmarkParameter {
         this.threads = threads;
     }
 
-    public long getMode() {
+    public String getMode() {
         return mode;
     }
 
-    public void setMode(long mode) {
+    public void setMode(String mode) {
         this.mode = mode;
     }
 
-    public long getTimeUnit() {
+    public String getTimeUnit() {
         return timeUnit;
     }
 
-    public void setTimeUnit(long timeUnit) {
+    public void setTimeUnit(String timeUnit) {
         this.timeUnit = timeUnit;
+    }
+
+    public long getWarmupTime() {
+        return warmupTime;
+    }
+
+    public void setWarmupTime(long warmupTime) {
+        this.warmupTime = warmupTime;
+    }
+
+    public long getMeasurementTime() {
+        return measurementTime;
+    }
+
+    public void setMeasurementTime(long measurementTime) {
+        this.measurementTime = measurementTime;
+    }
+
+    public long getOverallBenchmarkRunTime() {
+        return overallBenchmarkRunTime;
+    }
+
+    public void setOverallBenchmarkRunTime(long overallBenchmarkRunTime) {
+        this.overallBenchmarkRunTime = overallBenchmarkRunTime;
+    }
+
+    public long getMeanBenchmarkRunTime() {
+        return meanBenchmarkRunTime;
+    }
+
+    public void setMeanBenchmarkRunTime(long meanBenchmarkRunTime) {
+        this.meanBenchmarkRunTime = meanBenchmarkRunTime;
+    }
+
+    public Collection<RunResult> getAllJMHResults() {
+        return allJMHResults;
+    }
+
+    public void setAllJMHResults(Collection<RunResult> allJMHResults) {
+        this.allJMHResults = allJMHResults;
+    }
+
+    public boolean getWarmupPerformed() {
+        return warmupPerformed;
+    }
+
+    public void setWarmupPerformed(boolean warmupPerformed) {
+        this.warmupPerformed = warmupPerformed;
+    }
+
+    public String getBenchmarkDescription() {
+        return benchmarkDescription;
+    }
+
+    public void setBenchmarkDescription(String benchmarkDescription) {
+        this.benchmarkDescription = benchmarkDescription;
+    }
+
+    public Class<?> getBenchmarkClass() {
+        return benchmarkClass;
+    }
+
+    public void setBenchmarkClass(Class<?> benchmarkClass) {
+        this.benchmarkClass = benchmarkClass;
+    }
+
+    public String getJvmArgs() {
+        return jvmArgs;
+    }
+
+    public void setJvmArgs(String jvmArgs) {
+        this.jvmArgs = jvmArgs;
+    }
+
+    public int getRunCount() {
+        return runCount;
+    }
+
+    public void setRunCount(int runCount) {
+        this.runCount = runCount;
+    }
+
+    public boolean isJitEnabled() {
+        return jitEnabled;
+    }
+
+    public void setJitEnabled(boolean jitEnabled) {
+        this.jitEnabled = jitEnabled;
     }
 }
