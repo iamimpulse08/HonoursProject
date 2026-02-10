@@ -152,7 +152,7 @@ public class JoularJXParser {
         for (JoularJXList collapsedDatapoint : collapsedDatapoints) {
 
 
-            Path filePath = outputDir.resolve(timestamp, String.valueOf(buildFileName(softwareLibraryPath, collapsedDatapoint, timestamp)));
+            Path filePath = Path.of("results/aggregator", timestamp, String.valueOf(buildFileName(softwareLibraryPath, collapsedDatapoint, timestamp)));
 
             Files.createDirectories(filePath.getParent());
 
@@ -160,6 +160,17 @@ public class JoularJXParser {
         }
     }
 
+    /**
+     * This function handles naming the output files by capturing specific tokens within the file path of the software library, as listed in the 1st parameter.
+     *
+     * <p></p>
+     * This function then joins broken parts of the string back together, replacing the naming convention from "_" to "-" within anywhere on the right-hand side of the split file path (index 1)
+     *
+     * @param softwareLibraryPath
+     * @param collapsedDatapoint
+     * @param timestamp
+     * @return
+     */
     private static Path buildFileName(final Path softwareLibraryPath, final JoularJXList collapsedDatapoint, final String timestamp) {
 
         // captures "subtype/UNMODIFIABLE_ORDERED_MAP_DECORATOR" of input string: "results/aggregator/2026-02-05-16-43-16/MAPS/subtype/UNMODIFIABLE_ORDERED_MAP_DECORATOR/COMMONS/run-0/7739-1770310621272-all-runtime-methods.csv"

@@ -6,13 +6,18 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * It is up to the object which is extending this class to generate the map for the benchmark.
+ */
 public class BaseMapClass extends JMHBenchmark {
 
     protected Map<Integer, Person> personsMap;
+    //protected Map<Integer, Person> datasetMap;
 
     @Override
     public void setup() throws IOException {
         super.setup();
+
         this.personsMap = generatePersonsHashMap();
     }
 

@@ -4,11 +4,11 @@ import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.OperationsPerInvocation;
 import org.openjdk.jmh.infra.Blackhole;
 
-public class Commons_Removed_Decorator_Additional_Operations extends UnmodifiableOrderedMapBenchmarkDoublyLinked{
+public class Commons_Removed_Decorator_Additional_Operations extends UnmodifiableOrderedMapBenchmarkDoublyLinked {
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    public void decoratedGetRandomAccess(Blackhole blackhole) {
+    public void getRandomAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.get(pregeneratedLookupIndexes[i]));
         }
@@ -16,7 +16,7 @@ public class Commons_Removed_Decorator_Additional_Operations extends Unmodifiabl
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    public void decoratedGetSequentialAccess(Blackhole blackhole) {
+    public void getSequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.get(i % datasetSize));
         }
@@ -24,7 +24,7 @@ public class Commons_Removed_Decorator_Additional_Operations extends Unmodifiabl
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    public void decoratedEntrySet(Blackhole blackhole) {
+    public void entrySet(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) { // fixed 100 for testing, iterates over 100k elements 100 times..
             blackhole.consume(unmodifiableMap.entrySet());
         }
@@ -32,7 +32,7 @@ public class Commons_Removed_Decorator_Additional_Operations extends Unmodifiabl
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    public void decoratedKeySet(Blackhole blackhole) {
+    public void keySet(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.keySet());
         }
@@ -40,7 +40,7 @@ public class Commons_Removed_Decorator_Additional_Operations extends Unmodifiabl
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    public void decoratedValues(Blackhole blackhole) {
+    public void values(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.values());
         }
@@ -68,7 +68,7 @@ public class Commons_Removed_Decorator_Additional_Operations extends Unmodifiabl
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    public void decoratedContainsKeySequentialAccess(Blackhole blackhole) {
+    public void containsKeySequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.containsKey(i % datasetSize));
         }
@@ -76,7 +76,7 @@ public class Commons_Removed_Decorator_Additional_Operations extends Unmodifiabl
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    public void decoratedContainsKeyRandomAccess(Blackhole blackhole) {
+    public void containsKeyRandomAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.containsKey(pregeneratedLookupIndexes[i]));
         }
@@ -86,7 +86,7 @@ public class Commons_Removed_Decorator_Additional_Operations extends Unmodifiabl
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    public void decoratedLastKeySequentialAccess(Blackhole blackhole) {
+    public void lastKeySequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.lastKey());
         }
@@ -94,7 +94,7 @@ public class Commons_Removed_Decorator_Additional_Operations extends Unmodifiabl
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    public void decoratedFirstKeySequentialAccess(Blackhole blackhole) {
+    public void firstKeySequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.firstKey());
         }
@@ -102,7 +102,7 @@ public class Commons_Removed_Decorator_Additional_Operations extends Unmodifiabl
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    public void decoratedNextKeySequentialAccess(Blackhole blackhole) {
+    public void nextKeySequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.nextKey(i % datasetSize));
         }
@@ -110,7 +110,7 @@ public class Commons_Removed_Decorator_Additional_Operations extends Unmodifiabl
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    public void decoratedPreviousKeySequentialAccess(Blackhole blackhole) {
+    public void previousKeySequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.previousKey(i % datasetSize));
         }

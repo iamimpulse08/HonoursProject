@@ -77,8 +77,8 @@ public class BenchmarkCore {
     @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
     private static Integer measurementIterations = 25; // 100, 50, 25, 15, 10
 
-    @Argument(alias = "pw", description = "Perform warmup?")
-    private static Boolean performWarmup = false;
+    @Argument(alias = "pw", description = "Disable warmup?")
+    private static Boolean disableWarmup = false;
     /**
      * Warmup iterations allow the JVM to get to a stable state before measuring throughput, which is important for accurate measurements from JMH; little can be done about the JoularJX impact.
      */
@@ -92,7 +92,7 @@ public class BenchmarkCore {
      *  The number of variations of the same benchmark are to be run in sequence, for example, a single benchmark will fork X times, which runs Y warmup iterations then Z benchmark iterations.
      */
     @Argument(alias = "f", description = "The number of JVM forks to spawn per benchmark run (?)")
-    private static Integer forks = 50; // 50, 75, 100, 125, 150
+    private static Integer forks = 10; // 50, 75, 100, 125, 150
     /**
      * Should give the JVM time to warmup (?), default to 0
      */
@@ -236,11 +236,14 @@ public class BenchmarkCore {
             // Guava Collections: https://github.com/google/guava/tree/master/guava/src/com/google/common/collect
 
             Collection<RunResult> guavaCollections = new Runner(guavaOptions).run();
+
+            for (RunResult runResult : guavaCollections) {
+                runResult.getSecondaryResults();
+            }
+
             System.out.println("Benchmark run: " + i + " complete.");
             //Commons Collections: https://github.com/apache/commons-collections
             // ECLIPSE COLLECTIONS: https://github.com/eclipse-collections/eclipse-collections
-
-
         }
         // TODO : After running the specified test, aggregate all results.
         // immediately writes aggregated results to the output directory.
@@ -310,6 +313,7 @@ public class BenchmarkCore {
         if (disableJit) {
             String disableJIT = "-Xint";
             argsList.add(disableJIT);
+            System.out.println("BENCHMARK-CORE: JIT disabled.");
         }
 
         return argsList.toArray(String[]::new);

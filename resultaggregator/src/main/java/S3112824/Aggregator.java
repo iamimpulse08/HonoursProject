@@ -332,6 +332,14 @@ public class Aggregator {
         return datapoints;
     }
 
+    public static void writeJSONToFile(String json, Path filePath) {
+        try {
+            ObjectMapper objectMapper = new ObjectMapper();
+            Files.writeString(filePath, json);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
     // TODO : potentially reform the URI from using "subtype" hard coded.
     /**

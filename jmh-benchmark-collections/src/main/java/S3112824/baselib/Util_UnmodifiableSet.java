@@ -1,7 +1,7 @@
 package S3112824.baselib;
 
 import S3112824.parents.BaseSetClass;
-import S3112824.parents.HashSubType;
+import S3112824.parents.interfaces.HashSubType;
 import S3112824.jsonGeneration.model.Person;
 import org.openjdk.jmh.infra.Blackhole;
 

@@ -4,8 +4,8 @@ import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.OperationsPerInvocation;
 import org.openjdk.jmh.infra.Blackhole;
 
-public class Commons_Decorated_nextprevlastfirst extends DecoratedUnmodifiableOrderedMapBenchmark {
-    @Benchmark
+public class Commons_Decorated_next_prev_last_first extends DecoratedUnmodifiableOrderedMapBenchmark {
+/*    @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
     public void decoratedLastKeySequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
@@ -19,11 +19,11 @@ public class Commons_Decorated_nextprevlastfirst extends DecoratedUnmodifiableOr
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.firstKey());
         }
-    }
+    }*/
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    public void decoratedNextKeySequentialAccess(Blackhole blackhole) {
+    public void nextKeySequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.nextKey(i % datasetSize));
         }
@@ -31,7 +31,7 @@ public class Commons_Decorated_nextprevlastfirst extends DecoratedUnmodifiableOr
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    public void decoratedPreviousKeySequentialAccess(Blackhole blackhole) {
+    public void previousKeySequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.previousKey(i % datasetSize));
         }
