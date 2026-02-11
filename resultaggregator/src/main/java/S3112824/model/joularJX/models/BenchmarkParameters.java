@@ -256,4 +256,6 @@ public class BenchmarkParameters {
     public void setJitEnabled(boolean jitEnabled) {
         this.jitEnabled = jitEnabled;
     }
+    
+    
 }

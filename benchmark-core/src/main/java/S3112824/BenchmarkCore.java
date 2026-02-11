@@ -10,7 +10,7 @@ import S3112824.BenchmarkType.BenchmarkType;
 import S3112824.BenchmarkType.classregistry.ClassDescriptor;
 import S3112824.BenchmarkType.classregistry.ClassRegistry;
 import S3112824.model.joularJX.models.BenchmarkParameters;
-import S3112824.model.joularJX.models.JMHResult;
+import S3112824.model.joularJX.models.JMHMethodResult;
 import S3112824.parents.JMHBenchmark;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.dataformat.csv.CsvMapper;
@@ -81,7 +81,7 @@ public class BenchmarkCore {
     private static String collectionSubType = "ALL";
 
     @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
-    private static Integer measurementIterations = 10; // 100, 50, 25, 15, 10
+    private static Integer measurementIterations = 5; // 100, 50, 25, 15, 10
 
     @Argument(alias = "pw", description = "Disable warmup?")
     private static Boolean disableWarmup = false;
@@ -98,7 +98,7 @@ public class BenchmarkCore {
      *  The number of variations of the same benchmark are to be run in sequence, for example, a single benchmark will fork X times, which runs Y warmup iterations then Z benchmark iterations.
      */
     @Argument(alias = "f", description = "The number of JVM forks to spawn per benchmark run (?)")
-    private static Integer forks = 1; // 50, 75, 100, 125, 150
+    private static Integer forks = 3; // 50, 75, 100, 125, 150
     /**
      * Should give the JVM time to warmup (?), default to 0
      */
@@ -254,9 +254,13 @@ public class BenchmarkCore {
 
             try {
                 // construct JMH results from the collection provided by JMH runner, and write them to file.
-                List<JMHResult> jmhResults = constructJMHResults(benchmarkResults);
-                writeJMHResultsToFile(jmhResults);
-                writeBenchmarkParametersToFile(benchmarkParameters, timestamp);
+                List<JMHMethodResult> jmhResults = constructJMHResults(benchmarkResults, benchmarkClass, benchmarkParameters);
+
+                final Path jmhResultsOutputDir = Paths.get("results", "aggregator", timestamp, "JMH-Results");
+                createDirectoryFromPath(jmhResultsOutputDir);
+
+                writeJMHResultsToFile(jmhResults,  jmhResultsOutputDir);
+                writeBenchmarkParametersToFile(benchmarkParameters, jmhResultsOutputDir);
             }
             catch (Exception e) {
                 e.printStackTrace();
@@ -296,13 +300,29 @@ public class BenchmarkCore {
         return benchmarkParameters;
     }
 
-    void writeJMHResultsToFile(List<JMHResult> jmhResults) throws IOException {
+    void writeJMHResultsToFile(List<JMHMethodResult> jmhResults, Path outputDirectory) throws IOException {
+        CsvMapper csvMapper = new CsvMapper();
+        CsvSchema csvSchema = csvMapper.schemaFor(JMHMethodResult.class).withHeader();
+
+        JMHMethodResult firstResult = jmhResults.getFirst();
+
+        if (firstResult == null) {
+            throw new RuntimeException("No JMH results to write to file.");
+        }
+
+        Path fileWithAppendedName = Path.of(outputDirectory.toString(), firstResult.getClassName() + "-" + "jmh-benchmark-results" + ".csv");
+        File outputFile = new File(String.valueOf(fileWithAppendedName));
+
+        csvMapper.writer(csvSchema).writeValues(outputFile).writeAll(jmhResults);
+        System.out.println("Wrote JMH results to file: " + outputFile.getAbsolutePath());
     }
 
-    List<JMHResult> constructJMHResults(Collection<RunResult> allJMHResults) {
-        List<JMHResult> jmhResultList = new ArrayList<>();
+    List<JMHMethodResult> constructJMHResults(Collection<RunResult> allJMHResults, Class<?> benchmarkClass, BenchmarkParameters benchmarkParameters) {
+        List<JMHMethodResult> jmhResultList = new ArrayList<>();
 
+        // each RunResult is a fork of the benchmark class.
         for (RunResult runResult : allJMHResults) {
+            System.out.println("Run result size: " + runResult.getBenchmarkResults().size());
             // each benchmark is a method.
             for (BenchmarkResult benchmarkResult : runResult.getBenchmarkResults()) {
 
@@ -313,48 +333,47 @@ public class BenchmarkCore {
 
                 long methodIterationDurationMillis = stopTime - startTime;
                 String measurementUnit = benchmarkResult.getPrimaryResult().getScoreUnit();
-                Map<String, List<Double>> methodToOperationScore = gatherNameOperationScores(benchmarkResult, label);
 
-                JMHResult jmhResult = new JMHResult();
-                jmhResult.setStartTime(startTime);
-                jmhResult.setLabel(label);
-                jmhResult.setMethodToOperationScore(methodToOperationScore);
-                jmhResult.setMethodIterationDurationMillis(methodIterationDurationMillis);
-                jmhResult.setScoreUnit(measurementUnit);
+                for (IterationResult result : benchmarkResult.getIterationResults()) {
+                    double primaryScoreDouble = result.getPrimaryResult().getScore();
 
-                // add the created result to a list to be written to file.
-                jmhResultList.add(jmhResult);
+                    JMHMethodResult jmhMethodResult = new JMHMethodResult(benchmarkClass.getSimpleName(), label, primaryScoreDouble, benchmarkParameters);
+                    jmhMethodResult.setMethodStartTime(startTime);
+                    jmhMethodResult.setMethodEndTime(stopTime);
+                    jmhMethodResult.setMethodDurationMillis(methodIterationDurationMillis);
+                    jmhMethodResult.setMeasurementUnit(measurementUnit);
+
+                    // add the created result to a list to be written to file.
+                    jmhResultList.add(jmhMethodResult);
+                }
             }
         }
+        System.out.println(jmhResultList.size() + " JMH results constructed." + " From " + allJMHResults.size() + " benchmark runs.");
         return jmhResultList;
     }
 
-    private static Map<String, List<Double>> gatherNameOperationScores(BenchmarkResult benchmarkResult, String label) {
+    private static Map<String, List<Double>> gatherNameOperationScores(final BenchmarkResult benchmarkResult, final String label) {
         Map<String, List<Double>> methodToOperationScore = new HashMap<>();
 
 
         List<Double> operationsPerMs = new ArrayList<>();
         // each iteration result is a measurement iteration, which has many operations (based on opsPerInvocation).
-        for (IterationResult result : benchmarkResult.getIterationResults()) {
-            // take the operations per MS scores for each benchmark iteration and map it to the method name
-            double primaryScoreDouble = result.getPrimaryResult().getScore();
 
-            // add to the list, then put that into the map
-            operationsPerMs.add(primaryScoreDouble);
-        }
         methodToOperationScore.put(label, operationsPerMs);
         return methodToOperationScore;
     }
 
-    void writeBenchmarkParametersToFile(BenchmarkParameters benchmarkParameters, String timestamp) throws IOException {
+    void writeBenchmarkParametersToFile(final BenchmarkParameters benchmarkParameters, final Path outputDirectory) throws IOException {
 
         // at this point I really should just have a writer for these within utility.
         CsvMapper csvMapper = new CsvMapper();
         CsvSchema csvSchema = csvMapper.schemaFor(BenchmarkParameters.class).withHeader();
         ObjectWriter writer = csvMapper.writer(csvSchema);
 
+        Path appendedDirectory = Paths.get(outputDirectory.toString(), benchmarkParameters.getBenchmarkName() + "-" + "parameters" + "-" + benchmarkParameters.getJmhResultSubTimestamp() + ".csv");
 
-        File outputFile = Path.of("results", "joularJX", timestamp, benchmarkParameters.getBenchmarkName() + "-" + benchmarkParameters.getJmhResultSubTimestamp() + ".csv").toFile();
+        File outputFile = new File(String.valueOf(appendedDirectory));
+
         writer.writeValue(outputFile, benchmarkParameters);
         System.out.println("Wrote benchmark parameters to file: " + outputFile.getAbsolutePath());
     }
