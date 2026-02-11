@@ -1,8 +1,10 @@
 package S3112824.BenchmarkType.classregistry;
 
 import S3112824.BenchmarkType.BenchmarkType;
-import S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated_next_prev_last_first;
-import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator_next_prev_last_first;
+import S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated_next_simpleOps_Integer_Reassign;
+import S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated_next_simpleOps_No_Integer_Reassign;
+import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator_next_simpleOps_Integer_Reassign;
+import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator_next_simpleOps_No_Integer_Reassign;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -68,26 +70,43 @@ public class ClassRegistry {
             )*/
 
             // TODO : Exclusive operations only: nextKey, previousKey, firstKey, lastKey
-            Commons_Decorated_next_prev_last_first.class, new ClassDescriptor(
+            Commons_Decorated_next_simpleOps_No_Integer_Reassign.class, new ClassDescriptor(
                     BenchmarkType.Software.COMMONS,
                     MAPS,
-                    BenchmarkType.CollectionSubType.DECORATED_FIRSTPREVLASTNEXT,
+                    BenchmarkType.CollectionSubType.DECORATED_FIRSTPREVLASTNEXT_NO_INTEGER,
                     "This class benchmarks the performance of the nextKey, previousKey," +
                             " firstKey, lastKey operations. This class is the default implementation, which is decorated." +
                             " This class has an expected behaviour of O(1) for previousKey, nextKey." +
                             " However, this class is expected to have high energy consumption due to the decorator pattern, which adds multiple hops" +
-                            " between the decorated class and the underlying map.",
-                    Commons_Decorated_next_prev_last_first.class
+                            " between the decorated class and the underlying map." + "" +
+                            " A new theory of mine has been devised between identifying the power consumption / nature of in-lining," +
+                            "which is performed by the JVM, allowing insight on this nature through visualisation of JoularJX aggregate results",
+                    Commons_Decorated_next_simpleOps_No_Integer_Reassign.class
             ),
-            Commons_Removed_Decorator_next_prev_last_first.class, new ClassDescriptor(
+            Commons_Removed_Decorator_next_simpleOps_No_Integer_Reassign.class, new ClassDescriptor(
                     BenchmarkType.Software.COMMONS,
                     MAPS,
-                    BenchmarkType.CollectionSubType.UNDECORATED_FIRSTPREVLASTNEXT,
+                    BenchmarkType.CollectionSubType.UNDECORATED_FIRSTPREVLASTNEXT_NO_INTEGER,
                     "This class benchmarks the performance of nextKey, previousKey," +
                             " firstKEy, lastKey operations. This class is the alternative implementation, which removes the decorator pattern. " +
                             " This class has an expected behaviour of O(1) for previousKey, nextKey operations, while jumping through only 1 hoop to get access to local objects. " +
                             " An alternative design to this implementation (commit: #efb5f1a) is to keep a local store of objects within the Map class itself rather than an additional class object.",
-                    Commons_Removed_Decorator_next_prev_last_first.class
+                    Commons_Removed_Decorator_next_simpleOps_No_Integer_Reassign.class
+            ),
+            Commons_Decorated_next_simpleOps_Integer_Reassign.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    BenchmarkType.CollectionSubType.DECORATED_FIRSTPREVLASTNEXT,
+                    "This is the alternative variant, where integer is reassigned.",
+                    Commons_Decorated_next_simpleOps_Integer_Reassign.class
+
+            ),
+            Commons_Removed_Decorator_next_simpleOps_Integer_Reassign.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    BenchmarkType.CollectionSubType.UNDECORATED_FIRSTPREVLASTNEXT,
+                    "This is the alternative variant, where integer is reassigned",
+                    Commons_Removed_Decorator_next_simpleOps_Integer_Reassign.class
             )
 
     );

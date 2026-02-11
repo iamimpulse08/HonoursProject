@@ -81,7 +81,7 @@ public class BenchmarkCore {
     private static String collectionSubType = "ALL";
 
     @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
-    private static Integer measurementIterations = 10; // 100, 50, 25, 15, 10
+    private static Integer measurementIterations = 25; // 100, 50, 25, 15, 10
 
     @Argument(alias = "pw", description = "Disable warmup?")
     private static Boolean disableWarmup = false;
@@ -98,7 +98,7 @@ public class BenchmarkCore {
      *  The number of variations of the same benchmark are to be run in sequence, for example, a single benchmark will fork X times, which runs Y warmup iterations then Z benchmark iterations.
      */
     @Argument(alias = "f", description = "The number of JVM forks to spawn per benchmark run (?)")
-    private static Integer forks = 3; // 50, 75, 100, 125, 150
+    private static Integer forks = 15; // 50, 75, 100, 125, 150
     /**
      * Should give the JVM time to warmup (?), default to 0
      */
@@ -251,6 +251,15 @@ public class BenchmarkCore {
             BenchmarkParameters benchmarkParameters = setupBenchmarkParameters(benchmarkClass, jvmArgsArray, i, localTimestamp);
 
             Collection<RunResult> benchmarkResults = new Runner(runnerOptions).run();
+
+            try {
+                // should the benchmark get cancelled, the parameters should be written to local JMH directory, stopping
+                // appearances of results under aggregator without successful aggregation, or power results.
+
+                writeBenchmarkParametersToFile(benchmarkParameters, Paths.get(localJmhDir));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
 
             // initialise JMH Benchmark results for the class that was benchmarked.
             benchmarkParameters.setAllJMHResults(benchmarkResults);
