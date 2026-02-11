@@ -1,6 +1,7 @@
 package S3112824.commons.unmodifiablemap.decoratorDefault;
 
 import org.openjdk.jmh.annotations.Benchmark;
+import org.openjdk.jmh.annotations.CompilerControl;
 import org.openjdk.jmh.annotations.OperationsPerInvocation;
 import org.openjdk.jmh.infra.Blackhole;
 
@@ -21,19 +22,26 @@ public class Commons_Decorated_next_prev_last_first extends DecoratedUnmodifiabl
         }
     }*/
 
+
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
+    //@CompilerControl(CompilerControl.Mode.INLINE)
     public void nextKeySequentialAccess(Blackhole blackhole) {
+        Integer nextKey;
         for (int i = 0; i < operationsPerInvocation; i++) {
-            blackhole.consume(unmodifiableMap.nextKey(i % datasetSize));
+            nextKey = unmodifiableMap.nextKey(i % datasetSize);
+            blackhole.consume(nextKey);
         }
     }
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
+    //@CompilerControl(CompilerControl.Mode.INLINE)
     public void previousKeySequentialAccess(Blackhole blackhole) {
+        Integer previousKey; // extremely interesting interaction can be observed here (?)
         for (int i = 0; i < operationsPerInvocation; i++) {
-            blackhole.consume(unmodifiableMap.previousKey(i % datasetSize));
+            previousKey = unmodifiableMap.previousKey(i % datasetSize);
+            blackhole.consume(previousKey);
         }
     }
 }

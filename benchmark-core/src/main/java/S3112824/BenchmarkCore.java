@@ -81,7 +81,7 @@ public class BenchmarkCore {
     private static String collectionSubType = "ALL";
 
     @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
-    private static Integer measurementIterations = 5; // 100, 50, 25, 15, 10
+    private static Integer measurementIterations = 10; // 100, 50, 25, 15, 10
 
     @Argument(alias = "pw", description = "Disable warmup?")
     private static Boolean disableWarmup = false;
@@ -123,6 +123,9 @@ public class BenchmarkCore {
 
     @Argument(alias = "name", required = true)
     private static String benchmarkName = "default-benchmark-name";
+
+    @Argument(alias = "jitOptions")
+    private static boolean jitOptions = false;
 
     private final ClassRegistry classRegistry;
 
@@ -443,6 +446,16 @@ public class BenchmarkCore {
             String disableJIT = "-Xint";
             argsList.add(disableJIT);
             System.out.println("BENCHMARK-CORE: JIT disabled.");
+        }
+
+        if (jitOptions) {
+            String printCompilation = "-XX:+PrintCompilation";
+            String unlockDiagnosticVMOptions = "-XX:+UnlockDiagnosticVMOptions";
+            String printInlining = "-XX:+PrintInlining";
+            argsList.add(unlockDiagnosticVMOptions);
+            argsList.add(printCompilation);
+            argsList.add(printInlining);
+            System.out.println("BENCHMARK-CORE: JIT options enabled.");
         }
 
         return argsList.toArray(String[]::new);
