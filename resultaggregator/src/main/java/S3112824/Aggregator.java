@@ -35,9 +35,6 @@ public class Aggregator {
     @Argument(alias = "rd", description = "The timestamp of the results directory to aggregate.")
     private static String resultDirectoryTimestamp = "2026-01-17-03-05-10";
 
-    @Argument(alias = "f", description = "The filter to apply to the JFR results.")
-    private static boolean filterByOnlyEnergy = true;
-
     /**
      * This variable is false due to the time investment this would end up requiring, and I need to move onto something else.
      */
@@ -49,18 +46,6 @@ public class Aggregator {
 
     public String getOutputDirectory() {
         return outputDirectory;
-    }
-
-    public void setOutputDirectory(String outputDirectory) {
-        Aggregator.outputDirectory = outputDirectory;
-    }
-
-    public String getResultDirectoryTimestamp() {
-        return resultDirectoryTimestamp;
-    }
-
-    public void setResultDirectoryTimestamp(String resultDirectoryTimestamp) {
-        Aggregator.resultDirectoryTimestamp = resultDirectoryTimestamp;
     }
 
     public static void main(String[] args) throws IOException {
@@ -213,10 +198,6 @@ public class Aggregator {
      */
     Map<Long, AggregatedDatapoint> aggregatedDataMappedToTimestamps = new HashMap<>();
 
-    public static boolean isFilterByOnlyEnergy() {
-        return filterByOnlyEnergy;
-    }
-
     public JFRResultParser getJfrResultParser() {
         return jfrResultParser;
     }
@@ -332,15 +313,6 @@ public class Aggregator {
         return datapoints;
     }
 
-    public static void writeJSONToFile(String json, Path filePath) {
-        try {
-            ObjectMapper objectMapper = new ObjectMapper();
-            Files.writeString(filePath, json);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
     // TODO : potentially reform the URI from using "subtype" hard coded.
     /**
      * This method retrieves all measurements from "results/{softwareName}/{timestamp}/"{collectionType}/subtype/{collectionSubType}/{libraryName}/"
@@ -418,10 +390,10 @@ public class Aggregator {
 
         if (parseAndAggregateJFR && fileName.contains("output.jfr")) {
             // TODO : Flatten JFR datapoints.
-            datapoints = jfrResultParser.parseOutputFileToListOfRespectiveObjects(resultDirectoryTimestamp, filePath, filterByOnlyEnergy);
+            datapoints = jfrResultParser.parseOutputFileToListOfRespectiveObjects(resultDirectoryTimestamp, filePath, true);
         }
         else if (fileName.contains("jPowerMonitor")) {
-            datapoints = powerMonitorResultParser.parseOutputFileToListOfRespectiveObjects(resultDirectoryTimestamp, filePath, filterByOnlyEnergy);
+            datapoints = powerMonitorResultParser.parseOutputFileToListOfRespectiveObjects(resultDirectoryTimestamp, filePath, true);
         }
         return datapoints;
     }

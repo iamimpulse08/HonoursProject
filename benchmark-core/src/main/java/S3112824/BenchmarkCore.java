@@ -177,15 +177,14 @@ public class BenchmarkCore {
      * @param runIteration
      * @return
      */
-    private String getNewFilePath(Class<?> benchmarkClass, String inputDir, int runIteration) {
+    private String getNewFilePath(Class<?> benchmarkClass, String inputDir, int runIteration, String className) {
         ClassDescriptor classDescriptor = classRegistry.getDescriptorFromClass(benchmarkClass);
 
-        // should output a path of roughly "results/jfr/<timestamp>/Map/ImmutableMap/Guava/run-0"
         Path path = Paths.get(
                 inputDir,
                 classDescriptor.collectionType().spelling,
                 "subtype",
-                classDescriptor.subType().spelling,
+                className,
                 classDescriptor.software().spelling,
                 "run-"+runIteration
         );
@@ -200,15 +199,18 @@ public class BenchmarkCore {
         String localPowerMonitorOutputDir;
         String localJmhDir;
         String localJoularJXOutputDir;
+        String[] parts = benchmarkClass.toString().split("\\.");
+        String className = parts[parts.length - 1]; // i think this is the same as the simple name tbh.
+        className = className.replace("_", "-");
 
 
         for (int i = 0; i < numberOfRuns; i++) {
             List<String> localDirectories = List.of(
 
-                    localPowerMonitorOutputDir = getNewFilePath(benchmarkClass, powerOutputDir, i),
-                    localFlightRecorderOutputDir = getNewFilePath(benchmarkClass, flightRecorderOutputDir ,i),
-                    localJmhDir = getNewFilePath(benchmarkClass, baseJmhOutputDir,i), // update the value of localJmhDir
-                    localJoularJXOutputDir = getNewFilePath(benchmarkClass, joularJXTimestampedDir, i)
+                    localPowerMonitorOutputDir = getNewFilePath(benchmarkClass, powerOutputDir, i, className),
+                    localFlightRecorderOutputDir = getNewFilePath(benchmarkClass, flightRecorderOutputDir, i, className),
+                    localJmhDir = getNewFilePath(benchmarkClass, baseJmhOutputDir, i, className), // update the value of localJmhDir
+                    localJoularJXOutputDir = getNewFilePath(benchmarkClass, joularJXTimestampedDir, i, className)
             );
             // create a local directory for each run, e.g. root/results/jfr/<timestamp>/<run-{i}>.
             createDirectoriesFromArray(
@@ -256,7 +258,7 @@ public class BenchmarkCore {
                 // should the benchmark get cancelled, the parameters should be written to local JMH directory, stopping
                 // appearances of results under aggregator without successful aggregation, or power results.
 
-                writeBenchmarkParametersToFile(benchmarkParameters, Paths.get(localJmhDir));
+                writeBenchmarkParametersToFile(benchmarkParameters, Paths.get(localJmhDir), className);
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -271,8 +273,8 @@ public class BenchmarkCore {
                 final Path jmhResultsOutputDir = Paths.get("results", "aggregator", timestamp, "JMH-Results");
                 createDirectoryFromPath(jmhResultsOutputDir);
 
-                writeJMHResultsToFile(jmhResults,  jmhResultsOutputDir);
-                writeBenchmarkParametersToFile(benchmarkParameters, jmhResultsOutputDir);
+                writeJMHResultsToFile(jmhResults,  jmhResultsOutputDir, className);
+                writeBenchmarkParametersToFile(benchmarkParameters, jmhResultsOutputDir, className);
             }
             catch (Exception e) {
                 e.printStackTrace();
@@ -312,17 +314,13 @@ public class BenchmarkCore {
         return benchmarkParameters;
     }
 
-    void writeJMHResultsToFile(List<JMHMethodResult> jmhResults, Path outputDirectory) throws IOException {
+    void writeJMHResultsToFile(List<JMHMethodResult> jmhResults, Path outputDirectory, final String className) throws IOException {
         CsvMapper csvMapper = new CsvMapper();
         CsvSchema csvSchema = csvMapper.schemaFor(JMHMethodResult.class).withHeader();
 
-        JMHMethodResult firstResult = jmhResults.getFirst();
 
-        if (firstResult == null) {
-            throw new RuntimeException("No JMH results to write to file.");
-        }
-
-        Path fileWithAppendedName = Path.of(outputDirectory.toString(), firstResult.getClassName() + "-" + "jmh-benchmark-results" + ".csv");
+        // again the class name contains _, and so cannot be used when separating components from the file name into various subsets.
+        Path fileWithAppendedName = Path.of(outputDirectory.toString(), className + "_" + "jmh-benchmark-results" + ".csv");
         File outputFile = new File(String.valueOf(fileWithAppendedName));
 
         csvMapper.writer(csvSchema).writeValues(outputFile).writeAll(jmhResults);
@@ -375,14 +373,17 @@ public class BenchmarkCore {
         return methodToOperationScore;
     }
 
-    void writeBenchmarkParametersToFile(final BenchmarkParameters benchmarkParameters, final Path outputDirectory) throws IOException {
+    void writeBenchmarkParametersToFile(final BenchmarkParameters benchmarkParameters, final Path outputDirectory, final String className) throws IOException {
 
         // at this point I really should just have a writer for these within utility.
         CsvMapper csvMapper = new CsvMapper();
         CsvSchema csvSchema = csvMapper.schemaFor(BenchmarkParameters.class).withHeader();
         ObjectWriter writer = csvMapper.writer(csvSchema);
 
-        Path appendedDirectory = Paths.get(outputDirectory.toString(), benchmarkParameters.getBenchmarkName() + "-" + "parameters" + "-" + benchmarkParameters.getJmhResultSubTimestamp() + ".csv");
+        Path appendedDirectory = Paths.get(outputDirectory.toString(),
+                benchmarkParameters.getBenchmarkName() + "_"
+                        + className + "_"
+                        + "parameters" + "_" + benchmarkParameters.getJmhResultSubTimestamp() + ".csv");
 
         File outputFile = new File(String.valueOf(appendedDirectory));
 
