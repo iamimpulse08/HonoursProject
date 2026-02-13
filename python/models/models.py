@@ -120,11 +120,34 @@ class FileDatapoint:
         self.timestamp = timestamp
         self.benchmarkInformation = benchmarkInformation
 
+    def __int__(self,
+                allDataFromFile: list[JoularJXResult],
+                timestamp: str,
+                benchmarkInformation: BenchmarkInformation,
+                filtered: bool,
+                isTotal: bool):
+        self.allDataFromFile = allDataFromFile
+        self.timestamp = timestamp
+        self.benchmarkInformation = benchmarkInformation
+        self.filtered = filtered
+        self.isTotal = isTotal
+
     def setFiltered(self, filtered: bool):
         self.filtered = filtered
 
     def setTotal(self, total: bool):
         self.isTotal = total
+
+    def excludeMethodsBy(self, filterString: str) -> 'FileDatapoint' :
+        filteredData = list(filter(lambda x: filterString not in x.methodName, self.allDataFromFile))
+
+        newDatapoint = FileDatapoint(filteredData, self.timestamp, self.benchmarkInformation)
+        newDatapoint.setFiltered(self.filtered)
+        newDatapoint.setTotal(self.isTotal)
+        return newDatapoint
+
+    def powerValues(self) -> list[float]:
+        return list(map(lambda x: x.powerValue, self.allDataFromFile))
 
 
 # This class will hold a set of datasets to test, which includes a file of "FileDatapoint" these can be *anything*
