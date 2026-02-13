@@ -273,7 +273,7 @@ public class BenchmarkCore {
                 final Path jmhResultsOutputDir = Paths.get("results", "aggregator", timestamp, "JMH-Results");
                 createDirectoryFromPath(jmhResultsOutputDir);
 
-                writeJMHResultsToFile(jmhResults,  jmhResultsOutputDir, className);
+                writeJMHResultsToFile(jmhResults,  jmhResultsOutputDir, className, benchmarkParameters.getBenchmarkName());
                 writeBenchmarkParametersToFile(benchmarkParameters, jmhResultsOutputDir, className);
             }
             catch (Exception e) {
@@ -314,13 +314,17 @@ public class BenchmarkCore {
         return benchmarkParameters;
     }
 
-    void writeJMHResultsToFile(List<JMHMethodResult> jmhResults, Path outputDirectory, final String className) throws IOException {
+    void writeJMHResultsToFile(List<JMHMethodResult> jmhResults, Path outputDirectory, final String className, final String benchmarkName) throws IOException {
         CsvMapper csvMapper = new CsvMapper();
         CsvSchema csvSchema = csvMapper.schemaFor(JMHMethodResult.class).withHeader();
 
 
         // again the class name contains _, and so cannot be used when separating components from the file name into various subsets.
-        Path fileWithAppendedName = Path.of(outputDirectory.toString(), className + "_" + "jmh-benchmark-results" + ".csv");
+        Path fileWithAppendedName = Path.of(outputDirectory.toString(),
+                benchmarkName + "_"
+                + className + "_"
+                + "jmh-benchmark-results"
+                + ".csv");
         File outputFile = new File(String.valueOf(fileWithAppendedName));
 
         csvMapper.writer(csvSchema).writeValues(outputFile).writeAll(jmhResults);

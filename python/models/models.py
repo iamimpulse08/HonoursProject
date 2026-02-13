@@ -1,58 +1,87 @@
 from enum import Enum, StrEnum
-class TypeOfData(StrEnum):
-    RUNTIME = "runtime"
-    TOTAL = "total"
-    FILTERED = "filtered"
-    UNFILTERED = "unfiltered"
-
-
-class AvailableDatasetFileNames(StrEnum):
-    ALL_TOTAL_METHODS = "all-total-methods"
-    ALL_RUNTIME_METHODS = "all-runtime-methods"
-    FILTERED_TOTAL_METHODS = "filtered-total-methods"
-    FILTERED_RUNTIME_METHODS = "filtered-runtime-methods"
 
 class AvailableBenchmarkTimestamps(StrEnum):
     overnight_GC_analysis = "2026-02-11-06-54-51"
 
 class BenchmarkInformation:
     # information gathered through parameters file, and the JMH results.
+
+    # passed from file information.
     timestamp: str
     benchmarkName: str
     resultLocation: str
 
-    forks: int
-    warmupIterations: int
-    measurementIterations: int
+    # passed from the parameters file.
+    benchmarkClass: str
+    benchmarkDescription: str
+    benchmarkName: str
     datasetSize: int
+    forks: int
     jitEnabled: bool
-    warmupTime: float
+    measurementIterations: int
     measurementTime: float
+    warmupIterations: int
     mode: str
     operationsPerInvocation: float
     durationSeconds: float
+    threadCount: int
+    timeUnit: str
+    warmupTime: float
+    warmupPerformed: bool
+
+    jvmArgs: str
+    subTimestamp: str
+    datasetName: str
+
 
     def __init__(self, timestamp: str, name: str):
         self.timestamp = timestamp
         self.benchmarkName = name
         self.resultLocation = "results/aggregator/" + timestamp + "/"
 
-    def update(self, forks: int,
-                                warmupIterations: int,
-                                measurementIterations: int,
-                                datasetSize: int,
-                                jitEnabled: bool,
-                                warmupTime: float,
-                                measurementTime: float,
-                                mode: str):
-        self.forks = forks
-        self.warmupIterations = warmupIterations
-        self.measurementIterations = measurementIterations
+    def update(self,
+               className: str,
+               benchmarkDescription: str,
+               benchmarkName: str,
+               datasetName: str,
+               datasetSize: int,
+               forks: int,
+               jitEnabled: bool,
+               subTimestamp: str,
+               jvmArgs: str,
+               iterations: int,
+               measurementTime: float,
+               mode: str,
+               operationsPerInvocation: float,
+               threads: int,
+               timeUnit: str,
+               warmupIterations: int,
+               warmupPerformed: bool,
+               warmupTime: float):
+        self.benchmarkClass = className
+        self.benchmarkDescription = benchmarkDescription
+        self.benchmarkName = benchmarkName
+        self.datasetName = datasetName
         self.datasetSize = datasetSize
+        self.forks = forks
         self.jitEnabled = jitEnabled
-        self.warmupTime = warmupTime
+        self.measurementIterations = iterations
         self.measurementTime = measurementTime
         self.mode = mode
+        self.operationsPerInvocation = operationsPerInvocation
+        self.threadCount = threads
+        self.timeUnit = timeUnit
+        self.warmupIterations = warmupIterations
+        self.warmupPerformed = warmupPerformed
+        self.warmupTime = warmupTime
+
+        # less useful operations
+        self.subTimestamp = subTimestamp
+        self.jvmArgs = jvmArgs
+
+
+    def setDuration(self, durationSeconds: float):
+        self.durationSeconds = durationSeconds
 
 class JoularJXResult:
     methodName: str
@@ -81,16 +110,14 @@ class FileDatapoint:
     timestamp: str # holds when this dataset was recorded.
 
     allDataFromFile: list[JoularJXResult]
-    typeOfData: TypeOfData
+    filtered: bool
+    isTotal: bool
     def __init__(self, allDataFromFile: list[JoularJXResult],
                  timestamp: str,
-                 benchmarkName: str,
-                 typeOfData: TypeOfData):
+                 benchmarkInformation: BenchmarkInformation):
         self.allDataFromFile = allDataFromFile
         self.timestamp = timestamp
-        self.benchmarkName = benchmarkName
-        self.typeOfData = typeOfData
-
+        self.benchmarkInformation = benchmarkInformation
 
 
 # This class will hold a set of datasets to test, which includes a file of "FileDatapoint" these can be *anything*

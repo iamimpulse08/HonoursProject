@@ -27,6 +27,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
+import static S3112824.UtilityMethods.createDirectoryFromPath;
+
 public class Aggregator {
 
     @Argument(alias = "o", description = "The output directory to write the aggregated results to.")
@@ -355,7 +357,8 @@ public class Aggregator {
                 Path timestampedDirectory = baseOutputDirectory.resolve(Paths.get(collectionSubType));
 
                 // create all parent directories as they may not exist.
-                Files.createDirectories(timestampedDirectory);
+
+                createDirectoryFromPath(timestampedDirectory);
 
                 File fileToWrite = timestampedDirectory.resolve(runIteration + "-"
                         +  softwareName + "-"
