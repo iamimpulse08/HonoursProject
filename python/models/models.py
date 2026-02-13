@@ -112,12 +112,19 @@ class FileDatapoint:
     allDataFromFile: list[JoularJXResult]
     filtered: bool
     isTotal: bool
-    def __init__(self, allDataFromFile: list[JoularJXResult],
+    def __init__(self,
+                 allDataFromFile: list[JoularJXResult],
                  timestamp: str,
                  benchmarkInformation: BenchmarkInformation):
         self.allDataFromFile = allDataFromFile
         self.timestamp = timestamp
         self.benchmarkInformation = benchmarkInformation
+
+    def setFiltered(self, filtered: bool):
+        self.filtered = filtered
+
+    def setTotal(self, total: bool):
+        self.isTotal = total
 
 
 # This class will hold a set of datasets to test, which includes a file of "FileDatapoint" these can be *anything*
