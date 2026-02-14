@@ -176,9 +176,22 @@ class FileDatapoint:
                     continue
 
                 value = result.powerValue
-                methodValuesMap[method].append(value)
-            return methodValuesMap
 
+                if value == 0:
+                    continue
+
+                methodValuesMap[method].append(value)
+
+            tempMap: dict[str, list[float]] = defaultdict(list)
+            # remove any method that only holds one value, as they provide no value.
+            for key, value in methodValuesMap.items():
+                if len(value) > 1:
+                    tempMap.update({key: value})
+
+            self.methodValuesMap = tempMap
+            return tempMap
+
+        # if we've already calculated the map, return it.
         return self.methodValuesMap
 
 
