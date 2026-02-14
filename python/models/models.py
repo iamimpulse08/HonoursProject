@@ -1,4 +1,6 @@
+from collections import defaultdict
 from enum import Enum, StrEnum
+import re
 
 class AvailableBenchmarkTimestamps(StrEnum):
     overnight_GC_analysis = "2026-02-11-06-54-51"
@@ -141,13 +143,43 @@ class FileDatapoint:
     def excludeMethodsBy(self, filterString: str) -> 'FileDatapoint' :
         filteredData = list(filter(lambda x: filterString not in x.methodName, self.allDataFromFile))
 
-        newDatapoint = FileDatapoint(filteredData, self.timestamp, self.benchmarkInformation)
+        return self.__constructNewSelf(filteredData)
+
+    def filterOnlyMethodsBy(self, filterString: str) -> 'FileDatapoint':
+        filteredData = list(filter(lambda x: filterString in x.methodName, self.allDataFromFile))
+
+        return self.__constructNewSelf(filteredData)
+
+    def powerValues(self) -> list[float]:
+        return list(map(lambda x: x.powerValue, self.allDataFromFile))
+
+    def __constructNewSelf(self, newAllDataFromFile: list[JoularJXResult] ):
+        newDatapoint = FileDatapoint(newAllDataFromFile, self.timestamp, self.benchmarkInformation)
         newDatapoint.setFiltered(self.filtered)
         newDatapoint.setTotal(self.isTotal)
         return newDatapoint
 
-    def powerValues(self) -> list[float]:
-        return list(map(lambda x: x.powerValue, self.allDataFromFile))
+
+    # reduce the number of calculations performed on the object by calculating only when required.
+    methodValuesMap: dict[str, list[float]] = None
+    def mapOfMethodToPowerValues(self) -> dict[str, list[float]]:
+        if self.methodValuesMap is None:
+            methodValuesMap: dict[str, list[float]] = defaultdict(list)
+            result: JoularJXResult
+
+            for result in self.allDataFromFile:
+                method = result.methodName.split(".").pop()
+
+                # match only alphanumeric characters, so this effectively excludes any method with "_", "<>", etc
+                # this gives us a list of "getEntry", "hash", "putAll", "put", etc. (in the case of apache commons
+                if not re.match(r'^[a-zA-Z]+$', method):
+                    continue
+
+                value = result.powerValue
+                methodValuesMap[method].append(value)
+            return methodValuesMap
+
+        return self.methodValuesMap
 
 
 # This class will hold a set of datasets to test, which includes a file of "FileDatapoint" these can be *anything*

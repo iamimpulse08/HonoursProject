@@ -18,18 +18,6 @@ def parseJoularJXCSV(root: str, file: str) -> list[models.JoularJXResult]:
         # data, timestamp, benchmarkName, typeOfData
     return rows
 
-def mapMethodNamesToValues(fileDatapoint: models.FileDatapoint) -> dict[str, list[float]]:
-
-    methodValuesMap: dict[str, list[float]] = defaultdict(list)
-
-    result: JoularJXResult
-    for result in fileDatapoint.allDataFromFile:
-        method = result.methodName
-        value = result.powerValue
-        methodValuesMap[method].append(value)
-
-    return methodValuesMap
-
 def parseTimestamp(timestamp: str) -> list[models.FileDatapoint]:
 
     allDatapoints: list[models.FileDatapoint] = []
