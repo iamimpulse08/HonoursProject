@@ -73,5 +73,5 @@ public class JMHBenchmark {
     // 10k appears manageable but still takes a large amount of time
     @Param({"50000"})
     public static int datasetSize;
-    public static final int operationsPerInvocation = 200_000_000; // 100k // 20_000_000; // 2 billion hits java heap space maximum lmfao.
+    public static final int operationsPerInvocation = 100_000_000; // 100k // 20_000_000; // 2 billion hits java heap space maximum lmfao.
 }

@@ -81,7 +81,7 @@ public class BenchmarkCore {
     private static String collectionSubType = "ALL";
 
     @Argument(alias = "mi", description = "Number of iterations to perform per 'run'")
-    private static Integer measurementIterations = 25; // 100, 50, 25, 15, 10
+    private static Integer measurementIterations = 5; // 100, 50, 25, 15, 10
 
     @Argument(alias = "pw", description = "Disable warmup?")
     private static Boolean disableWarmup = false;
@@ -98,7 +98,7 @@ public class BenchmarkCore {
      *  The number of variations of the same benchmark are to be run in sequence, for example, a single benchmark will fork X times, which runs Y warmup iterations then Z benchmark iterations.
      */
     @Argument(alias = "f", description = "The number of JVM forks to spawn per benchmark run (?)")
-    private static Integer forks = 15; // 50, 75, 100, 125, 150
+    private static Integer forks = 50; // 50, 75, 100, 125, 150
     /**
      * Should give the JVM time to warmup (?), default to 0
      */
@@ -289,10 +289,13 @@ public class BenchmarkCore {
         // immediately writes aggregated results to the output directory.
     }
 
-    private static BenchmarkParameters setupBenchmarkParameters(Class<?> benchmarkClass, String[] jvmArgsArray, int i, String localTimestamp) {
+    private BenchmarkParameters setupBenchmarkParameters(Class<?> benchmarkClass, String[] jvmArgsArray, int i, String localTimestamp) {
         // set all relevant parameters before benchmark.
+        ClassDescriptor classDescriptor = classRegistry.getDescriptorFromClass(benchmarkClass);
+
         BenchmarkParameters benchmarkParameters = new BenchmarkParameters();
         benchmarkParameters.setBenchmarkName(benchmarkName);
+        benchmarkParameters.setBenchmarkDescription(classRegistry.getDescriptorFromClass(benchmarkClass).description());
         benchmarkParameters.setDatasetName("Self-generated data of persons");
         benchmarkParameters.setTimestamp(timestamp);
         benchmarkParameters.setBenchmarkClass(benchmarkClass);
@@ -300,7 +303,7 @@ public class BenchmarkCore {
         benchmarkParameters.setRunCount(i);
         benchmarkParameters.setJmhResultSubTimestamp(localTimestamp);
         benchmarkParameters.setOperationsPerInvocation(JMHBenchmark.operationsPerInvocation);
-        benchmarkParameters.setDatasetSize(JMHBenchmark.datasetSize > 0 ? JMHBenchmark.datasetSize : 50000);
+        benchmarkParameters.setDatasetSize(JMHBenchmark.datasetSize);
         benchmarkParameters.setForks(forks);
         benchmarkParameters.setWarmupIterations(warmupIterations);
         benchmarkParameters.setWarmupTime(warmupTime);

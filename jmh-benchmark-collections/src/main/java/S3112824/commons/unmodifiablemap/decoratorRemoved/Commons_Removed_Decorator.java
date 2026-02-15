@@ -2,6 +2,7 @@ package S3112824.commons.unmodifiablemap.decoratorRemoved;
 
 import S3112824.jsonGeneration.model.Person;
 import org.openjdk.jmh.annotations.Benchmark;
+import org.openjdk.jmh.annotations.CompilerControl;
 import org.openjdk.jmh.annotations.OperationsPerInvocation;
 import org.openjdk.jmh.infra.Blackhole;
 
@@ -80,6 +81,44 @@ public class Commons_Removed_Decorator extends UnmodifiableOrderedMapBenchmark {
     public void containsKeyRandomAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.containsKey(pregeneratedLookupIndexes[i]));
+        }
+    }
+
+    // next key last key first key previous key
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    //@CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    public void lastKeySequentialAccess(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.lastKey());
+        }
+    }
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    //@CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    public void firstKeySequentialAccess(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.firstKey());
+        }
+    }
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    //@CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    public void nextKeySequentialAccess(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.nextKey(i % datasetSize));
+        }
+    }
+
+    @Benchmark
+    @OperationsPerInvocation(operationsPerInvocation)
+    //@CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    public void previousKeySequentialAccess(Blackhole blackhole) {
+        for (int i = 0; i < operationsPerInvocation; i++) {
+            blackhole.consume(unmodifiableMap.previousKey(i % datasetSize));
         }
     }
 }

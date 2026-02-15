@@ -1,8 +1,10 @@
 package S3112824.BenchmarkType.classregistry;
 
 import S3112824.BenchmarkType.BenchmarkType;
+import S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated;
 import S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated_next_simpleOps_Integer_Reassign;
 import S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated_next_simpleOps_No_Integer_Reassign;
+import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator;
 import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator_next_simpleOps_Integer_Reassign;
 import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator_next_simpleOps_No_Integer_Reassign;
 
@@ -10,67 +12,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import static S3112824.BenchmarkType.BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_DECORATOR;
+import static S3112824.BenchmarkType.BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR;
 import static S3112824.BenchmarkType.BenchmarkType.CollectionType.MAPS;
 
 public class ClassRegistry {
     private static final Map<Class<?>, ClassDescriptor> REGISTRY_OF_CLASSES = Map.of(
-
-            // COMMONS
-            // TODO : Implement Commons Benchmarks
-/*            CommonsMaps.class, new ClassDescriptor(
-                    BenchmarkType.Software.COMMONS,
-                    BenchmarkType.CollectionType.MAPS,
-                    BenchmarkType.CollectionSubType.NONE,
-                    CommonsMaps.class
-            ),
-            CommonsSets.class, new ClassDescriptor(
-                    BenchmarkType.Software.COMMONS,
-                    BenchmarkType.CollectionType.SETS,
-                    BenchmarkType.CollectionSubType.NONE,
-                    CommonsSets.class
-            ),*/
-            // GUAVA
-/*            ImmutableMapCopyOf.class, new ClassDescriptor(
-                    BenchmarkType.Software.GUAVA,
-                    BenchmarkType.CollectionType.MAPS,
-                    BenchmarkType.CollectionSubType.IMMUTABLE_MAP_COPY_OF,
-                    ImmutableMapCopyOf.class // TODO Replace with a more specific class.
-            ),*/
-            // THE BELOW OPERATIONS ARE VERY SIMPLISTIC.
-/*            Commons_mapRandomAccess.class, new ClassDescriptor(
-                    BenchmarkType.Software.COMMONS,
-                    BenchmarkType.CollectionType.MAPS,
-                    BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_RANDOM_ACCESS,
-                    Commons_mapRandomAccess.class
-            ),
-            Commons_removedDecorator_KeyRandomAccess.class, new ClassDescriptor(
-                    BenchmarkType.Software.COMMONS,
-                    BenchmarkType.CollectionType.MAPS,
-                    BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_RANDOM_ACCESS_AND_REMOVED_DECORATOR,
-                    Commons_removedDecorator_KeyRandomAccess.class
-            )*/
-            // TODO : Below are the default decorator benchmarks.
-/*            Commons_Decorated.class, new ClassDescriptor(
-                    BenchmarkType.Software.COMMONS,
-                    MAPS,
-                    BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_DECORATOR,
-                    Commons_Decorated.class
-            ),
-            Commons_Removed_Decorator.class, new ClassDescriptor(
-                    BenchmarkType.Software.COMMONS,
-                    MAPS,
-                    BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR,
-                    Commons_Removed_Decorator.class
-            ),*/
-/*            Commons_Removed_Decorator_Additional_Operations.class, new ClassDescriptor(
-                    BenchmarkType.Software.COMMONS,
-                    MAPS,
-                    BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR_DOUBLYLINKED_IMPLEMENTATION,
-                    Commons_Removed_Decorator_Additional_Operations.class
-            )*/
-
             // TODO : Exclusive operations only: nextKey, previousKey, firstKey, lastKey
-            Commons_Decorated_next_simpleOps_No_Integer_Reassign.class, new ClassDescriptor(
+/*            Commons_Decorated_next_simpleOps_No_Integer_Reassign.class, new ClassDescriptor(
                     BenchmarkType.Software.COMMONS,
                     MAPS,
                     BenchmarkType.CollectionSubType.DECORATED_FIRSTPREVLASTNEXT_NO_INTEGER,
@@ -107,6 +56,21 @@ public class ClassRegistry {
                     BenchmarkType.CollectionSubType.UNDECORATED_FIRSTPREVLASTNEXT,
                     "This is the alternative variant, where integer is reassigned",
                     Commons_Removed_Decorator_next_simpleOps_Integer_Reassign.class
+            ),*/
+            // TODO : Below is a reimplementation of the original classes as I felt it was getting far too cluttered.
+            Commons_Decorated.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "The original implementation filled with all methods to analyse",
+                    Commons_Decorated.class
+            ),
+            Commons_Removed_Decorator.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR,
+                    "The original implementation filled with all required methods to analyse",
+                    Commons_Removed_Decorator.class
             )
 
     );
