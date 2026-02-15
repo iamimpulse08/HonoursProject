@@ -8,7 +8,8 @@ import org.openjdk.jmh.infra.Blackhole;
 
 import java.util.Map;
 
-public class Commons_Removed_Decorator extends UnmodifiableOrderedMapBenchmark {
+// extends unmodifiableorderedmapbenchmark
+public class Commons_Removed_Decorator extends UnmodifiableOrderedMapBenchmarkDoublyLinked {
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
