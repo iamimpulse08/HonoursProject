@@ -33,6 +33,7 @@ import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.regex.Pattern;
 
 /**
  * This class should definitely be used by an outsider to run benchmarks X number of times and aggregate the results inbetween.
@@ -230,7 +231,9 @@ public class BenchmarkCore {
             // TODO add "-Djpowermonitor.csv.results.directory=" + powerOutputDir,"
             Options runnerOptions = new OptionsBuilder()
                     .jvmArgs(jvmArgsArray)
-                    .include(benchmarkClass.getSimpleName())
+                    // .include is a Regex expression and so matches any class annotated with @Benchmark
+                    // the following pattern escapes any class which does not meet the naming convention of "S3112824.commons.decoratorDefault.Commons_Decorated.<METHOD_NAME>
+                    .include("^" + Pattern.quote(benchmarkClass.getName()) + "\\..*")
                     // NUMBER OF FORKS, MINIMUM SHOULD BE 1, DOUBLES THE RUN-TIME, NOT SURE WHAT ELSE IT DOES YET.
                     .forks(forks)
                     // HOW MANY TIMES TO WARM UP BEFORE MEASURING. (Always 0 for me)

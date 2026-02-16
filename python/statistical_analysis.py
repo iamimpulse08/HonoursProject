@@ -16,6 +16,7 @@ def group_timestamp_by_class(timestamp: str) -> dict[str, list[FileDatapoint]]:
         groupedDatasetOne[fileDatapoint.benchmarkInformation.benchmarkClass].append(fileDatapoint)
     return groupedDatasetOne
 
+
 def create_records(timestamp: str, excludeBy: str, includeBy: str) -> list[dict]:
     records: list[dict] = []
 
@@ -36,7 +37,8 @@ def create_records(timestamp: str, excludeBy: str, includeBy: str) -> list[dict]
 
             filteredDatapoints: FileDatapoint = fileDatapoint
             # if exclude by is empty, skip this step as it will cause all datapoints to be excluded (I believe - I like safety!)
-            if not (excludeBy is None) or not (excludeBy == ""):
+            if excludeBy:
+                print(f"Excluding methods containing: {excludeBy}")
                 filteredDatapoints: FileDatapoint = fileDatapoint.excludeMethodsBy(excludeBy)
 
             # due to JIT optimisations, some methods end up with VASTLY different power values,

@@ -71,7 +71,7 @@ public class JMHBenchmark {
     // 1 mil produces heap space OOM bucket overflow immediately obvious.
     // 100k appears to draw 70% overall utilisation, but closer to 100% on the first 4 cores <- this test is extremely long EST: 5:45, but has been well over.
     // 10k appears manageable but still takes a large amount of time
-    @Param({"50000"})
+    @Param({"10000", "50000", "100000"})
     public static int datasetSize;
     public static final int operationsPerInvocation = 100_000_000; // 100k // 20_000_000; // 2 billion hits java heap space maximum lmfao.
 }
