@@ -141,11 +141,13 @@ class FileDatapoint:
         self.isTotal = total
 
     def excludeMethodsBy(self, filterString: str) -> 'FileDatapoint' :
+        # filter the data by excluding any methods that contain filterString
         filteredData = list(filter(lambda x: filterString not in x.methodName, self.allDataFromFile))
 
         return self.__constructNewSelf(filteredData)
 
-    def filterOnlyMethodsBy(self, filterString: str) -> 'FileDatapoint':
+    def includeMethodsBy(self, filterString: str) -> 'FileDatapoint':
+        # filter the data by only including methods that contain filterString
         filteredData = list(filter(lambda x: filterString in x.methodName, self.allDataFromFile))
 
         return self.__constructNewSelf(filteredData)
@@ -158,7 +160,6 @@ class FileDatapoint:
         newDatapoint.setFiltered(self.filtered)
         newDatapoint.setTotal(self.isTotal)
         return newDatapoint
-
 
     # reduce the number of calculations performed on the object by calculating only when required.
     methodValuesMap: dict[str, list[float]] = None
@@ -194,6 +195,53 @@ class FileDatapoint:
         # if we've already calculated the map, return it.
         return self.methodValuesMap
 
+# class MethodStatistics:
+#     method: str
+#     className: str
+#     FileDatapoint: FileDatapoint # associated original datapoints.
+#
+#     # the original datapoints.
+#     powerValues: list[float]
+#
+#     # the stats associated with the method.
+#     mean: float
+#     median: float
+#     mode: float
+#     variance: float
+#     std_deviation: float
+#     iqr: float
+#     q1: float
+#     q3: float
+#
+#     def __init__(self,
+#                  method: str,
+#                  FileDatapoint: FileDatapoint,
+#                  powerValues: list[float],
+#                  mean: float,
+#                  median: float,
+#                  mode: float,
+#                  variance: float,
+#                  std_deviation: float,
+#                  iqr: float,
+#                  q1: float,
+#                  q3: float):
+#         self.method = method
+#         self.FileDatapoint = FileDatapoint
+#         self.powerValues = powerValues
+#         self.mean = mean
+#         self.median = median
+#         self.mode = mode
+#         self.variance = variance
+#         self.std_deviation = std_deviation
+#         self.iqr = iqr
+#         self.q1 = q1
+#         self.q3 = q3
+#
+#     def __eq__(self, other):
+#         return (self.method
+#                 == other.method and
+#                 self.FileDatapoint.benchmarkInformation.benchmarkClass
+#                 == other.FileDatapoint.benchmarkInformation.benchmarkClass)
 
 # This class will hold a set of datasets to test, which includes a file of "FileDatapoint" these can be *anything*
 # Essentially, you filter the data by type by accessing FileDatapoints typeOfData str.
