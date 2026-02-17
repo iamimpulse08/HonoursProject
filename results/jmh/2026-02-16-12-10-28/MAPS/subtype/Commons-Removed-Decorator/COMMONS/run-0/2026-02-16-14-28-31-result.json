@@ -1,0 +1,12 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99.9%)","Unit","Param: datasetSize"
+"S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.containsKeyRandomAccess","ss",14,250,0.000014,0.000001,"ms/op",50000
+"S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.containsKeySequentialAccess","ss",14,250,0.000013,0.000000,"ms/op",50000
+"S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.entrySet","ss",14,250,0.000002,0.000000,"ms/op",50000
+"S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.firstKeySequentialAccess","ss",14,250,0.000000,0.000000,"ms/op",50000
+"S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.getRandomAccess","ss",14,250,0.000014,0.000001,"ms/op",50000
+"S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.getSequentialAccess","ss",14,250,0.000013,0.000000,"ms/op",50000
+"S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.keySet","ss",14,250,0.000002,0.000000,"ms/op",50000
+"S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.lastKeySequentialAccess","ss",14,250,0.000000,0.000000,"ms/op",50000
+"S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.nextKeySequentialAccess","ss",14,250,0.000014,0.000000,"ms/op",50000
+"S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.previousKeySequentialAccess","ss",14,250,0.000014,0.000000,"ms/op",50000
+"S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.values","ss",14,250,0.000000,0.000000,"ms/op",50000

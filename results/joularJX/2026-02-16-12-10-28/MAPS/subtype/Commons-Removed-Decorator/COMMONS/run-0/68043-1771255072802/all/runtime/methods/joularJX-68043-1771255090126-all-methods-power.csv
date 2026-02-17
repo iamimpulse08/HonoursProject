@@ -1,0 +1,17 @@
+jdk.internal.misc.Unsafe.compareAndSetReference,0.0000
+jdk.internal.misc.Unsafe.park,0.0000
+jdk.internal.misc.Unsafe.park,0.0000
+jdk.internal.misc.Unsafe.park,0.0000
+jdk.internal.misc.Unsafe.park,0.0000
+jdk.internal.misc.Unsafe.park,0.0000
+java.lang.invoke.LambdaForm$MH/0x000076c640017c00.invokeExact_MT,0.0000
+sun.nio.ch.SocketDispatcher.write0,0.0000
+jdk.internal.misc.Unsafe.park,0.0000
+jdk.internal.misc.Unsafe.park,0.0000
+jdk.internal.misc.Unsafe.park,0.0000
+jdk.internal.misc.Unsafe.park,0.0000
+jdk.internal.misc.Unsafe.park,0.0000
+S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator.getRandomAccess,0.0000
+org.openjdk.jmh.runner.BenchmarkHandler$BenchmarkTask.call,0.0000
+jdk.internal.misc.Unsafe.park,0.0000
+java.lang.ref.Reference.waitForReferencePendingList,0.0000

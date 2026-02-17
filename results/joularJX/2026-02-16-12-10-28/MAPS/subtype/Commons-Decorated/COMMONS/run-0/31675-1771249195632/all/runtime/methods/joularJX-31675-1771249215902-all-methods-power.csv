@@ -1,0 +1,14 @@
+org.apache.commons.collections4.map.AbstractHashedMap.get,0.0000
+S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated.getRandomAccess,0.0000
+org.apache.commons.collections4.map.AbstractHashedMap.get,0.0000
+S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated.getRandomAccess,0.0000
+jdk.internal.misc.Unsafe.park,0.0000
+jdk.internal.reflect.ByteVectorImpl.<init>,0.0000
+java.lang.System.arraycopy,0.0000
+S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated.getRandomAccess,0.0000
+org.apache.commons.collections4.map.AbstractHashedMap.get,0.0000
+S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated.getRandomAccess,0.0000
+jdk.internal.misc.Unsafe.park,0.0000
+org.apache.commons.collections4.map.AbstractHashedMap.get,0.0000
+S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated.getRandomAccess,0.0000
+java.lang.ref.Reference.waitForReferencePendingList,0.0000
