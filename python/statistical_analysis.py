@@ -17,10 +17,10 @@ def group_timestamp_by_class(timestamp: str) -> dict[str, list[FileDatapoint]]:
     return groupedDatasetOne
 
 
-def create_records(timestamp: str, excludeBy: str, includeBy: str) -> list[dict]:
-    records: list[dict] = []
-
+def create_filtered_datapoints(timestamp: str) -> list[FileDatapoint]:
     grouped_dataset: dict[str, list[FileDatapoint]] = group_timestamp_by_class(timestamp)
+
+    filtered_dataset: list[FileDatapoint] = []
 
     for (className, datapoints) in grouped_dataset.items():
         print(f"{className}, : {len(datapoints)}")  # 4 datapoints for each class that was benchmarked.
@@ -33,42 +33,46 @@ def create_records(timestamp: str, excludeBy: str, includeBy: str) -> list[dict]
             if not fileDatapoint.isTotal:
                 continue
 
-            # print(fileDatapoint.benchmarkInformation.benchmarkName) results in 4 datapoints, which includes only relevant data from the totals.
+            filtered_dataset.append(fileDatapoint)
+    return filtered_dataset
 
-            filteredDatapoints: FileDatapoint = fileDatapoint
-            # if exclude by is empty, skip this step as it will cause all datapoints to be excluded (I believe - I like safety!)
-            if excludeBy:
-                print(f"Excluding methods containing: {excludeBy}")
-                filteredDatapoints: FileDatapoint = fileDatapoint.excludeMethodsBy(excludeBy)
+def filter_datapoints_by_method(filteredDatapoints: list[FileDatapoint], filterString: list[str]):
 
-            # due to JIT optimisations, some methods end up with VASTLY different power values,
-            # this is because the methods are IN-LINED by JIT,
-            # resulting in most of the work being performed in another method.
+    datapoints: list[FileDatapoint] = []
+    for datapoint in filteredDatapoints:
+        datapoints.append(datapoint.include_methods_by_list(filterString))
+    return datapoints
 
-            filteredDatapoints: FileDatapoint = filteredDatapoints.includeMethodsBy(includeBy)
-            methodValuesMap: dict[str, list[float]] = filteredDatapoints.mapOfMethodToPowerValues()
+def exclude_datapoints_by_method(filteredDatapoints: list[FileDatapoint], filterString: list[str]):
+    datapoints: list[FileDatapoint] = []
+    for datapoint in filteredDatapoints:
+        datapoints.append(datapoint.exclude_methods_by_list(filterString))
+    return datapoints
 
-            # methodStatistics: dict[str, list[models.MethodStatistics]] = defaultdict()
+# takes a list of datapoints grouped by class, and returns a list of dictionaries representing the records to be inserted into the database.
+def create_records(filteredDatapoints: list[FileDatapoint]):
+    records: list[dict] = []
 
-            for (method, values) in methodValuesMap.items():
-                mean, median, mode = calc_central_tendency(methodValuesMap, method)
-                variance = calc_variance(methodValuesMap, method)  # std dev squared
-                std_deviation = calc_standard_deviation(methodValuesMap, method)  # variance rooted
-                iqr, q1, q3 = calc_quartiles(methodValuesMap, method)
-                print(f"Count of items in {method}: {len(values)}")
+    for datapoints in filteredDatapoints:
 
+        methodValuesMap: dict[str, list[float]] = datapoints.mapOfMethodToPowerValues()
+        benchmarkInfo: models.BenchmarkInformation = datapoints.benchmarkInformation
+
+        for (method, values) in methodValuesMap.items():
+            for (_, value) in enumerate(values):
                 records.append({
-                    "class": className,
+                    # benchmark information
+                    "class": benchmarkInfo.benchmarkClass,
+                    "datasetSize": benchmarkInfo.datasetSize,
+                    "forks": benchmarkInfo.forks,
+                    "threads": benchmarkInfo.threadCount,
+                    "operationsPerInvocation": benchmarkInfo.operationsPerInvocation,
+                    "warmupPerformed": benchmarkInfo.warmupPerformed,
+                    "warmupTime": benchmarkInfo.warmupTime,
+                    "warmupIterations": benchmarkInfo.warmupIterations,
+                    # joularjx information
                     "method": method,
-                    "mean": mean,
-                    "median": median,
-                    "mode": mode,
-                    "variance": variance,
-                    "std_deviation": std_deviation,
-                    "iqr": iqr,
-                    "q1": q1,
-                    "q3": q3,
-                    "values": values,
+                    "value": value,
                 })
     return records
 # %%

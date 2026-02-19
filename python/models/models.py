@@ -152,6 +152,19 @@ class FileDatapoint:
 
         return self.__constructNewSelf(filteredData)
 
+    def include_methods_by_list(self, filterStrings: list[str]) -> 'FileDatapoint':
+        filtered_dataset = []
+        for filterString in filterStrings:
+            filtered_dataset.extend(self.includeMethodsBy(filterString).allDataFromFile)
+        return self.__constructNewSelf(filtered_dataset)
+
+    def exclude_methods_by_list(self, filterStrings: list[str]) -> 'FileDatapoint':
+        filtered_dataset = []
+        for filterString in filterStrings:
+            filtered_dataset.extend(self.excludeMethodsBy(filterString).allDataFromFile)
+        return self.__constructNewSelf(filtered_dataset)
+
+
     def powerValues(self) -> list[float]:
         return list(map(lambda x: x.powerValue, self.allDataFromFile))
 
@@ -160,6 +173,9 @@ class FileDatapoint:
         newDatapoint.setFiltered(self.filtered)
         newDatapoint.setTotal(self.isTotal)
         return newDatapoint
+
+    def appendWith(self , other: 'FileDatapoint'):
+        self.allDataFromFile.extend(other.allDataFromFile)
 
     # reduce the number of calculations performed on the object by calculating only when required.
     methodValuesMap: dict[str, list[float]] = None
