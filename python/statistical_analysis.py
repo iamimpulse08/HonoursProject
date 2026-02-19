@@ -55,6 +55,7 @@ def create_records(timestamp: str, excludeBy: str, includeBy: str) -> list[dict]
                 variance = calc_variance(methodValuesMap, method)  # std dev squared
                 std_deviation = calc_standard_deviation(methodValuesMap, method)  # variance rooted
                 iqr, q1, q3 = calc_quartiles(methodValuesMap, method)
+                print(f"Count of items in {method}: {len(values)}")
 
                 records.append({
                     "class": className,
