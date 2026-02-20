@@ -6,7 +6,7 @@ import org.openjdk.jmh.annotations.OperationsPerInvocation;
 import org.openjdk.jmh.infra.Blackhole;
 
 // extends unmodifiableorderedmapbenchmark
-public class Commons_Removed_Decorator_Jit_Disabled extends UnmodifiableOrderedMapBenchmarkDoublyLinked {
+public class Commons_Removed_Decorator_Disable_Inline extends UnmodifiableOrderedMapBenchmarkDoublyLinked {
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)

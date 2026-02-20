@@ -10,7 +10,7 @@ public class Commons_Removed_Decorator_Force_Inline extends UnmodifiableOrderedM
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    @CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    @CompilerControl(CompilerControl.Mode.INLINE)
     public void getRandomAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.get(pregeneratedLookupIndexes[i]));
@@ -19,7 +19,7 @@ public class Commons_Removed_Decorator_Force_Inline extends UnmodifiableOrderedM
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    @CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    @CompilerControl(CompilerControl.Mode.INLINE)
     public void getSequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.get(i % datasetSize));
@@ -28,7 +28,7 @@ public class Commons_Removed_Decorator_Force_Inline extends UnmodifiableOrderedM
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    @CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    @CompilerControl(CompilerControl.Mode.INLINE)
     public void entrySet(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.entrySet());
@@ -37,7 +37,7 @@ public class Commons_Removed_Decorator_Force_Inline extends UnmodifiableOrderedM
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    @CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    @CompilerControl(CompilerControl.Mode.INLINE)
     public void keySet(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.keySet());
@@ -46,7 +46,7 @@ public class Commons_Removed_Decorator_Force_Inline extends UnmodifiableOrderedM
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    @CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    @CompilerControl(CompilerControl.Mode.INLINE)
     public void values(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.values());
@@ -73,7 +73,7 @@ public class Commons_Removed_Decorator_Force_Inline extends UnmodifiableOrderedM
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    @CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    @CompilerControl(CompilerControl.Mode.INLINE)
     public void containsKeySequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.containsKey(i % datasetSize));
@@ -82,7 +82,7 @@ public class Commons_Removed_Decorator_Force_Inline extends UnmodifiableOrderedM
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    @CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    @CompilerControl(CompilerControl.Mode.INLINE)
     public void containsKeyRandomAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
             blackhole.consume(unmodifiableMap.containsKey(pregeneratedLookupIndexes[i]));
@@ -93,7 +93,7 @@ public class Commons_Removed_Decorator_Force_Inline extends UnmodifiableOrderedM
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    @CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    @CompilerControl(CompilerControl.Mode.INLINE)
     //@CompilerControl(CompilerControl.Mode.DONT_INLINE)
     public void lastKeySequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
@@ -103,7 +103,7 @@ public class Commons_Removed_Decorator_Force_Inline extends UnmodifiableOrderedM
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    @CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    @CompilerControl(CompilerControl.Mode.INLINE)
     //@CompilerControl(CompilerControl.Mode.DONT_INLINE)
     public void firstKeySequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
@@ -113,7 +113,7 @@ public class Commons_Removed_Decorator_Force_Inline extends UnmodifiableOrderedM
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    @CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    @CompilerControl(CompilerControl.Mode.INLINE)
     //@CompilerControl(CompilerControl.Mode.DONT_INLINE)
     public void nextKeySequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {
@@ -123,7 +123,7 @@ public class Commons_Removed_Decorator_Force_Inline extends UnmodifiableOrderedM
 
     @Benchmark
     @OperationsPerInvocation(operationsPerInvocation)
-    @CompilerControl(CompilerControl.Mode.DONT_INLINE)
+    @CompilerControl(CompilerControl.Mode.INLINE)
     //@CompilerControl(CompilerControl.Mode.DONT_INLINE)
     public void previousKeySequentialAccess(Blackhole blackhole) {
         for (int i = 0; i < operationsPerInvocation; i++) {

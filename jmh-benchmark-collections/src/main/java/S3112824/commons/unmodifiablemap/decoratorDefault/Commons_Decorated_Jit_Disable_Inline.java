@@ -5,7 +5,7 @@ import org.openjdk.jmh.annotations.CompilerControl;
 import org.openjdk.jmh.annotations.OperationsPerInvocation;
 import org.openjdk.jmh.infra.Blackhole;
 
-public class Commons_Decorated_Jit_Disabled extends DecoratedUnmodifiableOrderedMapBenchmark {
+public class Commons_Decorated_Jit_Disable_Inline extends DecoratedUnmodifiableOrderedMapBenchmark {
     /*
     Independent number of operations to map size required (?)
     Load JSON data separately (?)

@@ -1,12 +1,8 @@
 package S3112824.BenchmarkType.classregistry;
 
 import S3112824.BenchmarkType.BenchmarkType;
-import S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated;
-import S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated_next_simpleOps_Integer_Reassign;
-import S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated_next_simpleOps_No_Integer_Reassign;
-import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator;
-import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator_next_simpleOps_Integer_Reassign;
-import S3112824.commons.unmodifiablemap.decoratorRemoved.Commons_Removed_Decorator_next_simpleOps_No_Integer_Reassign;
+import S3112824.commons.unmodifiablemap.decoratorDefault.*;
+import S3112824.commons.unmodifiablemap.decoratorRemoved.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,7 +54,7 @@ public class ClassRegistry {
                     Commons_Removed_Decorator_next_simpleOps_Integer_Reassign.class
             ),*/
             // TODO : Below is a reimplementation of the original classes as I felt it was getting far too cluttered.
-            Commons_Decorated.class, new ClassDescriptor(
+/*            Commons_Decorated.class, new ClassDescriptor(
                     BenchmarkType.Software.COMMONS,
                     MAPS,
                     UNMODIFIABLE_ORDERED_MAP_DECORATOR,
@@ -71,8 +67,91 @@ public class ClassRegistry {
                     UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR,
                     "The original implementation filled with all required methods to analyse",
                     Commons_Removed_Decorator.class
+            ),*/
+            // TODO : Below is the implementation of the original classes, with JIT enabled / disabled on each to test the impact of certain JIT features on energy consumption.
+            Commons_Removed_Decorator_Disable_Inline.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR,
+                    "This is the original implementation with DONT INLINE as the Compiler control flag.",
+                    Commons_Removed_Decorator_Disable_Inline.class
+            ),
+            Commons_Decorated_Jit_Disable_Inline.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This is the original implementation with DONT INLINE as the Compiler control flag",
+                    Commons_Decorated_Jit_Disable_Inline.class
+            ),
+            Commons_Decorated_Jit_Force_Inline.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This is the original implementation with INLINE as the Compiler control flag.",
+                    Commons_Decorated_Jit_Force_Inline.class
+            ),
+            Commons_Removed_Decorator_Force_Inline.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This is the original implementation with INLINE as the Compiler control flag.",
+                    Commons_Removed_Decorator_Force_Inline.class
+            ),
+            // TODO : Below is the implementation of the original classes, with JIT enabled / disabled on each to test the impact of certain JIT features on energy consumption.
+            // TODO : Additionally, this class features a primitive array for pre-generated lookup indexes.
+            Commons_Removed_Decorator_Force_Inline_Primitive.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This implementation uses primative ints within the pre-generated lookup indexes to check whether Integer.valueOf is a product of JIT, or the benchmark experiment," +
+                            "and attempts to isolate the reason why .values() no longer exists within the removed decorator results, but power consumption is increased within valueOf()",
+                    Commons_Removed_Decorator_Force_Inline_Primitive.class
+            ),
+            Commons_Removed_Decorator_Disable_Inline_Primitive.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This implementation uses primative ints within the pre-generated lookup indexes to check whether Integer.valueOf is a product of JIT, or the benchmark experiment," +
+                            "and attempts to isolate the reason why .values() no longer exists within the removed decorator results, but power consumption is increased within valueOf()",
+                    Commons_Removed_Decorator_Disable_Inline_Primitive.class
+            ),
+            Commons_Decorated_Jit_Disable_Inline_Primitive.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This implementation uses primative ints within the pre-generated lookup indexes to check whether Integer.valueOf is a product of JIT, or the benchmark experiment," +
+                            "and attempts to isolate the reason why .values() no longer exists within the removed decorator results, but power consumption is increased within valueOf()",
+                    Commons_Decorated_Jit_Disable_Inline_Primitive.class
+            ),
+            Commons_Decorated_Jit_Force_Inline_Primitive.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This implementation uses primative ints within the pre-generated lookup indexes to check whether Integer.valueOf is a product of JIT, or the benchmark experiment," +
+                            "and attempts to isolate the reason why .values() no longer exists within the removed decorator results, but power consumption is increased within valueOf()",
+                    Commons_Decorated_Jit_Force_Inline_Primitive.class
+            ),
+            // TODO : Below is the implementation of the original classes, with JIT enabled / disabled on each to test the impact of certain JIT features on energy consumption.
+            // TODO : Additionally, this class features a primitive array for pre-generated lookup indexes.
+            // TODO : Additionally, this class features modulus removed from within the method calculation.
+            Commons_Decorated_Primitive_ModulusRemoved.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This implementation uses primative ints within the pre-generated lookup indexes to check whether Integer.valueOf is a product of JIT, or the benchmark experiment," +
+                            "and attempts to isolate the reason why .values() no longer exists within the removed decorator results, but power consumption is increased within valueOf()" +
+                            "Additionally, this implementation removes modulus from within the method calculation in an attempt to prove whether energy consumption is difference, not being a result of this operation",
+                    Commons_Decorated_Primitive_ModulusRemoved.class
+            ),
+            Commons_Removed_Decorator_Primitive_ModulusRemoved.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This implementation uses primative ints within the pre-generated lookup indexes to check whether Integer.valueOf is a product of JIT, or the benchmark experiment," +
+                            "and attempts to isolate the reason why .values() no longer exists within the removed decorator results, but power consumption is increased within valueOf()" +
+                            "Additionally, this implementation removes modulus from within the method calculation in an attempt to prove whether energy consumption is difference, not being a result of this operation",
+                    Commons_Removed_Decorator_Primitive_ModulusRemoved.class
             )
-
     );
 
     private final List<Class<?>> listOfClassesToTest;
