@@ -469,12 +469,28 @@ public class BenchmarkCore {
         }
 
         if (jitOptions) {
-            String printCompilation = "-XX:+PrintCompilation";
+            //String printCompilation = "-XX:+PrintCompilation";
             String unlockDiagnosticVMOptions = "-XX:+UnlockDiagnosticVMOptions";
-            String printInlining = "-XX:+PrintInlining";
+            //String printInlining = "-XX:+PrintInlining";
             argsList.add(unlockDiagnosticVMOptions);
-            argsList.add(printCompilation);
-            argsList.add(printInlining);
+            //argsList.add(printCompilation);
+            //argsList.add(printInlining);
+
+/*            argsList.add("-XX:+LogCompilation");
+            argsList.add("-XX:LogFile=jitLogs/%p-compilation.log");
+            argsList.add("-XX:+PrintAssembly");*/
+
+            argsList.add("-XX:+UnlockExperimentalVMOptions");
+            argsList.add("-XX:ReservedCodeCacheSize=100M");
+            argsList.add("-XX:MaxInlineSize=10000");
+            argsList.add("-XX:FreqInlineSize=10000");
+            argsList.add("-XX:-TieredCompilation");
+            argsList.add("-XX:MaxInlineLevel=30");
+            argsList.add("-XX:InlineSmallCode=10000");
+
+
+
+
             System.out.println("BENCHMARK-CORE: JIT options enabled.");
         }
 
