@@ -193,7 +193,7 @@ class FileDatapoint:
         return list(map(lambda x: x.powerValue, self.allDataFromFile))
 
     def __constructNewSelf(self, newAllDataFromFile: list[JoularJXResult] ):
-        newDatapoint = FileDatapoint(newAllDataFromFile, self.timestamp, self.benchmarkInformation)
+        newDatapoint = FileDatapoint(newAllDataFromFile, self.timestamp, self.benchmarkInformation, self.jmh_results)
         newDatapoint.setFiltered(self.filtered)
         newDatapoint.setTotal(self.isTotal)
         return newDatapoint
