@@ -8,13 +8,13 @@ from models.statsHelper import *
 
 
 def group_timestamp_by_class(timestamp: str) -> dict[str, list[FileDatapoint]]:
-    datasetOne: list[models.FileDatapoint] = parseTimestamp(timestamp)
+    dataset: list[models.FileDatapoint] = parseTimestamp(timestamp)
 
     # group up the datapoints by benchmark class
-    groupedDatasetOne: dict[str, list[models.FileDatapoint]] = defaultdict(list)
-    for (fileDatapoint) in datasetOne:
-        groupedDatasetOne[fileDatapoint.benchmarkInformation.benchmarkClass].append(fileDatapoint)
-    return groupedDatasetOne
+    grouped_dataset: dict[str, list[models.FileDatapoint]] = defaultdict(list)
+    for (fileDatapoint) in dataset:
+        grouped_dataset[fileDatapoint.benchmarkInformation.benchmarkClass].append(fileDatapoint)
+    return grouped_dataset
 
 
 def create_filtered_datapoints(timestamp: str) -> list[FileDatapoint]:

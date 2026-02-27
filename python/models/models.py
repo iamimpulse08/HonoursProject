@@ -5,6 +5,26 @@ import re
 class AvailableBenchmarkTimestamps(StrEnum):
     overnight_GC_analysis = "2026-02-11-06-54-51"
 
+class JmhResult:
+    className: str
+    methodStartTime: int
+    methodEndTime: int
+    method: str
+
+    operationScore: float
+    methodDurationMillis: int
+
+    measurementUnit: str
+
+    def __init__(self, className: str, methodStartTime: int, methodEndTime: int, method: str, operationScore: float, methodDurationMillis: int, measurementUnit: str):
+        self.className = className
+        self.methodStartTime = methodStartTime
+        self.methodEndTime = methodEndTime
+        self.method = method
+        self.operationScore = operationScore
+        self.methodDurationMillis = methodDurationMillis
+        self.measurementUnit = measurementUnit
+
 class BenchmarkInformation:
     # information gathered through parameters file, and the JMH results.
 
@@ -112,15 +132,19 @@ class FileDatapoint:
     timestamp: str # holds when this dataset was recorded.
 
     allDataFromFile: list[JoularJXResult]
+    jmh_results: list[JmhResult]
     filtered: bool
     isTotal: bool
     def __init__(self,
                  allDataFromFile: list[JoularJXResult],
                  timestamp: str,
-                 benchmarkInformation: BenchmarkInformation):
+                 benchmarkInformation: BenchmarkInformation,
+                 jmh_results: list[JmhResult]
+                 ):
         self.allDataFromFile = allDataFromFile
         self.timestamp = timestamp
         self.benchmarkInformation = benchmarkInformation
+        self.jmh_results = jmh_results
 
     def __int__(self,
                 allDataFromFile: list[JoularJXResult],
@@ -210,62 +234,3 @@ class FileDatapoint:
 
         # if we've already calculated the map, return it.
         return self.methodValuesMap
-
-# class MethodStatistics:
-#     method: str
-#     className: str
-#     FileDatapoint: FileDatapoint # associated original datapoints.
-#
-#     # the original datapoints.
-#     powerValues: list[float]
-#
-#     # the stats associated with the method.
-#     mean: float
-#     median: float
-#     mode: float
-#     variance: float
-#     std_deviation: float
-#     iqr: float
-#     q1: float
-#     q3: float
-#
-#     def __init__(self,
-#                  method: str,
-#                  FileDatapoint: FileDatapoint,
-#                  powerValues: list[float],
-#                  mean: float,
-#                  median: float,
-#                  mode: float,
-#                  variance: float,
-#                  std_deviation: float,
-#                  iqr: float,
-#                  q1: float,
-#                  q3: float):
-#         self.method = method
-#         self.FileDatapoint = FileDatapoint
-#         self.powerValues = powerValues
-#         self.mean = mean
-#         self.median = median
-#         self.mode = mode
-#         self.variance = variance
-#         self.std_deviation = std_deviation
-#         self.iqr = iqr
-#         self.q1 = q1
-#         self.q3 = q3
-#
-#     def __eq__(self, other):
-#         return (self.method
-#                 == other.method and
-#                 self.FileDatapoint.benchmarkInformation.benchmarkClass
-#                 == other.FileDatapoint.benchmarkInformation.benchmarkClass)
-
-# This class will hold a set of datasets to test, which includes a file of "FileDatapoint" these can be *anything*
-# Essentially, you filter the data by type by accessing FileDatapoints typeOfData str.
-class ClassBenchmarkDataset:
-    benchmarkDatasets: list[FileDatapoint]
-
-    def __init__(self, datasets: list[FileDatapoint]):
-        self.benchmarkDatasets = datasets
-
-    def add(self, dataset: FileDatapoint):
-        self.benchmarkDatasets.append(dataset)

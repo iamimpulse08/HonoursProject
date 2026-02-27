@@ -1,11 +1,10 @@
 import csv
 import os
-from collections import defaultdict
 
-from models import models
-from models.models import JoularJXResult, FileDatapoint, BenchmarkInformation
+from models.models import JoularJXResult, FileDatapoint, BenchmarkInformation, JmhResult
 
-def parseJoularJXCSV(root: str, file: str) -> list[models.JoularJXResult]:
+
+def parseJoularJXCSV(root: str, file: str) -> list[JoularJXResult]:
     with open(os.path.join(root, file), 'r', newline='') as csvfile:
         reader = csv.reader(csvfile)
         next(reader) # skip headers
@@ -13,14 +12,14 @@ def parseJoularJXCSV(root: str, file: str) -> list[models.JoularJXResult]:
         rows = []
 
         for row in reader:
-            result = models.JoularJXResult(row[0], int(row[1]), int(row[2]), float(row[3]), int(row[4]), int(row[5]))
+            result = JoularJXResult(row[0], int(row[1]), int(row[2]), float(row[3]), int(row[4]), int(row[5]))
             rows.append(result)
         # data, timestamp, benchmarkName, typeOfData
     return rows
 
-def parseTimestamp(timestamp: str) -> list[models.FileDatapoint]:
+def parseTimestamp(timestamp: str) -> list[FileDatapoint]:
 
-    allDatapoints: list[models.FileDatapoint] = []
+    allDatapoints: list[FileDatapoint] = []
 
     for (root, dirs, files) in os.walk("../results/aggregator/" + timestamp):
         for (file) in files:
@@ -38,8 +37,11 @@ def parseTimestamp(timestamp: str) -> list[models.FileDatapoint]:
 
             # find the associated parameters file for this benchmark based on the class name, and then parse this file.
             associatedParametersFile: str = find_associated_parameters(root, className)
-            benchmarkInformation: models.BenchmarkInformation = parse_benchmark_csv(associatedParametersFile, className)
+            associatedBenchmarkResultFile: str = find_associated_benchmark_result_csv(root, className)
 
+            benchmarkInformation: BenchmarkInformation = parse_benchmark_csv(associatedParametersFile, className)
+
+            JMHResults: list[JmhResult] = parse_jmh_csv(associatedBenchmarkResultFile)
             JoularJXResults: list[JoularJXResult] = parseJoularJXCSV(root, file) # all results from the file.
             # check what type of data is being parsed.
             typeOfData: str = splitFilename[2]
@@ -53,7 +55,7 @@ def parseTimestamp(timestamp: str) -> list[models.FileDatapoint]:
                 isFiltered = True
 
 
-            fileDatapoint: models.FileDatapoint = models.FileDatapoint(JoularJXResults, timestamp, benchmarkInformation)
+            fileDatapoint: FileDatapoint = FileDatapoint(JoularJXResults, timestamp, benchmarkInformation, JMHResults)
             fileDatapoint.setTotal(isTotal)
             fileDatapoint.setFiltered(isFiltered)
 
@@ -62,6 +64,17 @@ def parseTimestamp(timestamp: str) -> list[models.FileDatapoint]:
     print("Gathered all datapoints for timestamp: " + timestamp + ". Found " + str(len(allDatapoints)) + " datapoints.")
     return allDatapoints
 
+def find_associated_benchmark_result_csv(root: str, className: str) -> str:
+    root = os.path.join(root, "JMH-Results")
+    for (dirpath, dirnames, filenames) in os.walk(root):
+        for file in filenames:
+
+            splitFilename = file.split("_")
+
+            if className in splitFilename[1]:
+                if "benchmark-results" in splitFilename[2]:
+                    return os.path.join(dirpath, file)
+    raise Exception("No benchmark-results file found for benchmark class: " + className + " in " + root)
 
 def find_associated_parameters(root: str, className: str) -> str:
     root = os.path.join(root, "JMH-Results")
@@ -130,3 +143,24 @@ def parse_benchmark_csv(file: str, className: str) -> BenchmarkInformation | Non
 
         return benchmarkInformation
     raise Exception("No benchmark information found for file: " + file)
+
+def parse_jmh_csv(file: str) -> list[JmhResult]:
+    csvReader = csv.reader(open(file))
+    csvReader.__next__() # skip headers
+
+    jmh_results: list[JmhResult] = []
+
+    for row in csvReader:
+        class_name: str = row[0]
+        measurementUnit: str = row[6]
+
+        duration: int = int(row[7])
+        endTime: int = int(row[8])
+        methodName: str = row[9]
+        startTime: int = int(row[10])
+        operationScore = float(row[12])
+
+        jmh_result = JmhResult(class_name, startTime, endTime, methodName, operationScore, duration, measurementUnit)
+        jmh_results.append(jmh_result)
+
+    return jmh_results
