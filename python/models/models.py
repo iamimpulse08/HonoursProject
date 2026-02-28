@@ -2,6 +2,9 @@ from collections import defaultdict
 from enum import Enum, StrEnum
 import re
 
+import pandas as pd
+
+
 class AvailableBenchmarkTimestamps(StrEnum):
     overnight_GC_analysis = "2026-02-11-06-54-51"
 
@@ -234,3 +237,13 @@ class FileDatapoint:
 
         # if we've already calculated the map, return it.
         return self.methodValuesMap
+
+class TimestampDatapoints:
+    timestamp: str
+    joularJXDatapoints: pd.DataFrame
+    jmhDatapoints: pd.DataFrame
+
+    def __init__(self, timestamp: str, joularJXDatapoints: pd.DataFrame, jmhDatapoints: pd.DataFrame):
+        self.timestamp = timestamp
+        self.joularJXDatapoints = joularJXDatapoints
+        self.jmhDatapoints = jmhDatapoints

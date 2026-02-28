@@ -50,7 +50,7 @@ def exclude_datapoints_by_method(filteredDatapoints: list[FileDatapoint], filter
     return datapoints
 
 # takes a list of datapoints grouped by class, and returns a list of dictionaries representing the records to be inserted into the database.
-def create_records(filteredDatapoints: list[FileDatapoint]):
+def create_joularjx_records(filteredDatapoints: list[FileDatapoint]):
     records: list[dict] = []
 
     for datapoints in filteredDatapoints:
@@ -74,5 +74,22 @@ def create_records(filteredDatapoints: list[FileDatapoint]):
                     "method": method,
                     "value": value,
                 })
+    return records
+
+def create_jmh_records(filteredDatapoints: list[FileDatapoint]):
+    records: list[dict] = []
+    for datapoints in filteredDatapoints:
+
+
+        jmhResult = datapoints.jmh_results
+        for jmhResult in jmhResult:
+            records.append({
+                "class": jmhResult.className,
+                "start-time": jmhResult.methodStartTime,
+                "end-time": jmhResult.methodEndTime,
+                "method": jmhResult.method,
+                "score": jmhResult.operationScore,
+                "duration": jmhResult.methodDurationMillis,
+            })
     return records
 # %%
