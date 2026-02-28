@@ -92,4 +92,56 @@ def create_jmh_records(filteredDatapoints: list[FileDatapoint]):
                 "duration": jmhResult.methodDurationMillis,
             })
     return records
+
+
+def shorten_and_fix_class_name(class_name: str) -> str:
+    return replace_removed_with_undecorated(removeKeyword(shorten_class_name(class_name)))
+
+def shorten_class_name(class_name: str) -> str:
+    return class_name.split(".")[-1].replace("_", " ")
+
+def replace_removed_with_undecorated(class_name: str) -> str:
+    return class_name.replace("Removed Decorator", "Undecorated").replace("Commons", "")
+
+def removeKeyword(class_name: str) -> str:
+    return class_name.replace("Jit ", "")
+
+#
+def find_common_factors(class_name: str) -> dict[str, bool]:
+    factors: dict[str, bool] = defaultdict(bool)
+    class_name = shorten_and_fix_class_name(class_name)
+    class_name = class_name.lower()
+
+    if "undecorated" in class_name:
+        factors["decorated"] = False
+    elif "decorated" in class_name:
+        factors["decorated"] = True
+
+    if "force inline" in class_name:
+        factors["jit inline"] = True
+    elif "disable inline" in class_name:
+        factors["jit inline"] = False
+
+    if "primitive" in class_name:
+        factors["primitive"] = True
+    else: factors["primitive"] = False
+
+    if "modulusremoved" in class_name:
+        factors["modulus"] = True
+    else: factors["modulus"] = False
+
+    if "disablejit" in class_name:
+        factors["jit"] = True
+    else: factors["jit"] = False
+
+    if "experimentaljit1" in class_name:
+        factors["experimentaljit1"] = True
+    else: factors["experimentaljit1"] = False
+
+
+    return factors
+
+def expand_dataframe_columns(dataframe: pd.DataFrame) -> pd.DataFrame:
+    new_factor_rows = dataframe['class'].apply(find_common_factors).apply(pd.Series)
+    return pd.concat([dataframe, new_factor_rows], axis=1)
 # %%
