@@ -1,5 +1,5 @@
-cls1,cls2,difference_of_factors,sample_size_cls1,sample_size_cls2,mean_cls1,mean_cls2,mean_diff,median_cls1,median_cls2,median_diff,statistic,p_value,corrected_p_value,reject
-Decorated Force Inline,Decorated Disable Inline,['inline'],250,250,12210.0,12268.2,-58.20000000000073,12202.5,12214.5,-12.0,26387.5,0.0026099289438094547,0.005219857887618909,True
-Decorated Force Inline,Undecorated Force Inline,['decorated'],250,250,12210.0,6325.1,5884.9,12202.5,6269.0,5933.5,62500.0,2.1722455832993245e-83,8.640197427533933e-83,True
-Undecorated Disable Inline,Decorated Disable Inline,['decorated'],250,250,6302.82,12268.2,-5965.380000000001,6249.0,12214.5,-5965.5,0.0,2.1600493568834833e-83,8.640197427533933e-83,True
-Undecorated Disable Inline,Undecorated Force Inline,['inline'],250,250,6302.82,6325.1,-22.280000000000655,6249.0,6269.0,-20.0,27912.5,0.03882702120228963,0.03882702120228963,True
+cls1,cls2,difference_of_factors,sample_size_cls1,sample_size_cls2,mean_cls1,mean_cls2,mean_diff,median_cls1,median_cls2,median_diff,std_cls1,std_cls2,effect_size,statistic,p_value,corrected_p_value,reject
+Decorated Force Inline,Decorated Disable Inline,['inline'],250,250,12210.0,12268.2,-58.20000000000073,12202.5,12214.5,-12.0,61.88990224584298,131.91739839763366,0.15559999999999996,26387.5,0.0026099289438094547,0.005219857887618909,True
+Decorated Force Inline,Undecorated Force Inline,['decorated'],250,250,12210.0,6325.1,5884.9,12202.5,6269.0,5933.5,61.88990224584298,159.91313266895875,-1.0,62500.0,2.1722455832993245e-83,8.640197427533933e-83,True
+Undecorated Disable Inline,Decorated Disable Inline,['decorated'],250,250,6302.82,12268.2,-5965.380000000001,6249.0,12214.5,-5965.5,117.16837286571833,131.91739839763366,1.0,0.0,2.1600493568834833e-83,8.640197427533933e-83,True
+Undecorated Disable Inline,Undecorated Force Inline,['inline'],250,250,6302.82,6325.1,-22.280000000000655,6249.0,6269.0,-20.0,117.16837286571833,159.91313266895875,0.1068,27912.5,0.03882702120228963,0.03882702120228963,True

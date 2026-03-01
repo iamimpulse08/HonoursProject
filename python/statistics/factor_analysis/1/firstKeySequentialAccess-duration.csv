@@ -1,5 +1,5 @@
-cls1,cls2,difference_of_factors,sample_size_cls1,sample_size_cls2,mean_cls1,mean_cls2,mean_diff,median_cls1,median_cls2,median_diff,statistic,p_value,corrected_p_value,reject
-Decorated Force Inline,Decorated Disable Inline,['inline'],250,250,5022.44,5023.9,-1.4600000000000364,4971.0,4965.5,5.5,34325.0,0.05695060490180285,0.1139012098036057,False
-Decorated Force Inline,Undecorated Force Inline,['decorated'],250,250,5022.44,5089.22,-66.78000000000065,4971.0,5014.5,-43.5,17125.0,2.22714842245892e-18,8.90859368983568e-18,True
-Undecorated Disable Inline,Decorated Disable Inline,['decorated'],250,250,5051.44,5023.9,27.539999999999964,5022.0,4965.5,56.5,42837.5,7.283739956553164e-13,2.185121986965949e-12,True
-Undecorated Disable Inline,Undecorated Force Inline,['inline'],250,250,5051.44,5089.22,-37.780000000000655,5022.0,5014.5,7.5,32362.5,0.4911311126657857,0.4911311126657857,False
+cls1,cls2,difference_of_factors,sample_size_cls1,sample_size_cls2,mean_cls1,mean_cls2,mean_diff,median_cls1,median_cls2,median_diff,std_cls1,std_cls2,effect_size,statistic,p_value,corrected_p_value,reject
+Decorated Force Inline,Decorated Disable Inline,['inline'],250,250,5022.44,5023.9,-1.4600000000000364,4971.0,4965.5,5.5,184.84503347398868,112.98588407407361,-0.09840000000000004,34325.0,0.05695060490180285,0.1139012098036057,False
+Decorated Force Inline,Undecorated Force Inline,['decorated'],250,250,5022.44,5089.22,-66.78000000000065,4971.0,5014.5,-43.5,184.84503347398868,231.20365827555585,0.45199999999999996,17125.0,2.22714842245892e-18,8.90859368983568e-18,True
+Undecorated Disable Inline,Decorated Disable Inline,['decorated'],250,250,5051.44,5023.9,27.539999999999964,5022.0,4965.5,56.5,84.64021739102517,112.98588407407361,-0.3708,42837.5,7.283739956553164e-13,2.185121986965949e-12,True
+Undecorated Disable Inline,Undecorated Force Inline,['inline'],250,250,5051.44,5089.22,-37.780000000000655,5022.0,5014.5,7.5,84.64021739102517,231.20365827555585,-0.035600000000000076,32362.5,0.4911311126657857,0.4911311126657857,False
