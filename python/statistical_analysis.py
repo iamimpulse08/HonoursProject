@@ -1,6 +1,8 @@
 # %%
 from collections import defaultdict
 
+import pandas as pd
+
 from models.models import FileDatapoint
 from models.parser import parseTimestamp
 from models import models
@@ -118,9 +120,8 @@ def find_common_factors(class_name: str) -> dict[str, bool]:
         factors["decorated"] = True
 
     if "force inline" in class_name:
-        factors["jit inline"] = True
-    elif "disable inline" in class_name:
-        factors["jit inline"] = False
+        factors["inline"] = True
+    else: factors["inline"] = False
 
     if "primitive" in class_name:
         factors["primitive"] = True
@@ -131,17 +132,64 @@ def find_common_factors(class_name: str) -> dict[str, bool]:
     else: factors["modulus"] = False
 
     if "disablejit" in class_name:
-        factors["jit"] = True
-    else: factors["jit"] = False
+        factors["jit_disabled"] = True
+    else: factors["jit_disabled"] = False
 
     if "experimentaljit1" in class_name:
-        factors["experimentaljit1"] = True
-    else: factors["experimentaljit1"] = False
-
-
+        factors["jit_exper1"] = True
+    else: factors["jit_exper1"] = False
     return factors
 
+def abbreviate_class_name(row: pd.Series) -> str:
+    to_check = ["decorated", "inline", "primitive", "modulus", "jit_disabled", "jit_exper1"]
+    parts = []
+
+    for factor in to_check:
+        value = row[factor]
+
+        if factor == to_check[0]:
+            if value:
+                parts.append("Decorated")
+            else: parts.append("Undecorated")
+
+        elif factor == to_check[1]:
+            if value:
+                parts.append("Inline")
+            else: parts.append("No-Inline")
+
+        elif factor == to_check[2]:
+            if value:
+                parts.append("Primitive")
+            else: parts.append("Non-Primitive")
+
+        elif factor == to_check[3]:
+            if value:
+                parts.append("Modulus")
+            else: parts.append("No-Modulus")
+
+        elif factor == to_check[4]:
+            if value:
+                parts.append("JIT Disabled")
+            continue
+
+        elif factor == to_check[5]:
+            if value:
+                parts.append("Experimental JIT 1")
+            continue
+
+        parts.append(", ")
+    return "".join(parts)
+
 def expand_dataframe_columns(dataframe: pd.DataFrame) -> pd.DataFrame:
+    # find common factors from the class name, and expand the dataframe with these columns.
     new_factor_rows = dataframe['class'].apply(find_common_factors).apply(pd.Series)
-    return pd.concat([dataframe, new_factor_rows], axis=1)
+    dataframe = pd.concat([dataframe, new_factor_rows], axis=1)
+
+    # add the short name to the dataframe as a new column, and then create an abbreviation column, containing: DFI, UDI, DDI, UFI
+    dataframe['short_name'] = dataframe['class'].apply(shorten_and_fix_class_name)
+    dataframe['abbreviation'] = dataframe.apply(abbreviate_class_name, axis=1)
+    return dataframe
+
+
+
 # %%
