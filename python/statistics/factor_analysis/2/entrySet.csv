@@ -1,0 +1,7 @@
+cls1,cls2,difference_of_factors,statistic,p_value,corrected_p_value,reject
+Decorated Force Inline,Undecorated Disable Inline,"['decorated', 'inline']",2500.0,7.066071930388932e-18,4.239643158233359e-17,True
+Decorated Force Inline,Decorated Disable Inline,['inline'],1378.0,0.37942186145485324,0.7588437229097065,False
+Decorated Force Inline,Undecorated Force Inline,['decorated'],2492.0,1.1416972005613525e-17,4.56678880224541e-17,True
+Undecorated Disable Inline,Decorated Disable Inline,['decorated'],0.0,7.066071930388932e-18,4.239643158233359e-17,True
+Undecorated Disable Inline,Undecorated Force Inline,['inline'],1278.0,0.849638224168953,0.849638224168953,False
+Decorated Disable Inline,Undecorated Force Inline,"['decorated', 'inline']",2488.0,1.4496003158260807e-17,4.56678880224541e-17,True

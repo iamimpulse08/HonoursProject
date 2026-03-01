@@ -1,0 +1,7 @@
+cls1,cls2,difference_of_factors,statistic,p_value,corrected_p_value,reject
+Undecorated Disable Inline Primitive,Decorated Force Inline Primitive,"['decorated', 'inline']",0.0,7.066071930388932e-18,4.239643158233359e-17,True
+Undecorated Disable Inline Primitive,Decorated Disable Inline Primitive,['decorated'],0.0,7.066071930388932e-18,4.239643158233359e-17,True
+Undecorated Disable Inline Primitive,Undecorated Force Inline Primitive,['inline'],1307.0,0.6969057019843775,0.6969057019843775,False
+Decorated Force Inline Primitive,Decorated Disable Inline Primitive,['inline'],1096.0,0.28996365553878367,0.5799273110775673,False
+Decorated Force Inline Primitive,Undecorated Force Inline Primitive,['decorated'],2500.0,7.066071930388932e-18,4.239643158233359e-17,True
+Decorated Disable Inline Primitive,Undecorated Force Inline Primitive,"['decorated', 'inline']",2500.0,7.066071930388932e-18,4.239643158233359e-17,True

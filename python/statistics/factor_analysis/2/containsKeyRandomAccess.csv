@@ -1,0 +1,25 @@
+cls1,cls2,difference_of_factors,statistic,p_value,corrected_p_value,reject
+Decorated Force Inline,Undecorated Disable Inline,"['decorated', 'inline']",2500.0,7.066071930388932e-18,1.6958572632933435e-16,True
+Decorated Force Inline,Decorated Disable Inline,['inline'],1835.0,5.591042639677064e-05,0.0003354625583806238,True
+Decorated Force Inline,Undecorated Force Inline,['decorated'],2500.0,7.066071930388932e-18,1.6958572632933435e-16,True
+Decorated Force Inline,Decorated Force Inline Primitive,['primitive'],1459.0,0.15061531823974889,0.30471454244273033,False
+Decorated Force Inline,Decorated Disable Inline Primitive,"['inline', 'primitive']",778.0,0.0011522817190664635,0.005761408595332317,True
+Decorated Force Inline,Undecorated Force Inline Primitive,"['decorated', 'primitive']",2500.0,7.066071930388932e-18,1.6958572632933435e-16,True
+Undecorated Disable Inline,Decorated Disable Inline,['decorated'],0.0,7.066071930388932e-18,1.6958572632933435e-16,True
+Undecorated Disable Inline,Undecorated Force Inline,['inline'],1133.0,0.42189959061886206,0.42189959061886206,False
+Undecorated Disable Inline,Undecorated Disable Inline Primitive,['primitive'],196.0,3.796094168474118e-13,4.5553130021689415e-12,True
+Undecorated Disable Inline,Decorated Disable Inline Primitive,"['decorated', 'primitive']",0.0,7.066071930388932e-18,1.6958572632933435e-16,True
+Undecorated Disable Inline,Undecorated Force Inline Primitive,"['inline', 'primitive']",197.0,3.9945578122094113e-13,4.5553130021689415e-12,True
+Decorated Disable Inline,Undecorated Force Inline,"['decorated', 'inline']",2500.0,7.066071930388932e-18,1.6958572632933435e-16,True
+Decorated Disable Inline,Undecorated Disable Inline Primitive,"['decorated', 'primitive']",2500.0,7.066071930388932e-18,1.6958572632933435e-16,True
+Decorated Disable Inline,Decorated Force Inline Primitive,"['inline', 'primitive']",517.0,4.424510289023299e-07,3.0971572023163094e-06,True
+Decorated Disable Inline,Decorated Disable Inline Primitive,['primitive'],428.0,1.4851257177895144e-08,1.1881005742316115e-07,True
+Undecorated Force Inline,Undecorated Disable Inline Primitive,"['inline', 'primitive']",200.0,4.653097961949666e-13,4.5553130021689415e-12,True
+Undecorated Force Inline,Decorated Force Inline Primitive,"['decorated', 'primitive']",0.0,7.066071930388932e-18,1.6958572632933435e-16,True
+Undecorated Force Inline,Undecorated Force Inline Primitive,['primitive'],198.0,4.203200994727818e-13,4.5553130021689415e-12,True
+Undecorated Disable Inline Primitive,Decorated Force Inline Primitive,"['decorated', 'inline']",0.0,7.066071930388932e-18,1.6958572632933435e-16,True
+Undecorated Disable Inline Primitive,Decorated Disable Inline Primitive,['decorated'],0.0,7.066071930388932e-18,1.6958572632933435e-16,True
+Undecorated Disable Inline Primitive,Undecorated Force Inline Primitive,['inline'],1653.0,0.005524203312047147,0.022096813248188588,True
+Decorated Force Inline Primitive,Decorated Disable Inline Primitive,['inline'],1012.0,0.10157151414757677,0.30471454244273033,False
+Decorated Force Inline Primitive,Undecorated Force Inline Primitive,['decorated'],2500.0,7.066071930388932e-18,1.6958572632933435e-16,True
+Decorated Disable Inline Primitive,Undecorated Force Inline Primitive,"['decorated', 'inline']",2500.0,7.066071930388932e-18,1.6958572632933435e-16,True

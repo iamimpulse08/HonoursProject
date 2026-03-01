@@ -103,7 +103,7 @@ def shorten_class_name(class_name: str) -> str:
     return class_name.split(".")[-1].replace("_", " ")
 
 def replace_removed_with_undecorated(class_name: str) -> str:
-    return class_name.replace("Removed Decorator", "Undecorated").replace("Commons", "")
+    return class_name.replace("Removed Decorator", "Undecorated").replace("Commons ", "")
 
 def removeKeyword(class_name: str) -> str:
     return class_name.replace("Jit ", "")

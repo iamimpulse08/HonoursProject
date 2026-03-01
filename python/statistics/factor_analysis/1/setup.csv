@@ -1,0 +1,22 @@
+cls1,cls2,difference_of_factors,statistic,p_value,corrected_p_value,reject
+Decorated Force Inline,Decorated Disable Inline,['inline'],163860.0,0.016688805205371762,0.1835768572590894,False
+Decorated Force Inline,Undecorated Force Inline,['decorated'],145753.5,0.2968407461155581,1.0,False
+Decorated Force Inline,Decorated Force Inline Primitive,['primitive'],246008.0,1.830277549680438e-159,3.84358285432892e-158,True
+Undecorated Disable Inline,Decorated Disable Inline,['decorated'],162082.0,0.03978262217251061,0.39782622172510607,False
+Undecorated Disable Inline,Undecorated Force Inline,['inline'],148584.5,0.6129539950297025,1.0,False
+Undecorated Disable Inline,Undecorated Disable Inline Primitive,['primitive'],240726.0,3.73490454906457e-146,6.722828188316225e-145,True
+Decorated Disable Inline,Decorated Disable Inline Primitive,['primitive'],241387.0,8.684593045382172e-148,1.7369186090764343e-146,True
+Undecorated Force Inline,Undecorated Force Inline Primitive,['primitive'],240792.0,2.567936749857265e-146,4.8790798247288034e-145,True
+Decorated Primitive ModulusRemoved,Undecorated Primitive ModulusRemoved,['decorated'],15968.0,3.3957010434397955e-10,5.093551565159693e-09,True
+Decorated Primitive ModulusRemoved,Decorated Disable Inline Primitive,['modulus'],60663.5,1.6217727079752167e-48,2.7570136035578686e-47,True
+Decorated Primitive ModulusRemoved,Decorated Primitive ModulusRemoved ExperimentalJIT1,['jit_exper1'],12556.0,0.08225085728149856,0.7050573831183189,False
+Decorated Primitive ModulusRemoved,Decorated Primitive ModulusRemoved DisableJIT,['jit_disabled'],1684.0,0.0015471514409632974,0.01856581729155957,True
+Undecorated Disable Inline Primitive,Undecorated Primitive ModulusRemoved,['modulus'],19201.0,2.520495284858791e-15,4.0327924557740657e-14,True
+Undecorated Disable Inline Primitive,Decorated Disable Inline Primitive,['decorated'],79091.0,1.3257106840694394e-08,1.855994957697215e-07,True
+Undecorated Disable Inline Primitive,Undecorated Force Inline Primitive,['inline'],98156.0,0.42757285684170976,1.0,False
+Decorated Force Inline Primitive,Decorated Disable Inline Primitive,['inline'],99987.5,0.7462033333084561,1.0,False
+Decorated Force Inline Primitive,Undecorated Force Inline Primitive,['decorated'],121557.5,1.9100395173694597e-07,2.4830513725802974e-06,True
+Undecorated Primitive ModulusRemoved,Undecorated Primitive ModulusRemoved ExperimentalJIT1,['jit_exper1'],9927.0,0.07833970923536876,0.7050573831183189,False
+Undecorated Primitive ModulusRemoved,Undecorated Primitive ModulusRemoved DisableJIT,['jit_disabled'],1289.0,0.3540558162338392,1.0,False
+Decorated Primitive ModulusRemoved ExperimentalJIT1,Undecorated Primitive ModulusRemoved ExperimentalJIT1,['decorated'],11832.0,0.43890457508486225,1.0,False
+Undecorated Primitive ModulusRemoved DisableJIT,Decorated Primitive ModulusRemoved DisableJIT,['decorated'],94.0,0.4553018964198552,1.0,False
