@@ -120,12 +120,12 @@ def find_common_factors(class_name: str) -> dict[str, bool]:
         factors["decorated"] = True
 
     if "force inline" in class_name:
-        factors["inline"] = True
-    else: factors["inline"] = False
+        factors["inline_forced"] = True
+    else: factors["inline_forced"] = False
 
     if "disable inline" in class_name:
-        factors["inlining_disabled"] = True
-    else: factors["inlining_disabled"] = False
+        factors["inline_disabled"] = True
+    else: factors["inline_disabled"] = False
 
     if "primitive" in class_name:
         factors["primitive"] = True
@@ -162,43 +162,47 @@ def find_common_factors(class_name: str) -> dict[str, bool]:
     return factors
 
 def abbreviate_class_name(row: pd.Series) -> str:
-    to_check = ["decorated", "inline", "primitive", "modulus", "jit_disabled", "jit_exper1"]
+    to_check = ["decorated", "inline_disabled", "inline_forced", "primitive", "modulus", "jit_disabled", "jit_exper1"]
     parts = []
 
+    #
     for factor in to_check:
         value = row[factor]
 
         if factor == to_check[0]:
             if value:
-                parts.append("Decorated")
-            else: parts.append("Undecorated")
+                parts.append("Deco")
+            else: parts.append("Undeco")
 
         elif factor == to_check[1]:
             if value:
-                parts.append("Inline")
-            else: parts.append("No-Inline")
+                parts.append("Disable Inline")
 
         elif factor == to_check[2]:
             if value:
-                parts.append("Primitive")
-            else: parts.append("Non-Primitive")
+                parts.append("Force Inline")
 
         elif factor == to_check[3]:
             if value:
-                parts.append("Modulus")
-            else: parts.append("No-Modulus")
+                parts.append("Prim")
+            else: parts.append("Autoboxed")
 
         elif factor == to_check[4]:
             if value:
-                parts.append("JIT Disabled")
-            continue
+                parts.append("Mod")
+            else: parts.append("No_Mod")
 
         elif factor == to_check[5]:
             if value:
-                parts.append("Experimental JIT 1")
+                parts.append("JIT_Disabled")
             continue
 
-        parts.append(", ")
+        elif factor == to_check[6]:
+            if value:
+                parts.append("JIT1")
+            continue
+
+        parts.append("-")
     return "".join(parts)
 
 def expand_dataframe_columns(dataframe: pd.DataFrame) -> pd.DataFrame:
