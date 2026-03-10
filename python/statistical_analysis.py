@@ -123,6 +123,10 @@ def find_common_factors(class_name: str) -> dict[str, bool]:
         factors["inline"] = True
     else: factors["inline"] = False
 
+    if "disable inline" in class_name:
+        factors["inlining_disabled"] = True
+    else: factors["inlining_disabled"] = False
+
     if "primitive" in class_name:
         factors["primitive"] = True
     else: factors["primitive"] = False
@@ -138,6 +142,23 @@ def find_common_factors(class_name: str) -> dict[str, bool]:
     if "experimentaljit1" in class_name:
         factors["jit_exper1"] = True
     else: factors["jit_exper1"] = False
+
+    if "layer1" in class_name:
+        factors["layer1"] = True
+    else: factors["layer1"] = False
+
+    if "layer2" in class_name:
+        factors["layer2"] = True
+    else: factors["layer2"] = False
+
+    if "layer3" in class_name:
+        factors["layer3"] = True
+    else: factors["layer3"] = False
+
+    if "layer4" in class_name:
+        factors["layer4"] = True
+    else: factors["layer4"] = False
+
     return factors
 
 def abbreviate_class_name(row: pd.Series) -> str:

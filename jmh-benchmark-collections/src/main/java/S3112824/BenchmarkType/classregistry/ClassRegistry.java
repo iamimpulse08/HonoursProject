@@ -2,6 +2,10 @@ package S3112824.BenchmarkType.classregistry;
 
 import S3112824.BenchmarkType.BenchmarkType;
 import S3112824.commons.unmodifiablemap.decoratorDefault.*;
+import S3112824.commons.unmodifiablemap.decoratorDefault.decorated_layers.Commons_Decorated_Primitive_ModulusRemoved_Layer1;
+import S3112824.commons.unmodifiablemap.decoratorDefault.decorated_layers.Commons_Decorated_Primitive_ModulusRemoved_Layer2;
+import S3112824.commons.unmodifiablemap.decoratorDefault.decorated_layers.Commons_Decorated_Primitive_ModulusRemoved_Layer3;
+import S3112824.commons.unmodifiablemap.decoratorDefault.decorated_layers.Commons_Decorated_Primitive_ModulusRemoved_Layer4;
 import S3112824.commons.unmodifiablemap.decoratorRemoved.*;
 
 import java.util.ArrayList;
@@ -169,7 +173,7 @@ public class ClassRegistry {
                             "Additionally, this implementation removes modulus from within the method calculation in an attempt to prove whether energy consumption is difference, not being a result of this operation",
                     Commons_Removed_Decorator_Primitive_ModulusRemoved_ExperimentalJIT1.class
             )*/
-            Commons_Decorated_Primitive_ModulusRemoved_DisableJIT.class, new ClassDescriptor(
+/*            Commons_Decorated_Primitive_ModulusRemoved_DisableJIT.class, new ClassDescriptor(
                     BenchmarkType.Software.COMMONS,
                     MAPS,
                     UNMODIFIABLE_ORDERED_MAP_DECORATOR,
@@ -186,6 +190,50 @@ public class ClassRegistry {
                             "and attempts to isolate the reason why .values() no longer exists within the removed decorator results, but power consumption is increased within valueOf()" +
                             "Additionally, this implementation removes modulus from within the method calculation in an attempt to prove whether energy consumption is difference, not being a result of this operation",
                     Commons_Removed_Decorator_Primitive_ModulusRemoved_DisableJIT.class
+            )*/
+            Commons_Decorated_Primitive_ModulusRemoved_Layer1.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This implementation uses primative ints within the pre-generated lookup indexes to check whether Integer.valueOf is a product of JIT, or the benchmark experiment," +
+                            "and attempts to isolate the reason why .values() no longer exists within the removed decorator results, but power consumption is increased within valueOf()" +
+                            "Additionally, this implementation removes modulus from within the method calculation in an attempt to prove whether energy consumption is difference, not being a result of this operation" +
+                            "Additionally, this variant is testing the underlying affect of method chains, which is effectively measuring whether most of the change is down to the level of dispatch calls," +
+                            "rather than the underlying logic",
+                    Commons_Decorated_Primitive_ModulusRemoved_Layer1.class
+            ),
+            Commons_Decorated_Primitive_ModulusRemoved_Layer2.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This implementation uses primative ints within the pre-generated lookup indexes to check whether Integer.valueOf is a product of JIT, or the benchmark experiment," +
+                            "and attempts to isolate the reason why .values() no longer exists within the removed decorator results, but power consumption is increased within valueOf()" +
+                            "Additionally, this implementation removes modulus from within the method calculation in an attempt to prove whether energy consumption is difference, not being a result of this operation" +
+                            "Additionally, this variant is testing the underlying affect of method chains, which is effectively measuring whether most of the change is down to the level of dispatch calls," +
+                            "rather than the underlying logic",
+                    Commons_Decorated_Primitive_ModulusRemoved_Layer2.class
+            ),
+            Commons_Decorated_Primitive_ModulusRemoved_Layer3.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This implementation uses primative ints within the pre-generated lookup indexes to check whether Integer.valueOf is a product of JIT, or the benchmark experiment," +
+                            "and attempts to isolate the reason why .values() no longer exists within the removed decorator results, but power consumption is increased within valueOf()" +
+                            "Additionally, this implementation removes modulus from within the method calculation in an attempt to prove whether energy consumption is difference, not being a result of this operation" +
+                            "Additionally, this variant is testing the underlying affect of method chains, which is effectively measuring whether most of the change is down to the level of dispatch calls," +
+                            "rather than the underlying logic",
+                    Commons_Decorated_Primitive_ModulusRemoved_Layer3.class
+            ),
+            Commons_Decorated_Primitive_ModulusRemoved_Layer4.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This implementation uses primative ints within the pre-generated lookup indexes to check whether Integer.valueOf is a product of JIT, or the benchmark experiment," +
+                            "and attempts to isolate the reason why .values() no longer exists within the removed decorator results, but power consumption is increased within valueOf()" +
+                            "Additionally, this implementation removes modulus from within the method calculation in an attempt to prove whether energy consumption is difference, not being a result of this operation" +
+                            "Additionally, this variant is testing the underlying affect of method chains, which is effectively measuring whether most of the change is down to the level of dispatch calls," +
+                            "rather than the underlying logic",
+                    Commons_Decorated_Primitive_ModulusRemoved_Layer4.class
             )
     );
 
