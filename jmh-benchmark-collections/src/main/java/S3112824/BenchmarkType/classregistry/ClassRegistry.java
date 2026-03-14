@@ -1,18 +1,14 @@
 package S3112824.BenchmarkType.classregistry;
 
 import S3112824.BenchmarkType.BenchmarkType;
-import S3112824.commons.unmodifiablemap.decoratorDefault.*;
-import S3112824.commons.unmodifiablemap.decoratorDefault.decorated_layers.Commons_Decorated_Primitive_ModulusRemoved_Layer1;
-import S3112824.commons.unmodifiablemap.decoratorDefault.decorated_layers.Commons_Decorated_Primitive_ModulusRemoved_Layer2;
-import S3112824.commons.unmodifiablemap.decoratorDefault.decorated_layers.Commons_Decorated_Primitive_ModulusRemoved_Layer3;
-import S3112824.commons.unmodifiablemap.decoratorDefault.decorated_layers.Commons_Decorated_Primitive_ModulusRemoved_Layer4;
-import S3112824.commons.unmodifiablemap.decoratorRemoved.*;
+import S3112824.commons.unmodifiablemap.decoratorDefault.alternativedesign.*;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 import static S3112824.BenchmarkType.BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_DECORATOR;
+import static S3112824.BenchmarkType.BenchmarkType.CollectionSubType.UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR;
 import static S3112824.BenchmarkType.BenchmarkType.CollectionType.MAPS;
 
 public class ClassRegistry {
@@ -191,7 +187,7 @@ public class ClassRegistry {
                             "Additionally, this implementation removes modulus from within the method calculation in an attempt to prove whether energy consumption is difference, not being a result of this operation",
                     Commons_Removed_Decorator_Primitive_ModulusRemoved_DisableJIT.class
             )*/
-            Commons_Decorated_Primitive_ModulusRemoved_Layer1.class, new ClassDescriptor(
+/*            Commons_Decorated_Primitive_ModulusRemoved_Layer1.class, new ClassDescriptor(
                     BenchmarkType.Software.COMMONS,
                     MAPS,
                     UNMODIFIABLE_ORDERED_MAP_DECORATOR,
@@ -234,6 +230,55 @@ public class ClassRegistry {
                             "Additionally, this variant is testing the underlying affect of method chains, which is effectively measuring whether most of the change is down to the level of dispatch calls," +
                             "rather than the underlying logic",
                     Commons_Decorated_Primitive_ModulusRemoved_Layer4.class
+            )*/
+            Apache_Primitive_ModulusRemoved_Decoration.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_DECORATOR,
+                    "This implementation tests base primitive ints with pre-generated mod ops.",
+                    Apache_Primitive_ModulusRemoved_Decoration.class
+            ),
+            Apache_Primitive_ModulusRemoved_DirectAccess.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR,
+                    "This implementation tests arbitrary removal of decoration, by isolating specifc Bytecode operations.",
+                    Apache_Primitive_ModulusRemoved_DirectAccess.class
+            ),
+            Apache_Primitive_ModulusRemoved_DirectAccess_NoSuperClass.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR,
+                    "This implementation tests arbitrary removal of decoration, by isolating bytecode ops, and removes 1 layer of decoration.",
+                    Apache_Primitive_ModulusRemoved_DirectAccess_NoSuperClass.class
+            ),
+            Apache_Primitive_ModulusRemoved_DirectAccess_NoSuperClass_ConcreteTyped.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR,
+                    "As above, but removes InvokeInterface from the equation by concretely typing.",
+                    Apache_Primitive_ModulusRemoved_DirectAccess_NoSuperClass_ConcreteTyped.class
+            ),
+            My_Primitive_ModulusRemoved_DirectAccess.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR,
+                    "My implementation, as the alogrithms are fundamentlly different. It is identical to the previous 'Undecorated' variant.",
+                    My_Primitive_ModulusRemoved_DirectAccess.class
+            ),
+            My_Primitive_ModulusRemoved_Decoration.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR,
+                    "My implementation, with 1 layer of decoration attached.",
+                    My_Primitive_ModulusRemoved_Decoration.class
+            ),
+            My_Primitive_ModulusRemoved_Decoration_4Layer.class, new ClassDescriptor(
+                    BenchmarkType.Software.COMMONS,
+                    MAPS,
+                    UNMODIFIABLE_ORDERED_MAP_REMOVED_DECORATOR,
+                    "My implementation, with 4 layers of decoration attached.",
+                    My_Primitive_ModulusRemoved_Decoration_4Layer.class
             )
     );
 

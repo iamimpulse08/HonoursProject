@@ -54,12 +54,21 @@
             <artifactId>commons-collections4-undecorated-doublylinkedhashmap</artifactId>
             <version>4.6.0-SNAPSHOT</version>
         </dependency>-->
-        <dependency>
+<!--        <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-collections4-alt-4layer-decorator</artifactId>
             <version>4.6.0-SNAPSHOT</version>
+        </dependency>-->
+<!--        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-collections4-ApacheRemovedDecorator</artifactId>
+            <version>4.6.0-SNAPSHOT</version>
+        </dependency>-->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-collections4-ApacheRemovedDecorator_Concrete</artifactId>
+            <version>4.6.0-SNAPSHOT</version>
         </dependency>
-
     </dependencies>
     <build>
         <finalName>BenchmarkCore</finalName>
