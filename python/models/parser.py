@@ -71,7 +71,7 @@ def find_associated_benchmark_result_csv(root: str, className: str) -> str:
 
             splitFilename = file.split("_")
 
-            if className in splitFilename[1]:
+            if className == splitFilename[1]:
                 if "benchmark-results" in splitFilename[2]:
                     return os.path.join(dirpath, file)
     raise Exception("No benchmark-results file found for benchmark class: " + className + " in " + root)
@@ -83,7 +83,7 @@ def find_associated_parameters(root: str, className: str) -> str:
 
             splitFilename = file.split("_")
 
-            if className in splitFilename[1]:
+            if className == splitFilename[1]:
                 splitFilename = file.split("_")
 
                 if "parameters" in splitFilename[2]:

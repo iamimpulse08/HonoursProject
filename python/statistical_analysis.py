@@ -96,124 +96,95 @@ def create_jmh_records(filteredDatapoints: list[FileDatapoint]):
     return records
 
 
-def shorten_and_fix_class_name(class_name: str) -> str:
-    return replace_removed_with_undecorated(removeKeyword(shorten_class_name(class_name)))
-
 def shorten_class_name(class_name: str) -> str:
+    # split first
+    short_name = split_class_name(class_name)
+
+    # simplify the name to undecorated and remove commons from the name.
+    if "Removed Decorator" in short_name:
+        short_name = short_name.replace("Removed Decorator", "Undecorated").replace("Commons ", "")
+
+    # remove jit from the name, which was used to determine whether to disable jit.
+    if "Jit" in short_name:
+        short_name = short_name.replace("Jit ", "")
+    return short_name
+
+def split_class_name(class_name: str) -> str:
     return class_name.split(".")[-1].replace("_", " ")
 
-def replace_removed_with_undecorated(class_name: str) -> str:
-    return class_name.replace("Removed Decorator", "Undecorated").replace("Commons ", "")
+_FACTOR_NAME_PATTERNS: dict[str, list[str]] = {
+    "inline_forced": ["force inline"],
+    "inline_disabled": ["disable inline"],
+    "decorated": ["decorated"],
+    "primitive": ["primitive"],
+    "modulus": ["modulusremoved"],
+    "jit_disabled": ["disablejit"],
+    "jit_exper1": ["experimentaljit1"],
+    "layer1": ["layer1", "decoration"],
+    "layer2": ["layer2"],
+    "layer3": ["layer3"],
+    "layer4": ["4layer", "layer4"],
+    "direct_access": ["directfieldaccess", "directaccess"],
+    "no_super_class": ["nosuperclass"],
+    "concrete_typed": ["concretetyped"],
+    "apache": ["apache"]
+}
 
-def removeKeyword(class_name: str) -> str:
-    return class_name.replace("Jit ", "")
+_EXCLUDE_THESE_PATTERNS_FROM_DECORATION: list[str] = [
+    "commons decorated primitive modulusremoved layer"
+]
 
-#
+def get_all_factors() -> list[str]:
+    return list(_FACTOR_NAME_PATTERNS.keys())
+
 def find_common_factors(class_name: str) -> dict[str, bool]:
-    factors: dict[str, bool] = defaultdict(bool)
-    class_name = shorten_and_fix_class_name(class_name)
+    class_name = shorten_class_name(class_name)
     class_name = class_name.lower()
 
-    if "undecorated" in class_name:
+    factors = {
+        factor: any(match in class_name for match in name_patterns)
+        for factor, name_patterns in _FACTOR_NAME_PATTERNS.items()
+    }
+
+    # will do a single pass and just refactor this data as a new dataframe or something like that maybe?
+    if any(match in class_name for match in _EXCLUDE_THESE_PATTERNS_FROM_DECORATION):
+        # exclude the layers because they're labeled incorrectly. Alternatively, just exclude and recapture with a different name..
         factors["decorated"] = False
-    elif "decorated" in class_name:
-        factors["decorated"] = True
-
-    if "force inline" in class_name:
-        factors["inline_forced"] = True
-    else: factors["inline_forced"] = False
-
-    if "disable inline" in class_name:
-        factors["inline_disabled"] = True
-    else: factors["inline_disabled"] = False
-
-    if "primitive" in class_name:
-        factors["primitive"] = True
-    else: factors["primitive"] = False
-
-    if "modulusremoved" in class_name:
-        factors["modulus"] = True
-    else: factors["modulus"] = False
-
-    if "disablejit" in class_name:
-        factors["jit_disabled"] = True
-    else: factors["jit_disabled"] = False
-
-    if "experimentaljit1" in class_name:
-        factors["jit_exper1"] = True
-    else: factors["jit_exper1"] = False
-
-    if "layer1" in class_name:
-        factors["layer1"] = True
-    else: factors["layer1"] = False
-
-    if "layer2" in class_name:
-        factors["layer2"] = True
-    else: factors["layer2"] = False
-
-    if "layer3" in class_name:
-        factors["layer3"] = True
-    else: factors["layer3"] = False
-
-    if "layer4" in class_name:
-        factors["layer4"] = True
-    else: factors["layer4"] = False
 
     return factors
 
-def abbreviate_class_name(row: pd.Series) -> str:
-    to_check = ["decorated", "inline_disabled", "inline_forced", "primitive", "modulus", "jit_disabled", "jit_exper1"]
-    parts = []
+def reworked_dataframe_column_expansion(df: pd.DataFrame) -> pd.DataFrame:
+    unique_classes = df["class"].unique()
 
-    #
-    for factor in to_check:
-        value = row[factor]
+    rows = []
+    for class_name in unique_classes:
+        row = {'class': class_name, 'short_name': shorten_class_name(class_name)}
+        row.update(find_common_factors(class_name))
+        rows.append(row)
 
-        if factor == to_check[0]:
-            if value:
-                parts.append("Deco")
-            else: parts.append("Undeco")
+    lookup = pd.DataFrame(rows)
 
-        elif factor == to_check[1]:
-            if value:
-                parts.append("Disable Inline")
+    # more efficient than the original apply function per row that I was using within the notebook.
+    return df.merge(lookup, on='class', how='left')
 
-        elif factor == to_check[2]:
-            if value:
-                parts.append("Force Inline")
+def mann_whitney_u(method_one, method_two, alternative_hypothesis) -> tuple:
+    # Mann-Whitney U test is used because there are no paired measurement in any way.
+    return stats.mannwhitneyu(method_one, method_two, alternative=alternative_hypothesis, method="auto")
 
-        elif factor == to_check[3]:
-            if value:
-                parts.append("Prim")
-            else: parts.append("Autoboxed")
 
-        elif factor == to_check[4]:
-            if value:
-                parts.append("Mod")
-            else: parts.append("No_Mod")
+def get_method(df: pd.DataFrame, method: str, class_name: str, column: str) -> pd.Series:
+    # returns the "column" which can be energy, duration or score for the given method and class "short name" attribute
+    result = df[(df["method"] == method) & (df["short_name"] == class_name)][column]
 
-        elif factor == to_check[5]:
-            if value:
-                parts.append("JIT_Disabled")
-            continue
+    if result.empty:
+        raise ValueError(f"No data found for method: {method} and class: {class_name}")
 
-        elif factor == to_check[6]:
-            if value:
-                parts.append("JIT1")
-            continue
+    return result
 
-        parts.append("-")
-    return "".join(parts)
-
-def expand_dataframe_columns(dataframe: pd.DataFrame) -> pd.DataFrame:
-    # find common factors from the class name, and expand the dataframe with these columns.
-    new_factor_rows = dataframe['class'].apply(find_common_factors).apply(pd.Series)
-    dataframe = pd.concat([dataframe, new_factor_rows], axis=1)
-
-    # add the short name to the dataframe as a new column, and then create an abbreviation column, containing: DFI, UDI, DDI, UFI
-    dataframe['short_name'] = dataframe['class'].apply(shorten_and_fix_class_name)
-    dataframe['abbreviation'] = dataframe.apply(abbreviate_class_name, axis=1)
-    return dataframe
+def compute_rank_biserial_correlation(u_statistic: float, size_cls1: int, size_cls2: int) -> float:
+    # biserial rank correlation on the Mann-Whitney U test.
+    # the return value ranges from -1 to 1, where 0.1 to 0.3 = small effect, 0.3-0.5 = medium effect and > 0.5 = large effect which can be: (neg/pos), with positive meaning cls2 is larger than cls1, vice versa.
+    return 1 - (2 * u_statistic) / (size_cls1 * size_cls2)
 
 
 
