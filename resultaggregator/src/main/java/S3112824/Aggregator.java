@@ -52,7 +52,6 @@ public class Aggregator {
 
     public static void main(String[] args) throws IOException {
         List<String> unparsedArgs = Args.parseOrExit(Aggregator.class, args);
-
         Aggregator aggregator = new Aggregator();
         aggregator.setAndWriteDatapointsForEachRun(outputDirectory, resultDirectoryTimestamp);
 

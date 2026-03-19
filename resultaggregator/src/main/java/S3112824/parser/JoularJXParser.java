@@ -220,6 +220,11 @@ public class JoularJXParser {
 
     public void writeDatapointsToSingleFile(List<JoularJXDatapoint> listOfJoularJXDatapoints, File outputFile) {
 
+        if (listOfJoularJXDatapoints.isEmpty()) {
+            System.out.println("No data to write to file.");
+            return;
+        }
+
         CsvMapper csvMapper = new CsvMapper();
         CsvSchema.Builder builder = CsvSchema.builder();
 
