@@ -1,0 +1,92 @@
+getSeq Apache:
+
+A shows a change that should theoretically reduce energy consumption increases it
+B shows the expected behaviour
+C shows 3 unique patterns when file-writes are taken out of the equation compared to A
+
+Mine:
+
+A seemingly random power consumption regardless of implementation.
+B mimics the behaviour observed in A for Apache.
+C shows no unique pattern
+
+
+getRan Apache:
+
+A shows extremely tight distributions of data, showing theoretical change increases energy consumption, showing consistent findings with getSeq, with the differences observed being quite extreme.
+B shows fairly tight distributions, but shows theoretical expected behaviour aligns with energy values, with marginal differences
+C shows some, but minimal differences, with the mean sitting slightly lower as the number of changes increases.
+
+Mine:
+All energy values top heavy, with few outliers scattered across the distribution.
+All energy values closer to the middle, more distributed power values, with no concrete groupings.
+All energy values top and middle heavy, few outliers scattered towards the lower-end with an interesting line being drawn across the dataset.
+
+
+
+valueOf Apache:
+
+A shows 3 groupings, one which seems almost random, and 2 in the lower cluster, which are fairly tight and consistent.
+B shows no grouping, with almost random power value distribution.
+C shows 3 groupings, consistent with dataset A, with 2 lower clusters, tight and consistent. 
+
+
+Mine:
+
+A shows 4 distinct groupings of power values
+B shows 3 distinct groupings of power values, with the lower cluster featuring far less of the total within.
+C shows 6 distinct groupings, where the lower cluster returns - likely due to file-writing overhead disappearing, therefore integer.valueOf appears more often during stack-trace calls.
+
+
+
+
+
+QQ Plots: (need a graphic re-do)
+
+A (black), B (red), C (blue)
+
+
+getSequentialAccess: black and red both follow a fairly normal-looking distribution, where red appears most "normally" distributed, with few outliers present. Blue shows clustered patterns, which collectively are not normally distributed, but if each grouping were QQ-Plotted, it could very well follow a normal distribution.
+
+getRandomAccess: Datasets C and B follow a more "normal" distribution, but remain non-parametric.
+
+
+
+
+
+
+
+
+
+ECDF Plots: (need a graphic re-do)
+
+A (black), B (red) C (blue)
+
+getSequential: Most notably, dataset B - where 10ms sampling is used, shows a much more "straight" line, where a higher percentage of total values fall within a smaller portion of the theoretical quantiles, with a lack of extreme upper-end outliers. Furthermore, there distinct groupings of energy values can be observed in dataset C, where the removal of additional file-write operations - compared to dataset A - allows the sequential access method to work properly without distruption, causing quicker execution speed, and the pool of operations/methods present during JoularJX's calculations would be much lower. Far more extreme outliers are present in dataset C compared to any other dataset.
+
+getRandom: Most notably, dataset B, where 10ms sampling is used, shows a much more "straight" line, where a higher percentage of total values falls within a smaller portion of the theoretical quantiles. Furthermore, outliers appear far more extreme in the case of dataset A and C; whereas outliers present in dataset B appear more common.
+
+
+
+
+ECDF Findings: We find that the impact of additional JoularJX features (IO/Operations) appears to skew the energy values present during 1ms samping - which is consistent across methods. Furthermore, dataset A achieves energy values far lower than that of B, and C, where there is lack of overlap in the ECDF plots; this confirms that the presence of I/O Operations skews JoularJX calculations, consistent with the statement of Bernert.
+
+Moreover, we observe a lower-sampling rate can increase the range and precision of energy value measurements, due to higher theoretical accuracy, where . However, the true energy values measured with a lower sampling rate is questionable due to implications of lower sampling rates, which can increase CPU utilisation, context-switches, and inflate power consumed by the CPU as a result of additional operations performed.
+ 
+
+
+JoularJX retrieves the energy before performing sampling, captures samples at the frequency of sampling-rate for sampling-interval (1s), sampling all stack traces on the JVM. When "hide-agent-consumption" is enabled, it does not poll threads which the Java-Agent is using, therefore energy is not attributed to the agent, but energy consumed and an increase in CPU utilisation may measured as a result. Notably, JoularJX performs Thread.sleep() on the agent thread for a duration of sample-rate, meaning there is 1ms of work performed by other threads between each interval.
+
+JoularJX then retrieves the CPU load of the System and Process since the last loop of the agent-thread, and collects the energy after performing sampling, then calculating the energy consumed by the process and energy used by each thread.
+
+JoularJX performs (processCpuUsage * cpuEnergy) / totalCpuThread to calculate process energy.
+
+JoularJX performs a calculation computing the proportion of total energy consumed by each thread using the proportion of CPU time in the last sampling period.
+
+The problem is JoularJX cannnot filter out the utilisation of the agent thread, skewing the energy and CPU utilisation values - particularly when agent consumption is hidden as it is "unevenly" distributed across all active methods due to the process energy calculation.
+
+JoularJX performs (processEnergy / totalThreadsCpuTime) * ThreadCPUTime, this is where JoularJX's power values are actually unevenly distributed.
+
+
+
+

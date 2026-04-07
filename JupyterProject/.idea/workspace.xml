@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="5aea045a-e990-4b0d-bf63-1d3518e3cfc7" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../DC Assignment/AssignmentFiles.zip" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../R/.RData" beforeDir="false" afterPath="$PROJECT_DIR$/../R/.RData" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../R/.Rhistory" beforeDir="false" afterPath="$PROJECT_DIR$/../R/.Rhistory" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jars/joularjx/config.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../jars/joularjx/config.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/data/All JMH Dataset.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../python/data/All JMH Dataset.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/data/All JoularJX Dataset.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../python/data/All JoularJX Dataset.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/excludeJavaS3112824.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/../python/excludeJavaS3112824.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/containsKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/containsKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/containsKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/containsKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/entrySet.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/entrySet.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/firstKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/firstKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/keySet.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/keySet.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/lastKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/lastKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/nextKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/nextKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/nextKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/nextKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/previousKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/previousKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/previousKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/previousKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/duration/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/containsKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/containsKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/containsKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/containsKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/entrySet.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/entrySet.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/firstKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/firstKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/keySet.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/keySet.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/lastKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/lastKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/nextKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/nextKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/nextKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/nextKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/previousKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/previousKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/previousKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/previousKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/1and2/score/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/5and6/duration/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/5and6/duration/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/5and6/duration/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/5and6/duration/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/5and6/duration/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/5and6/duration/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/5and6/score/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/5and6/score/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/5and6/score/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/5and6/score/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/5and6/score/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/5and6/score/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/containsKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/containsKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/containsKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/containsKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/nextKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/nextKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/nextKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/nextKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/previousKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/previousKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/previousKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/previousKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/duration/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/containsKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/containsKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/containsKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/containsKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/nextKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/nextKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/nextKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/nextKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/previousKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/previousKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/previousKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/previousKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layer-vs-undecorated/score/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layered-decorator-100-mil/duration/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layered-decorator-100-mil/duration/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layered-decorator-100-mil/duration/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layered-decorator-100-mil/duration/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layered-decorator-100-mil/duration/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layered-decorator-100-mil/duration/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layered-decorator-100-mil/score/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layered-decorator-100-mil/score/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layered-decorator-100-mil/score/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layered-decorator-100-mil/score/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layered-decorator-100-mil/score/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/alt-4layered-decorator-100-mil/score/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/containsKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/containsKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/containsKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/containsKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/entrySet.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/entrySet.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/firstKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/firstKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/keySet.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/keySet.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/lastKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/lastKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/nextKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/nextKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/nextKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/nextKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/previousKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/previousKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/previousKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/previousKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/duration/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/containsKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/containsKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/containsKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/containsKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/entrySet.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/entrySet.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/firstKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/firstKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/keySet.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/keySet.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/lastKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/lastKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/nextKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/nextKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/nextKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/nextKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/previousKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/previousKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/previousKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/previousKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/combined/score/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/my-vs-apache_recapture/duration/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/my-vs-apache_recapture/duration/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/my-vs-apache_recapture/duration/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/my-vs-apache_recapture/duration/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/my-vs-apache_recapture/duration/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/my-vs-apache_recapture/duration/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/my-vs-apache_recapture/score/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/my-vs-apache_recapture/score/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/my-vs-apache_recapture/score/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/my-vs-apache_recapture/score/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/my-vs-apache_recapture/score/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/jmh/methods/violins/my-vs-apache_recapture/score/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/containsKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/containsKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/containsKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/containsKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/entrySet.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/entrySet.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/keySet.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/keySet.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/nextKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/nextKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/nextKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/nextKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/previousKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/previousKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/previousKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/previousKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/setup.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/setup.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/valueOf.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/valueOf.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/waitForReferencePendingList.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/1and2/waitForReferencePendingList.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/5and6/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/5and6/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/5and6/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/5and6/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/5and6/setup.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/5and6/setup.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/5and6/valueOf.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/5and6/valueOf.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/5and6/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/5and6/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/5and6/waitForReferencePendingList.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/5and6/waitForReferencePendingList.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/containsKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/containsKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/containsKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/containsKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/nextKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/nextKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/nextKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/nextKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/previousKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/previousKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/previousKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/previousKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/setup.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/setup.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/valueOf.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/valueOf.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/waitForReferencePendingList.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layer-vs-undecorated/waitForReferencePendingList.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layered-decorator-100-mil/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layered-decorator-100-mil/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layered-decorator-100-mil/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layered-decorator-100-mil/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layered-decorator-100-mil/setup.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layered-decorator-100-mil/setup.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layered-decorator-100-mil/valueOf.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layered-decorator-100-mil/valueOf.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layered-decorator-100-mil/waitForReferencePendingList.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/alt-4layered-decorator-100-mil/waitForReferencePendingList.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/containsKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/containsKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/containsKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/containsKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/entrySet.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/entrySet.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/keySet.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/keySet.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/nextKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/nextKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/nextKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/nextKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/previousKeyRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/previousKeyRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/previousKeySequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/previousKeySequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/setup.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/setup.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/valueOf.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/valueOf.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/waitForReferencePendingList.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/combined/waitForReferencePendingList.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/my-vs-apache_recapture/getRandomAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/my-vs-apache_recapture/getRandomAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/my-vs-apache_recapture/getSequentialAccess.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/my-vs-apache_recapture/getSequentialAccess.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/my-vs-apache_recapture/setup.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/my-vs-apache_recapture/setup.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/my-vs-apache_recapture/valueOf.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/my-vs-apache_recapture/valueOf.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/my-vs-apache_recapture/values.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/my-vs-apache_recapture/values.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/my-vs-apache_recapture/waitForReferencePendingList.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/graphics/joularJX/methods/violins/my-vs-apache_recapture/waitForReferencePendingList.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/duration/all-duration-maxdifferences-1.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/duration/all-duration-maxdifferences-1.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/duration/all-duration-maxdifferences-2.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/duration/all-duration-maxdifferences-2.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/overall_results-2-my_vs_apache.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/overall_results-2-my_vs_apache.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/overall_results-2.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/overall_results-2.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/rejection_significance_heatmap_apache_vs_my_duration_implementation:Apache.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/rejection_significance_heatmap_apache_vs_my_duration_implementation:Apache.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/rejection_significance_heatmap_apache_vs_my_duration_implementation:My.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/rejection_significance_heatmap_apache_vs_my_duration_implementation:My.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/rejection_significance_heatmap_apache_vs_my_score_implementation:Apache.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/rejection_significance_heatmap_apache_vs_my_score_implementation:Apache.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/rejection_significance_heatmap_apache_vs_my_score_implementation:My.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/rejection_significance_heatmap_apache_vs_my_score_implementation:My.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/rejection_significance_heatmap_apache_vs_my_value_implementation:Apache.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/rejection_significance_heatmap_apache_vs_my_value_implementation:Apache.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/rejection_significance_heatmap_apache_vs_my_value_implementation:My.png" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/rejection_significance_heatmap_apache_vs_my_value_implementation:My.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/score/all-score-maxdifferences-1.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/score/all-score-maxdifferences-1.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/score/all-score-maxdifferences-2.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/score/all-score-maxdifferences-2.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/value/all-value-maxdifferences-1.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/value/all-value-maxdifferences-1.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../python/statistics/factor_analysis/value/all-value-maxdifferences-2.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../python/statistics/factor_analysis/value/all-value-maxdifferences-2.csv" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="11" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;iamimpulse08&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:iamimpulse08/HonoursProject.git&quot;,
+    &quot;accountId&quot;: &quot;69a39b88-88e2-4300-a38a-6e28ddad30a6&quot;
+  }
+}</component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
+  <component name="ProjectId" id="3BYD5xZw3krWwXtsyuamHOgvNwi" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "/home/kieran/IdeaProjects/HonoursProject/JupyterProject",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="PythonConfigurationType" factoryName="Python">
+      <module name="DC Assignment" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="tests" factoryName="Autodetect">
+      <module name="DC Assignment" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="RUN_TOOL" value="" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;&quot;" />
+      <option name="_new_targetType" value="&quot;PATH&quot;" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="tests" factoryName="Doctests">
+      <module name="DC Assignment" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="" />
+      <option name="CLASS_NAME" value="" />
+      <option name="METHOD_NAME" value="" />
+      <option name="FOLDER_NAME" value="" />
+      <option name="TEST_TYPE" value="TEST_SCRIPT" />
+      <option name="PATTERN" value="" />
+      <option name="USE_PATTERN" value="false" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-3944b0c99280-6d6dccd035ac-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.30387.127" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5aea045a-e990-4b0d-bf63-1d3518e3cfc7" name="Changes" comment="" />
+      <created>1774656930268</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1774656930268</updated>
+    </task>
+    <servers />
+  </component>
+</project>
