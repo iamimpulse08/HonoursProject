@@ -1,5 +1,0 @@
-java.io.ObjectOutputStream$HandleTable.assign,0.0000
-jdk.internal.reflect.ClassFileAssembler.emitByte,0.0000
-java.util.concurrent.locks.AbstractQueuedSynchronizer.release,0.0000
-jdk.internal.misc.Unsafe.park,0.0000
-java.lang.ref.Reference.waitForReferencePendingList,0.0000

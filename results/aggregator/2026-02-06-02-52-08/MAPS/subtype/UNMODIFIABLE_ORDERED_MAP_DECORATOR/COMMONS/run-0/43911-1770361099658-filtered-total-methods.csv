@@ -1,9 +1,0 @@
-methodName,parentProcessID,"parentProcessTimestampMillis",powerValue,processID,timestampMillis
-"S3112824.commons.unmodifiablemap.decoratorDefault.Commons_Decorated.decoratedContainsKeyRandomAccess",43911,1770361099658,4016.9533,43911,1770361099658
-"S3112824.parents.JMHBenchmark.getPregeneratedLookupIndexes",43911,1770361099658,21.1232,43911,1770361099658
-"S3112824.jsonGeneration.model.Role.setDuties",43911,1770361099658,0.0704,43911,1770361099658
-"S3112824.commons.unmodifiablemap.decoratorDefault.DecoratedUnmodifiableOrderedMapBenchmark.setup",43911,1770361099658,0.9153,43911,1770361099658
-"S3112824.parents.BaseMapClass.generatePersonsHashMap",43911,1770361099658,0.3521,43911,1770361099658
-"S3112824.commons.unmodifiablemap.decoratorDefault.jmh_generated.Commons_Decorated_decoratedContainsKeyRandomAccess_jmhTest._jmh_tryInit_f_commons_decorated0_G",43911,1770361099658,0.2816,43911,1770361099658
-"S3112824.parents.JMHBenchmark.getPersonsList",43911,1770361099658,24.1508,43911,1770361099658
-"S3112824.commons.unmodifiablemap.decoratorDefault.jmh_generated.Commons_Decorated_decoratedContainsKeyRandomAccess_jmhTest.decoratedContainsKeyRandomAccess_SingleShotTime",43911,1770361099658,1.7773,43911,1770361099658
